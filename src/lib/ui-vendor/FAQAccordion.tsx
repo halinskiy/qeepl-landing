@@ -1,7 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useState, type ReactNode } from "react";
+import { useReducedMotion } from "framer-motion";
+import { useId, useState, type ReactNode } from "react";
 
 import { cn } from "./cn";
 import { EASE_OUT } from "./motion";
@@ -37,6 +37,10 @@ export type FAQAccordionProps = {
 
 const DATA_SOURCE_DEFAULT = "ui-kit/components/section/FAQAccordion.tsx";
 
+// Same curve and length as the old height animation (0.35 s, EASE_OUT).
+const PANEL_EASE = `cubic-bezier(${EASE_OUT.join(",")})`;
+const PANEL_TRANSITION = `grid-template-rows 350ms ${PANEL_EASE}, opacity 350ms ${PANEL_EASE}`;
+
 /* -------------------------------------------------------------------------- */
 /*  FAQAccordion                                                               */
 /* -------------------------------------------------------------------------- */
@@ -47,6 +51,10 @@ const DATA_SOURCE_DEFAULT = "ui-kit/components/section/FAQAccordion.tsx";
  *
  * Default behaviour: `multi` (every item toggles independently). Pass
  * `mode="single"` for radio-style single-open behaviour.
+ *
+ * Every answer is always in the HTML: a closed panel is folded to zero
+ * height and made `inert`, never unmounted, so readers without
+ * JavaScript (search engines, assistants) get the answers too.
  *
  * Respects `prefers-reduced-motion` — skips the expand animation and
  * shows/hides panels synchronously when reduced motion is requested.
@@ -116,6 +124,7 @@ export function FAQItem({
   dataSource?: string;
 }) {
   const prefersReduced = useReducedMotion();
+  const panelId = useId();
 
   return (
     <div
@@ -127,55 +136,63 @@ export function FAQItem({
         isLast && "border-b",
       )}
     >
-      <button
-        type="button"
-        onClick={onToggle}
-        className="flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left transition-opacity duration-150 hover:opacity-70 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)]"
-        aria-expanded={open}
-      >
-        <span
-          className="font-serif font-medium text-[var(--color-text)]"
-          style={{
-            fontSize: "clamp(17px, 1.4vw, 20px)",
-            lineHeight: 1.3,
-          }}
+      {/* The question is a heading for outlines and parsers; Tailwind's
+          preflight leaves the h3 unstyled, so it looks the same. */}
+      <h3>
+        <button
+          type="button"
+          onClick={onToggle}
+          className="flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left transition-opacity duration-150 hover:opacity-70 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)]"
+          aria-expanded={open}
+          aria-controls={panelId}
         >
-          {question}
-        </span>
-        <span
-          aria-hidden
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]"
-          style={{ transform: open ? "rotate(45deg)" : "rotate(0deg)" }}
-        >
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path
-              d="M6 2v8M2 6h8"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>
-      </button>
-
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={prefersReduced ? false : { height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={prefersReduced ? undefined : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: EASE_OUT }}
-            style={{ overflow: "hidden" }}
+          <span
+            className="font-serif font-medium text-[var(--color-text)]"
+            style={{
+              fontSize: "clamp(17px, 1.4vw, 20px)",
+              lineHeight: 1.3,
+            }}
           >
-            <div
-              className="pb-5 pr-8 text-[16px] leading-[1.65] text-[var(--color-text-muted)]"
-              style={{ maxWidth: "640px" }}
-            >
-              {answer}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {question}
+          </span>
+          <span
+            aria-hidden
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]"
+            style={{ transform: open ? "rotate(45deg)" : "rotate(0deg)" }}
+          >
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path
+                d="M6 2v8M2 6h8"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+        </button>
+      </h3>
+
+      {/* Always in the DOM. The grid row animates between 0fr and 1fr,
+          which reads as the old height 0 to auto expand. */}
+      <div
+        id={panelId}
+        inert={!open}
+        style={{
+          display: "grid",
+          gridTemplateRows: open ? "1fr" : "0fr",
+          opacity: open ? 1 : 0,
+          transition: prefersReduced ? "none" : PANEL_TRANSITION,
+        }}
+      >
+        <div style={{ overflow: "hidden", minHeight: 0 }}>
+          <div
+            className="pb-5 pr-8 text-[16px] leading-[1.65] text-[var(--color-text-muted)]"
+            style={{ maxWidth: "640px" }}
+          >
+            {answer}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
