@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "sync-version": "node scripts/sync-qeepl-version.mjs",
+    "changelog": "node scripts/build-changelog.mjs",
     "prebuild": "node scripts/sync-qeepl-version.mjs || true",
     "build": "next build",
     "start": "next start",

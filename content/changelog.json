@@ -1,0 +1,794 @@
+{
+  "releases": [
+    {
+      "version": "0.4.326",
+      "date": "2026-12-02T11:36:59Z",
+      "items": [
+        "Quoted lists keep normal spacing after numbers and bullets."
+      ]
+    },
+    {
+      "version": "0.4.325",
+      "date": "2026-12-02T08:44:05Z",
+      "items": [
+        "Panning no longer shows old note estimates or progress colors.",
+        "Text, formatting and scrolling invalidate cached content."
+      ]
+    },
+    {
+      "version": "0.4.324",
+      "date": "2026-12-02T07:30:52Z",
+      "items": [
+        "Updates no longer wait for agents to finish.",
+        "Notes keep equal left and right margins.",
+        "Zooming keeps Claude’s input in place.",
+        "Waiting for a partner survives changing status marks.",
+        "Connection status stays readable.",
+        "Reconnecting also tries saved routes.",
+        "Pinching stops residual canvas scrolling."
+      ]
+    },
+    {
+      "version": "0.4.323",
+      "date": "2026-12-01T16:46:23Z",
+      "items": [
+        "Sleeping Claude windows no longer lose the top of the conversation and the cursor."
+      ]
+    },
+    {
+      "version": "0.4.322",
+      "date": "2026-12-01T15:46:02Z",
+      "items": [
+        "Scrolling a window right after the canvas moved goes as one strip."
+      ]
+    },
+    {
+      "version": "0.4.321",
+      "date": "2026-12-01T15:19:53Z",
+      "items": [
+        "Pictures of the conversation no longer stand over the window's title bar while zooming or panning."
+      ]
+    },
+    {
+      "version": "0.4.320",
+      "date": "2026-12-01T12:28:02Z",
+      "items": [
+        "The dotted line between steps is thicker and runs right through the middle of the dots."
+      ]
+    },
+    {
+      "version": "0.4.319",
+      "date": "2026-12-01T11:53:06Z",
+      "items": [
+        "Claude's opened steps are joined by a dotted line: a thin vertical dotted line in the same blue runs from each step's dot to the next, so the steps read as a sequence."
+      ]
+    },
+    {
+      "version": "0.4.318",
+      "date": "2026-12-01T11:39:56Z",
+      "items": [
+        "Every \"[Image #N]\" in Claude's box opens its own picture."
+      ]
+    },
+    {
+      "version": "0.4.317",
+      "date": "2026-12-01T11:06:51Z",
+      "items": [
+        "Window title bars look exactly as at rest while the canvas moves.",
+        "Claude's question is always shown whole."
+      ]
+    },
+    {
+      "version": "0.4.316",
+      "date": "2026-12-01T10:08:04Z",
+      "items": [
+        "A window's title bar looks the same while the canvas moves as at rest."
+      ]
+    },
+    {
+      "version": "0.4.315",
+      "date": "2026-12-01T09:45:19Z",
+      "items": [
+        "Sleeping windows really stay whole while the canvas moves, right after a restart too."
+      ]
+    },
+    {
+      "version": "0.4.314",
+      "date": "2026-12-01T09:27:11Z",
+      "items": [
+        "⌘Z brings back a window of the other Mac closed from here, too.",
+        "Sleeping windows no longer go empty while the canvas moves.",
+        "\"[Image #N]\" in Claude's box opens in a window of the other Mac too."
+      ]
+    },
+    {
+      "version": "0.4.313",
+      "date": "2026-12-01T09:08:41Z",
+      "items": [
+        "The keyboard no longer leaves the window you type in.",
+        "Sleeping windows stay dim while the camera moves.",
+        "Windows fall asleep and wake around 50% zoom only once the camera rests, two a frame."
+      ]
+    },
+    {
+      "version": "0.4.312",
+      "date": "2026-12-01T08:46:26Z",
+      "items": [
+        "Panning and zooming no longer draw the windows again."
+      ]
+    },
+    {
+      "version": "0.4.311",
+      "date": "2026-12-01T08:04:03Z",
+      "items": [
+        "No more black patches of windows while scrolling and zooming out.",
+        "Panning loads Qeepl less."
+      ]
+    },
+    {
+      "version": "0.4.310",
+      "date": "2026-12-01T07:00:32Z",
+      "items": [
+        "Pinch and wheel zoom no longer draw the windows again at every step."
+      ]
+    },
+    {
+      "version": "0.4.309",
+      "date": "2026-12-01T06:22:12Z",
+      "items": [
+        "The simple view costs Qeepl less."
+      ]
+    },
+    {
+      "version": "0.4.308",
+      "date": "2026-12-01T05:32:48Z",
+      "items": [
+        "Claude's answer no longer hides in the steps.",
+        "Claude at work always shows."
+      ]
+    },
+    {
+      "version": "0.4.307",
+      "date": "2026-11-30T22:28:35Z",
+      "items": [
+        "Claude's words between steps have blue dots too, in opened steps and while it works."
+      ]
+    },
+    {
+      "version": "0.4.306",
+      "date": "2026-11-30T22:18:57Z",
+      "items": [
+        "The dots of folded steps (\"2 steps · 4 min\") are blue, the colour of the times under a turn."
+      ]
+    },
+    {
+      "version": "0.4.305",
+      "date": "2026-11-30T21:23:01Z",
+      "items": [
+        "A question of Claude's that fills the window scrolls with the wheel: the menu moves down and what Claude wrote before it comes in above, as under the input box.",
+        "A terminal you scrolled back stays where you left it while the simple view is away.",
+        "A question taller than the window, with even its first options scrolled away by Claude, is still found by its \"Enter to select · ↑/↓ to navigate\" line."
+      ]
+    },
+    {
+      "version": "0.4.304",
+      "date": "2026-11-30T21:03:57Z",
+      "items": [
+        "Claude's questions in the simple view are Claude's own menu again, as in a plain terminal.",
+        "Your answer to Claude's question shows in the history as a prompt.",
+        "Terminals are drawn by the GPU."
+      ]
+    },
+    {
+      "version": "0.4.302",
+      "date": "2026-11-30T18:56:22Z",
+      "items": [
+        "Zooming no longer freezes.",
+        "Scrolling the simple view no longer draws the whole conversation again on every step of the wheel."
+      ]
+    },
+    {
+      "version": "0.4.301",
+      "date": "2026-11-30T17:49:02Z",
+      "items": [
+        "A terminal with the simple view scrolls again while the simple view is hidden.",
+        "Claude's question with options shows as a card even when Qeepl did not know Claude was working (after a restart the window looked idle and the question stayed a bare menu)."
+      ]
+    },
+    {
+      "version": "0.4.300",
+      "date": "2026-11-30T17:17:52Z",
+      "items": [
+        "Windows of different sizes trade places on a drop.",
+        "The simple view setting is called Simple Terminals."
+      ]
+    },
+    {
+      "version": "0.4.299",
+      "date": "2026-11-30T16:42:06Z",
+      "items": [
+        "Agents live through a restart of the Mac.",
+        "Sleeping windows sleep whole: the conversation of the simple view is part of the sleeping picture instead of staying live over it and being drawn again on every frame of a pan.",
+        "With Option a sleeping window can be closed by its red dot and resized by its edges, not only moved.",
+        "An agent in a terminal with no docked note answers and asks right in the terminal and does not start a note on its own."
+      ]
+    },
+    {
+      "version": "0.4.298",
+      "date": "2026-11-30T15:15:04Z",
+      "items": [
+        "Notes draw straight again: lines no longer run into each other, the agent block's frame holds all its lines, and \"Done\" and the other folded rows sit on their buttons."
+      ]
+    },
+    {
+      "version": "0.4.297",
+      "date": "2026-11-30T14:55:33Z",
+      "items": [
+        "Windows appear whole again while the canvas moves, with no black boxes filling in by chunks."
+      ]
+    },
+    {
+      "version": "0.4.296",
+      "date": "2026-11-30T14:21:06Z",
+      "items": [
+        "Agents' writes to big notes no longer make the canvas stutter.",
+        "Codex's simple view no longer drops a long turn.",
+        "Esc in Claude or Codex ends the turn in the simple view with \"✻ Interrupted · time · day\" under its folded steps, where \"Done in\" stands otherwise.",
+        "Claude's status line names the effort beside the model, \"Opus 5.5 high\", as Codex writes \"GPT-6.1-Sol medium\"."
+      ]
+    },
+    {
+      "version": "0.4.295",
+      "date": "2026-11-30T13:30:12Z",
+      "items": [
+        "The canvas pans smoothly near windows too."
+      ]
+    },
+    {
+      "version": "0.4.294",
+      "date": "2026-11-30T12:52:10Z",
+      "items": [
+        "Pictures of windows while the canvas moves (0.4.292) are off: among a dozen working windows they made it worse, down to a slideshow that held up the whole Mac."
+      ]
+    },
+    {
+      "version": "0.4.293",
+      "date": "2026-11-30T12:32:44Z",
+      "items": [
+        "A poll card in the bottom left corner shows the links the agent gave with its options."
+      ]
+    },
+    {
+      "version": "0.4.292",
+      "date": "2026-11-30T08:41:59Z",
+      "items": [
+        "Panning and zooming over windows full of text is smooth: while the canvas moves the windows in sight show pictures of themselves and come back live a quarter second after it stops, as in Figma.",
+        "Codex's limits line reads Codex's conversation file at most every 20 seconds and from its end (128 KB, not a megabyte)."
+      ]
+    },
+    {
+      "version": "0.4.291",
+      "date": "2026-11-30T07:53:20Z",
+      "items": [
+        "The canvas moves lighter still while agents work."
+      ]
+    },
+    {
+      "version": "0.4.290",
+      "date": "2026-11-30T07:38:31Z",
+      "items": [
+        "A poll you are writing in stays where it is and open, even once the agent answered the first part of your answer.",
+        "The line under Codex's box and the cover over Claude's hints are laid out again only when something changed, not on every look of the simple view."
+      ]
+    },
+    {
+      "version": "0.4.289",
+      "date": "2026-11-30T07:27:51Z",
+      "items": [
+        "The canvas moves without stutters or stalls while agents work."
+      ]
+    },
+    {
+      "version": "0.4.288",
+      "date": "2026-11-30T07:12:15Z",
+      "items": [
+        "The canvas moves smoothly again while agents work.",
+        "Claude's windows no longer jump while it works.",
+        "An agent's report (a table, a heading, a list, a long text) no longer hides in the folded steps when more steps came after it.",
+        "Folded steps open and fold in place.",
+        "A queued prompt stays in sight while Claude waits on the API (\"Waiting for API response · will retry in…\").",
+        "A turn that ended without a word (an agent told no answer was needed) gets its \"Done in …\" line.",
+        "The line under Codex's box stands halfway between the box and the window's edge, with air over and under it as under Claude's, and Codex's own pink line no longer comes back while a long prompt is typed in its box.",
+        "A working Codex shows its \"• Working (… • esc to interrupt)\" line, its bullet turning like Claude's spinner in Codex's blue.",
+        "Claude's hints on the window's last row (\"Image in clipboard · ctrl+v to paste\" and others) are covered: only air stays under the mode line.",
+        "The picture viewer's caption is white on a see-through dark plate, as in Telegram; dark letters on orange read badly.",
+        "An idle Claude window no longer turns red again seconds after it is clicked.",
+        "A second Return on an empty task in a note makes the line plain and takes its field along: no \"Comment\" box is left under it.",
+        "Docked agents keep their useful links in their \"%% For the agent\" block.",
+        "A poll answered in chat gets marked in the note: before each prompt Claude is given the note's open polls with their options and told to mark the person's choice first (`choose`); Codex is told the same when it reads the note or starts a task."
+      ]
+    },
+    {
+      "version": "0.4.287",
+      "date": "2026-11-30T02:59:01Z",
+      "items": [
+        "Claude's hints under its lines (\"ctrl+y to paste deleted text\", tips, \"/rc\") no longer move the terminal: they go under the window's bottom edge.",
+        "A finished agent (a red window) is in the notification list at the top left until its window is opened.",
+        "The line under Codex's box has a row of air above it, as Claude's has, and it selects and copies just what it shows."
+      ]
+    },
+    {
+      "version": "0.4.286",
+      "date": "2026-11-30T02:30:32Z",
+      "items": [
+        "`qeeplctl partner say --to \"Qeepl\"` reaches the window named exactly \"Qeepl\", not any window with the word in it."
+      ]
+    },
+    {
+      "version": "0.4.285",
+      "date": "2026-11-30T02:20:41Z",
+      "items": [
+        "Under Codex's box there is one line, as under Claude's.",
+        "Sleeping Codex windows get a quiet \"Codex\" chip beside \"Asleep\", so Codex stands out among similar titles; Claude's windows get none.",
+        "\"[Image #N]\" in a sent prompt is always lit orange, as in Claude's box under the pointer, and opens nothing: the tiles under the prompt do.",
+        "\"⎿ Queued · ctrl+enter to send now\" under a waiting prompt is a line of its own at full size, as Claude has it; Claude's \"… +8 lines\" fold is left out."
+      ]
+    },
+    {
+      "version": "0.4.284",
+      "date": "2026-11-30T01:35:48Z",
+      "items": [
+        "Qeepl's interface is English only: the language choice is gone from Settings and the language of macOS no longer counts.",
+        "⌘Z and ⌘⇧Z after typing in a terminal undo and redo the text in Claude's box again, instead of moving windows.",
+        "A right click on a note opens its card again (Lock Window, color, light note).",
+        "A note docks to Codex as it does to Claude, on one Mac and across Macs; Codex follows it through the qeepl MCP.",
+        "The simple view's \"Done in …\" line shows the day too: \"Done in 4m 57s · 1:33 am · Nov 30\".",
+        "A click outside the window search closes it.",
+        "Option and a click move the cursor in Claude's box, as in Terminal; with Option down the pointer over the box is a crosshair."
+      ]
+    },
+    {
+      "version": "0.4.283",
+      "date": "2026-11-30T00:49:01Z",
+      "items": [
+        "A click on the words in Claude's box puts the cursor there.",
+        "A turn Claude starts by itself, without a prompt (a background task finished, a hook woke it), gets an orange line of its own in the simple view and its own \"Done in\"."
+      ]
+    },
+    {
+      "version": "0.4.282",
+      "date": "2026-11-30T00:29:12Z",
+      "items": [
+        "A prompt that starts with pasted text shows in the simple view again."
+      ]
+    },
+    {
+      "version": "0.4.281",
+      "date": "2026-11-29T22:52:59Z",
+      "items": [
+        "Terminal presets drag properly: the rows around part to show where the dragged one lands, and no text lies on other text.",
+        "The choices in Settings (language, background) are drawn anew: light dividers instead of near-black ones, the same room around every word, the hand over them.",
+        "⌘V over words selected in Claude's box, with the mouse or the keys, replaces them, as typing and Backspace do; Ctrl+V with a picture too.",
+        "The Settings section \"Telegram\" is \"Integrations\"."
+      ]
+    },
+    {
+      "version": "0.4.280",
+      "date": "2026-11-29T22:21:31Z",
+      "items": [
+        "Codex gets the simple view too: its prompts as bands, its words between steps, the answer with Markdown and tables, and at the bottom its real \"›\" box and model line."
+      ]
+    },
+    {
+      "version": "0.4.279",
+      "date": "2026-11-29T21:44:57Z",
+      "items": [
+        "Presets in the Terminal Presets window can be reordered: drag a row up or down."
+      ]
+    },
+    {
+      "version": "0.4.278",
+      "date": "2026-11-29T20:52:16Z",
+      "items": [
+        "Selecting with the mouse in another window's simple view makes that window the active one, as a click does."
+      ]
+    },
+    {
+      "version": "0.4.277",
+      "date": "2026-11-29T19:33:58Z",
+      "items": [
+        "The seam's knob undocks again, a pair with one window asleep too.",
+        "Words selected with the mouse in the simple view stay in the selection blue, and ⌘C copies just them.",
+        "A selection on a working Claude's \"✻ …\" line no longer vanishes.",
+        "With the Blur or Solid background the plus in a free cell beside a window shows without Option: such a canvas takes clicks as with Option anyway."
+      ]
+    },
+    {
+      "version": "0.4.276",
+      "date": "2026-11-29T18:54:20Z",
+      "items": [
+        "Qeepl's icons now come from Lucide, each with a motion on what it means."
+      ]
+    },
+    {
+      "version": "0.4.275",
+      "date": "2026-11-29T18:27:20Z",
+      "items": [
+        "The terminal's right click starts with the usual: Cut (for words selected in Claude's box), Copy (when something is selected), Paste and Select All.",
+        "Light or dark terminals now live in Settings > Terminals.",
+        "The window title slides left smoothly when a chip in the header opens, and slides back the same way.",
+        "In the pinned prompt the line sits right in the middle of its bar: a little less room above, the same below, no letters cut."
+      ]
+    },
+    {
+      "version": "0.4.274",
+      "date": "2026-11-29T18:15:00Z",
+      "items": [
+        "The simple view of Claude is off by default.",
+        "A turn's steps open and fold smoothly: the lines grow in under \"N steps\" and fade in, the chevron turns down.",
+        "A click on \"[Image #N]\" in Claude's box before the prompt is sent opens all the box's pictures: ← → on the keyboard and at the sides go between them, as in the conversation."
+      ]
+    },
+    {
+      "version": "0.4.273",
+      "date": "2026-11-29T17:50:22Z",
+      "items": [
+        "Claude's words between the steps of a finished turn fold into one quiet line, \"9 steps · 27 min\", with an orange dot per step."
+      ]
+    },
+    {
+      "version": "0.4.272",
+      "date": "2026-11-29T17:38:10Z",
+      "items": [
+        "/model, /resume and the other menus you open yourself show as Claude's own list.",
+        "While you type \"/…\", Claude's box with your words stays in sight above the list of commands.",
+        "The pinned prompt sits right under the window's title bar, with no empty strip and no words above it.",
+        "In a note the reply line under a task is labelled in the interface's language (Reply on a Mac set to English)."
+      ]
+    },
+    {
+      "version": "0.4.271",
+      "date": "2026-11-29T17:20:00Z",
+      "items": [
+        "The other Mac's windows no longer vanish and come back every three seconds."
+      ]
+    },
+    {
+      "version": "0.4.270",
+      "date": "2026-11-29T17:11:18Z",
+      "items": [
+        "⌘Z in Claude's box undoes typing, erasing and pasting, ⌘⇧Z brings back what was undone.",
+        "Over a picture's thumbnail the pointer turns into a hand at once; the text under it no longer switches it to the I-beam."
+      ]
+    },
+    {
+      "version": "0.4.269",
+      "date": "2026-11-29T10:07:05Z",
+      "items": [
+        "A prompt's pictures stand as a grid of square thumbnails, five a row across the window (one cell's width in a stretched window), with even gaps; under the pointer the picture in a tile comes a little closer.",
+        "A click on a thumbnail or on \"[Image #N]\" opens all the prompt's pictures over the screen: ← → on the keyboard and at the sides go between them, the next slides in while the last drifts slower (parallax), with a counter below."
+      ]
+    },
+    {
+      "version": "0.4.268",
+      "date": "2026-11-29T09:52:33Z",
+      "items": [
+        "Reading back, Claude's whole bottom slides away again, as before: no rule left on the window's edge.",
+        "Words selected with the mouse in Claude's box go with Backspace or Delete, and a letter typed over the selection takes its place.",
+        "\"[Image #N]\" in a sent prompt's words opens its picture too: an orange ground under the pointer, as in Claude's box, and a click grows the picture out of the tag and back."
+      ]
+    },
+    {
+      "version": "0.4.267",
+      "date": "2026-11-29T09:28:03Z",
+      "items": [
+        "A picture opened over the screen takes the whole click: it only closes it and no longer opens the same picture under the pointer again."
+      ]
+    },
+    {
+      "version": "0.4.266",
+      "date": "2026-11-29T09:05:50Z",
+      "items": [
+        "The box's rule with its chip at the bottom while reading back stands the same in every window, at any font size."
+      ]
+    },
+    {
+      "version": "0.4.265",
+      "date": "2026-11-29T08:34:56Z",
+      "items": [
+        "Pictures pasted into a prompt show in the simple view under the prompt: as wide as the window, no wider than one cell in a stretched window, with a thin edge.",
+        "\"[Image #N]\" in Claude's box turns orange under the pointer, and a click opens the picture pasted on this Mac."
+      ]
+    },
+    {
+      "version": "0.4.264",
+      "date": "2026-11-29T08:19:33Z",
+      "items": [
+        "Reading back while Claude works, only the box's rule with its chip stays at the bottom, as with Claude at rest: the \"✻ …\" line goes under the conversation."
+      ]
+    },
+    {
+      "version": "0.4.263",
+      "date": "2026-11-29T08:03:04Z",
+      "items": [
+        "Ticks always show the hand now: the text cursor no longer comes back while Claude writes an answer or the ticks are still fading in."
+      ]
+    },
+    {
+      "version": "0.4.262",
+      "date": "2026-11-29T07:51:43Z",
+      "items": [
+        "Claude's box has a selection: ⌘A selects all that is typed, Shift+Left and Shift+Right select letters from the cursor; Backspace or Delete removes the selection, a new letter replaces it, ⌘C copies it."
+      ]
+    },
+    {
+      "version": "0.4.261",
+      "date": "2026-11-29T07:40:49Z",
+      "items": [
+        "\"✻ Done in\" no longer blinks while Claude works: a turn counts as finished only by Claude's own end-of-turn record.",
+        "Reading back, the prompt being read is pinned on top; a click glides to its start.",
+        "Ticks always show the hand, not the text cursor; the terminal's scroller under the simple view no longer reacts.",
+        "Reading back, the upper rule of Claude's box stays as a thin line on the window's edge, in every window.",
+        "Tasks an agent added from the other Mac show the reply row on hover again.",
+        "A terminal no longer turns red after every Qeepl restart: the history and Claude's redraw on restore do not count as a finished turn."
+      ]
+    },
+    {
+      "version": "0.4.260",
+      "date": "2026-11-29T07:26:26Z",
+      "items": [
+        "The plus next to a window shows only while the pointer with Option rests on a free neighbouring cell, not on the window itself."
+      ]
+    },
+    {
+      "version": "0.4.259",
+      "date": "2026-11-29T07:21:56Z",
+      "items": [
+        "Claude's \"✻ …\" line stays in sight while it works, even above a long todo list or a long queued prompt.",
+        "The simple view's text selects from the first click, even when Qeepl is not in front."
+      ]
+    },
+    {
+      "version": "0.4.258",
+      "date": "2026-11-29T06:45:31Z",
+      "items": [
+        "The rule between turns in the simple view is orange, like the profile name under Claude's box."
+      ]
+    },
+    {
+      "version": "0.4.257",
+      "date": "2026-11-29T06:41:12Z",
+      "items": [
+        "Typing into the other Mac's window is as before: the letter guesses landed on the wrong row with a second cursor, they are off.",
+        "There is room under Claude's last line (\"auto mode on\") again.",
+        "A prompt in Claude's queue shows whole, not cut to \"… +3 lines\", with Claude's hint \"ctrl+enter to send now\"."
+      ]
+    },
+    {
+      "version": "0.4.256",
+      "date": "2026-11-29T06:34:21Z",
+      "items": [
+        "In the \"✻ Done in …\" line only the time taken and the finish time are blue; the words are grey again."
+      ]
+    },
+    {
+      "version": "0.4.255",
+      "date": "2026-11-29T06:28:15Z",
+      "items": [
+        "The \"✻ Done in …\" line in the simple view is blue, like the dock knob."
+      ]
+    },
+    {
+      "version": "0.4.254",
+      "date": "2026-11-29T06:25:46Z",
+      "items": [
+        "The other Mac's windows show the simple view even when they sleep there with the screen off: the host finds and sends Claude's conversation without waiting for the window to be in sight."
+      ]
+    },
+    {
+      "version": "0.4.253",
+      "date": "2026-11-29T06:21:25Z",
+      "items": [
+        "Typing into the other Mac's window has no lag: letters show at once, as in mosh, not after the other Mac answers; Claude's / and @ menus work as before.",
+        "The simple view's edge no longer drifts on Retina screens."
+      ]
+    },
+    {
+      "version": "0.4.252",
+      "date": "2026-11-29T06:03:52Z",
+      "items": [
+        "Prompts sent while Claude works no longer vanish from the simple view: Claude writes them to the conversation file as a separate record, and Qeepl now reads it.",
+        "The simple Claude view scrolls like a plain terminal: scrolling back moves Claude's box down with the conversation, typing brings the end back."
+      ]
+    },
+    {
+      "version": "0.4.250",
+      "date": "2026-11-29T04:16:45Z",
+      "items": [
+        "Qeepl no longer crashes at launch when a terminal printed more than a megabyte while it was closed: that output is taken in at once instead of waiting for the main thread from the main thread."
+      ]
+    },
+    {
+      "version": "0.4.248",
+      "date": "2026-11-29T03:09:19Z",
+      "items": [
+        "The simple Claude view is drawn by a real macOS text view now: bigger, bolder headings with air above; bold you can see; each message of Claude's on its own with a ● as in its terminal; lists indented; code blocks on their own background; tables as tables; code and paths in colour.",
+        "After each finished turn, \"✻ Done in 53s · 5:10\", as Claude writes it.",
+        "Text can be selected and copied (⌘C).",
+        "Scrolling in a window with the simple view scrolls the conversation and no longer takes the terminal into its history, so the text does not change at the slightest scroll.",
+        "The simple view follows the input box on every output: the line you type never hides under it.",
+        "The right-click menu no longer closes by itself: a two-finger click on the trackpad sends an empty scroll start, and the menu closed on it.",
+        "Prompt ticks are see-through, white only while scrolling.",
+        "In a note, the answer row's hover is rounded at the bottom like the field's frame."
+      ]
+    },
+    {
+      "version": "0.4.247",
+      "date": "2026-11-29T02:13:22Z",
+      "items": [
+        "The simple Claude view shows in long conversations full of screenshots too: Qeepl read only the last 3 MB of Claude's file, and those can hold nothing but images and tool output.",
+        "Messages you send while Claude works (\"Queued · ctrl+enter to send now\") are visible again: the simple view no longer covers them.",
+        "A right click on the simple view opens the terminal's menu as before; it no longer closes at once.",
+        "Tables in Claude's answers are drawn as tables, not lines of bars.",
+        "Text no longer jumps or gets cut: when the input box grows or Claude redraws, the simple view keeps its last words in sight.",
+        "The simple view shows when zoomed out and on sleeping windows too.",
+        "No Show Terminal in the right-click menu any more: the view is chosen in Settings.",
+        "Terminals have no frame: neither white when active nor blue when docked.",
+        "The answer row in a note: its rule starts as close to the frame on the left as on the right, ❯ at its start, the words right after it."
+      ]
+    },
+    {
+      "version": "0.4.246",
+      "date": "2026-11-29T01:33:49Z",
+      "items": [
+        "The simple Claude view comes back right after Qeepl restarts, not after Claude's first step: Qeepl finds the conversation's file by its session."
+      ]
+    },
+    {
+      "version": "0.4.245",
+      "date": "2026-11-29T01:22:47Z",
+      "items": [
+        "The simple Claude view is in the other Mac's windows too.",
+        "The buttons of Claude's question in such a window answer the Claude on the Mac where it runs."
+      ]
+    },
+    {
+      "version": "0.4.244",
+      "date": "2026-11-29T01:04:20Z",
+      "items": [
+        "The answer row in a note is easier to use: ❯ stands right before the words, no bottom rule, more air above, a taller row that is easier to hit.",
+        "The answer row tints under the pointer, so it reads as something to click into.",
+        "The Reply field under a task opens twice as fast: after 1.25 seconds."
+      ]
+    },
+    {
+      "version": "0.4.243",
+      "date": "2026-11-29T00:53:24Z",
+      "items": [
+        "The simple Claude view shows answers whole, without Show more.",
+        "Your message looks as in Claude's terminal again: a band the whole width in the terminal's font, only without the arrow and darker.",
+        "Prompt ticks are back: on the right, level with each of your messages in the conversation; hover shows the words and time, a click scrolls there."
+      ]
+    },
+    {
+      "version": "0.4.242",
+      "date": "2026-11-29T00:33:06Z",
+      "items": [
+        "The answer row under an agent's reply in a note looks like Claude's input box: a rule above and below, ❯ instead of the avatar.",
+        "The rules take the colour chosen for the docked Claude's input box (/color); without docking they are grey."
+      ]
+    },
+    {
+      "version": "0.4.241",
+      "date": "2026-11-29T00:22:38Z",
+      "items": [
+        "A Claude window shows the conversation plainly: your prompts in grey bubbles, Claude's short words between steps in grey, its answer as text with headings and lists.",
+        "A long answer is folded; Show more opens it in place.",
+        "A question of Claude's with choices (a permission, a pick) shows in an outlined bubble with buttons; a click answers.",
+        "The bottom stays Claude's real terminal: \"✻ Doodling…\", the input box in the session's color, the model and limits.",
+        "Turn it off in Settings > Terminals > Simple View for Claude, or for one window in its right-click card: Show Terminal."
+      ]
+    },
+    {
+      "version": "0.4.240",
+      "date": "2026-11-28T23:52:52Z",
+      "items": [
+        "Edge Glow is red now, like the frame of a window that waits, instead of blue."
+      ]
+    },
+    {
+      "version": "0.4.239",
+      "date": "2026-11-28T23:07:45Z",
+      "items": [
+        "A restart of Qeepl on one Mac no longer stops the agents on the other."
+      ]
+    },
+    {
+      "version": "0.4.238",
+      "date": "2026-11-28T22:53:15Z",
+      "items": [
+        "Edge Glow also leads to windows that finished (their red frame), not only to ones that ask."
+      ]
+    },
+    {
+      "version": "0.4.237",
+      "date": "2026-11-28T22:39:37Z",
+      "items": [
+        "Qeepl speaks your Mac's language: English, or Russian when macOS is in Russian.",
+        "What's New and the Telegram bot follow the same language."
+      ]
+    },
+    {
+      "version": "0.4.236",
+      "date": "2026-11-28T22:23:15Z",
+      "items": [
+        "Settings, Terminal Presets and the bot's window stay above the canvas: a click on the canvas only takes the focus, the window stays in sight.",
+        "Clicks go through the canvas to the app below only with the Empty background.",
+        "An empty task goes by itself once you leave it: to another place in the note, another window or another app.",
+        "Folder Access in Settings shows a check when Full Disk Access is given.",
+        "The canvas card on a right click has only Terminal and Note now, without the Overview and Actual Size row."
+      ]
+    },
+    {
+      "version": "0.4.235",
+      "date": "2026-11-28T22:09:13Z",
+      "items": [
+        "⌘Z in a note brings back a task deleted with its cross, and ⌘⇧Z deletes it again."
+      ]
+    },
+    {
+      "version": "0.4.234",
+      "date": "2026-11-28T22:04:35Z",
+      "items": [
+        "The reply field under a task opens a second sooner: after 2.5 seconds of hovering instead of 3.5."
+      ]
+    },
+    {
+      "version": "0.4.233",
+      "date": "2026-11-28T22:00:20Z",
+      "items": [
+        "The plus in an empty cell answers the whole cell, not only the plus itself: on hover the dashed line and the button turn blue together, as on the first-run page.",
+        "Settings has no search any more: there are few settings, all in sight at once.",
+        "Folder Access in Settings shows a green check once Qeepl has Full Disk Access; a click opens that list in System Settings."
+      ]
+    },
+    {
+      "version": "0.4.232",
+      "date": "2026-11-28T21:38:10Z",
+      "items": [
+        "From Settings and Terminal Presets a click on the canvas brings you back to Qeepl instead of the app below.",
+        "Settings is tidier: a roomy header, the same 20 pt margins everywhere, Empty, Blur and Solid not squeezed.",
+        "Terminal Presets has the same look: the same header and margins, the list in a rounded group, text in the middle of each row.",
+        "Docked agents' windows fall asleep again.",
+        "In the bot, a \"→ Agent: …\" message with its Screenshot button goes by itself once you looked at the agent, or 10 minutes after it finished."
+      ]
+    },
+    {
+      "version": "0.4.231",
+      "date": "2026-11-28T20:54:20Z",
+      "items": [
+        "The pluses beside windows that show with Option light up under the pointer like the dock knob: a blue circle that grows."
+      ]
+    },
+    {
+      "version": "0.4.230",
+      "date": "2026-11-28T20:43:20Z",
+      "items": [
+        "A new person's first Qeepl: a frosted canvas with a single plus and its \"New terminal\" caption, the camera holding still on it until the first window.",
+        "A new terminal offers only the subscriptions found on the person's own Mac: Claude and each of its profiles, Codex, Gemini, Kimi, each row in its subscription's color.",
+        "Above the first terminal: \"There was supposed to be a manual here. But your Claude already knows all about Qeepl. Just ask it.\"",
+        "Claude knows Qeepl by itself: Qeepl puts its `qeepl` skill into every Claude profile and connects its MCP where it is missing."
+      ]
+    },
+    {
+      "version": "0.4.229",
+      "date": "2026-11-28T20:21:53Z",
+      "items": [
+        "The menu bar keeps only Qeepl, File, Edit, View and Help; everything you set once in a while is in Qeepl > Settings… (⌘,), one page.",
+        "Note color, light or dark notes and sharing are in the note's right-click card; notes are dark by default.",
+        "A right click in a terminal opens a card too: larger and smaller text, light or dark terminals, Lock Window.",
+        "Agents can do what you can: the same settings, reopening a closed window, undo and redo, note colors, renaming profiles."
+      ]
+    }
+  ]
+}
