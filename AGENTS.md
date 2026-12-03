@@ -82,6 +82,8 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
   холсте), куда положить PNG (Codex сохраняет в `~/.codex/generated_images/<session>/`, просить
   копировать в `qa.noindex/`). Референсы: скриншоты настоящего Qeepl без личного (переписки, имена,
   токены). Потом PNG → webp через sharp в `public/features/`.
+- Локально, не в репо: исходные PNG фич в `qa.noindex/features-png/` (источник для пережатия),
+  задания в `qa.noindex/codex-tasks/`, кадры сравнения с getcorder.com в `qa.noindex/shots/` и `ref/`.
 
 ## Проверка перед выкладкой
 
