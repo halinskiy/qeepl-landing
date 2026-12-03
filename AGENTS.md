@@ -16,9 +16,17 @@
 
 ## Где что
 
-- `content/copy.json`: все тексты страницы, меню, FAQ, футер. Правка текста = правка этого файла.
-- `src/app/`: `layout.tsx` (meta, OG, JSON-LD), страницы `/`, `/install/`, `/privacy-policy/`, `/terms/`,
-  `manifest.ts`, `robots.ts`, `sitemap.ts`.
+- `content/copy.json`: все тексты главной, меню, FAQ, футер. Правка текста = правка этого файла.
+- `content/facts.json`: общие факты (определение, требования, подпись, данные, MCP-команды) для JSON-LD,
+  llms.txt и страниц. `content/release.json`: последний релиз (версия, дата, DMG), пишет скрипт сборки.
+- `content/pages/*.json`: тексты /download/, /changelog/, /docs/quick-start/, /docs/mcp/ (блоки p, ul, ol,
+  code, table, figure, h3; внутри строк `code`, [ссылка](/путь/), **жирный**, подстановки `{{version}}` и
+  др. из `docVars()` в `src/lib/doc-content.ts`; неизвестная подстановка роняет сборку).
+  `content/changelog.json`: пункты changelog (см. ниже).
+- `src/app/`: `layout.tsx` (общие meta), страницы `/`, `/download/`, `/changelog/`, `/docs/quick-start/`,
+  `/docs/mcp/`, `/install/`, `/privacy-policy/`, `/terms/`, `llms.txt`, `llms-full.txt`, `manifest.ts`,
+  `robots.ts`, `sitemap.ts`.
+- `src/components/docs/DocBody.tsx`: страницы из `content/pages/*.json` в оболочке legal-страниц.
 - `src/components/sections/`: секции главной по порядку из `src/app/page.tsx`.
 - `src/components/hero/HeroVideo.*`: запись настоящего Qeepl в hero (`public/hero/hero.webm`, `hero.mp4`,
   постер `hero-poster.webp` = первый кадр). Видео грузится и играет только из скрипта: при reduced motion
@@ -41,9 +49,10 @@ npm ci
 npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результат в out/
 ```
 
-`sync-qeepl-version.mjs` берёт `releases/latest` из публичного `halinskiy/qeepl-updates` и обновляет
-запасной URL, имя DMG и версию в `InstallClient.tsx` и `softwareVersion` в `layout.tsx`. Без сети
-сборка не падает. Живая страница `/install/` сама спрашивает GitHub API и качает свежий `Qeepl-*.dmg`
+`sync-qeepl-version.mjs` берёт `releases/latest` из публичного `halinskiy/qeepl-updates`, пишет
+`content/release.json` (версия, `publishedAt`, DMG; коммитить) и обновляет запасной URL, имя DMG и версию
+в `InstallClient.tsx`. JSON-LD, /download/, /changelog/, sitemap и llms.txt читают версию только из
+`release.json` (`src/lib/release.ts`). Без сети сборка не падает. Живая страница `/install/` сама спрашивает GitHub API и качает свежий `Qeepl-*.dmg`
 скрытым iframe; список «What is new» появляется, только если в описании релиза есть пункты.
 
 Локальный просмотр: раздать `out/` под путём `/qeepl-landing/` (папка с симлинком
@@ -51,6 +60,27 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
 
 Выкладка: пуш в `main` запускает `.github/workflows/deploy.yml` (сборка и GitHub Pages). Pages на
 бесплатном плане работает только у публичного репо.
+
+## Поиск и ИИ-ассистенты
+
+План и аудит: `docs/research/ai-search/`. Что устроено на сайте:
+- Реестр страниц `src/lib/site-pages.ts` (путь, имя, строка для llms.txt, источники для даты). Новая
+  индексируемая страница добавляется туда один раз: её подхватят sitemap, хлебные крошки и llms.txt.
+- `pageMeta()` (`src/lib/page-meta.ts`): у каждой страницы свои title, description, canonical, og:url,
+  Twitter и ссылка на llms.txt в `<head>`. Объекты openGraph/alternates в Next заменяются, а не сливаются.
+- JSON-LD по страницам (`src/lib/structured-data.ts`, `<JsonLd>` в теле страницы): на главной WebSite,
+  WebPage, Organization (3mpq Studio), SoftwareApplication и FAQPage; на остальных WebPage или TechArticle
+  (docs) и BreadcrumbList; на /install/ ничего (noindex). FAQPage только на главной.
+- `llms.txt` и `llms-full.txt` собирает `src/lib/llms.ts` из тех же источников. Строки про сервис багажа
+  и «closed source» не писать без решения владельца.
+- Даты в sitemap честные (`src/lib/page-dates.ts`): последний коммит источников страницы или дата релиза
+  для страниц с версией. Поэтому в `deploy.yml` checkout с `fetch-depth: 0`; в мелком клоне дат нет.
+- Ответы FAQ всегда в HTML: аккордеон прячет закрытые (`inert`, grid 0fr), но не размонтирует.
+- Hero виден без JS: появление через CSS (`.hero-enter`), не через начальное состояние framer.
+- Changelog: `npm run changelog` на маке, где есть `~/qeepl/docs/changelog.en.md` (на CI его нет),
+  пишет `content/changelog.json`: первая фраза каждого пункта, без имён, внутренних инструментов и
+  стоп-слов, даты из GitHub releases API. Запускать после выпусков с новыми пунктами и коммитить.
+  `--verbose` показывает выброшенные пункты.
 
 ## Аналитика
 
@@ -112,6 +142,8 @@ ffmpeg -i out/master.mp4 -c:v libvpx-vp9 -b:v 0 -crf 40 -row-mt 1 -an out/hero.w
 ## Проверка перед выкладкой
 
 - `npm run build` без ошибок.
+- В `out/`: ответы FAQ в `index.html`, на каждой странице один `application/ld+json` (на /install/ ни
+  одного), `FAQPage` только в `index.html`, есть `llms.txt` и `llms-full.txt`.
 - `grep -ri corder src content public scripts` пусто.
 - Скриншоты 1440 и 390 рядом с getcorder.com: та же композиция, ничего не прибито к краю, нет
   горизонтального скролла. Браузер только Nothing (MCP `nothing`, своя фоновая вкладка).
