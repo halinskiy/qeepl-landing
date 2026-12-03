@@ -110,7 +110,7 @@ button:focus:not(:focus-visible) {
 .cta-pill--primary {
   background-color: var(--color-accent) !important;
   border: 1px solid var(--color-accent) !important;
-  color: var(--color-bg) !important;
+  color: var(--color-on-accent) !important;
 }
 .cta-pill--primary:hover {
   background-color: var(--color-accent-hover, #2459b8) !important;
@@ -259,7 +259,7 @@ button.cta-pill {
   color: var(--color-text);
 }
 .nav-cta--scroll-state:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color: rgba(255, 255, 255, 0.06);
   border-color: var(--color-text);
   color: var(--color-text);
 }
@@ -267,15 +267,15 @@ button.cta-pill {
 [data-component="Nav"][data-scrolled="true"] .nav-cta--scroll-state {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-bg);
+  color: var(--color-on-accent);
 }
 [data-component="Nav"][data-scrolled="true"] .nav-cta--scroll-state svg {
-  color: var(--color-bg);
+  color: var(--color-on-accent);
 }
 [data-component="Nav"][data-scrolled="true"] .nav-cta--scroll-state:hover {
-  background-color: var(--color-accent-deep, #173b7a);
-  border-color: var(--color-accent-deep, #173b7a);
-  color: var(--color-bg);
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
 }
 
 @media (max-width: 640px) {
@@ -944,7 +944,7 @@ button.cta-pill {
     line-height: 1;
     letter-spacing: -0.02em;
     font-weight: 500;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     margin-bottom: 8px;
   }
   .hiw-text__heading {
@@ -1065,11 +1065,11 @@ button.cta-pill {
 }
 .works-with-rows::before {
   left: 0;
-  background: linear-gradient(to right, var(--color-bg), rgba(255, 255, 255, 0));
+  background: linear-gradient(to right, var(--color-bg), transparent);
 }
 .works-with-rows::after {
   right: 0;
-  background: linear-gradient(to left, var(--color-bg), rgba(255, 255, 255, 0));
+  background: linear-gradient(to left, var(--color-bg), transparent);
 }
 
 .works-with-marquee {
@@ -1118,7 +1118,7 @@ button.cta-pill {
   font-size: 15px;
   font-weight: 500;
   color: var(--color-text);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -1318,7 +1318,7 @@ button.cta-pill {
   transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .site-footer__studio:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 /* Heart glyph next to '3mpq Studio'. Tiny optical lift so the emoji
@@ -1417,7 +1417,7 @@ button.cta-pill {
     background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .site-footer__social:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   border-color: var(--color-accent);
   background: rgba(var(--color-accent-rgb), 0.06);
 }
@@ -1488,7 +1488,7 @@ button.cta-pill {
 }
 
 .legal-page .legal-body a {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -2051,13 +2051,13 @@ button.cta-pill {
  * comfortable reading column. */
 
 .install-page__manual-link {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 500;
 }
 .install-page__manual-link:hover {
-  color: var(--color-accent-deep, #173b7a);
+  color: var(--color-accent-text-hover);
 }
 /* Support line under the install steps. */
 .install-page__help {
@@ -2234,7 +2234,7 @@ button.cta-pill {
   margin: 0;
 }
 .install-step-card__label em {
-  color: var(--color-accent-deep, #173b7a);
+  color: var(--color-accent-text-hover);
   font-style: normal;
   font-weight: 500;
 }
@@ -2273,7 +2273,7 @@ button.cta-pill {
 }
 .install-page__ghost-cta:hover {
   border-color: var(--color-text);
-  background-color: rgba(0, 0, 0, 0.03);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 /* ----------------------------------------------------------------------
@@ -2427,7 +2427,7 @@ button.cta-pill {
 }
 .consent-banner__cta--ghost:hover {
   border-color: var(--color-text);
-  background-color: rgba(0, 0, 0, 0.03);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .consent-banner__policy {
@@ -2435,13 +2435,13 @@ button.cta-pill {
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .consent-banner__policy:hover {
-  color: var(--color-accent-deep, #173b7a);
+  color: var(--color-accent-text-hover);
 }
 
 /* ----------------------------------------------------------------------
@@ -2454,7 +2454,7 @@ button.cta-pill {
   justify-content: space-between;
   height: 56px;
   padding: 0 16px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(11, 12, 15, 0.9);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--color-border);

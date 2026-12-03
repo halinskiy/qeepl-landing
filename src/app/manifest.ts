@@ -15,14 +15,12 @@ export default function manifest(): MetadataRoute.Manifest {
       "An endless canvas on your Mac for terminals and notes. Run Claude Code and Codex side by side and see which one needs you.",
     start_url: withBase("/"),
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    background_color: "#0b0c0f",
+    theme_color: "#0b0c0f",
     orientation: "portrait",
     icons: [
       { src: withBase("/icon-192.png"), sizes: "192x192", type: "image/png", purpose: "any" },
       { src: withBase("/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: withBase("/icon-192.png"), sizes: "192x192", type: "image/png", purpose: "maskable" },
-      { src: withBase("/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     categories: ["productivity", "developer", "utilities"],
   };

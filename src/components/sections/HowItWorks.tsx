@@ -248,7 +248,7 @@ function Ghost() {
           height="726"
           rx="14"
           fill="none"
-          stroke="rgba(10, 10, 10, 0.07)"
+          stroke="rgba(255, 255, 255, 0.08)"
           strokeWidth="3"
           strokeDasharray="18 12"
           vectorEffect="non-scaling-stroke"

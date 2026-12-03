@@ -88,7 +88,6 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: withBase("/icon.svg"), type: "image/svg+xml" },
       { url: withBase("/favicon-32.png"), sizes: "32x32", type: "image/png" },
       { url: withBase("/favicon-16.png"), sizes: "16x16", type: "image/png" },
     ],
@@ -109,7 +108,7 @@ export const metadata: Metadata = {
   },
   other: {
     // Browser UI colour matches --color-bg.
-    "theme-color": "#ffffff",
+    "theme-color": "#0b0c0f",
   },
 };
 

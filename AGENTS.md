@@ -2,12 +2,14 @@
 
 Лендинг Qeepl: статический сайт на GitHub Pages, https://halinskiy.github.io/qeepl-landing/.
 Вёрстка, отступы, анимации и компоненты взяты один в один с лендинга getcorder.com (того же автора),
-тексты, картинки и иконки свои. Акцент синий `#2f6fdb` вместо зелёного, остальное из той же системы.
+тексты, картинки и иконки свои. Тема только тёмная (решение заказчика), акцент синий `#2f6fdb`.
 
 ## Стек
 
 - Next.js 15 (App Router, `output: "export"`, `trailingSlash: true`), React 19, TypeScript strict.
-- Tailwind CSS 4: токены в `tokens.css` (`@theme`), остальное в `src/app/globals.css`.
+- Tailwind CSS 4: токены в `tokens.css` (`@theme`), остальное в `src/app/globals.css`. Цвета только через
+  токены. Синий для заливок `--color-accent`, для текста на тёмном `--color-accent-text` (контраст 6.4:1),
+  текст на синей заливке `--color-on-accent`. Контраст текста не ниже 4.5:1.
 - framer-motion 12: появление hero, морф «присутствия» (hero → окно How it works → кружок в углу →
   карточка скачивания), смена кадров How it works. Плавный скролл нативный, без JS-библиотек.
 - Шрифты IBM Plex Sans / Serif / Mono через `next/font`.
@@ -69,9 +71,11 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
 ## Картинки
 
 - Иконки: `npm run seo:assets` режет favicon, apple-icon, PWA-иконки и знак для меню из
-  `assets/qeepl-icon.png` (копия `~/qeepl/assets/icon/art.png`) и `assets/qeepl-icon.svg`.
-- `public/og-image.png` (1200×630): заголовок «Every Agent in Sight» и снимок hero-холста в 2x, снят
-  вручную в браузере. Меняется hero, переснять.
+  `assets/qeepl-icon-1024.png` = `icon_512x512@2x.png` из `Qeepl.icns` приложения
+  (`iconutil -c iconset /Applications/Qeepl.app/Contents/Resources/Qeepl.icns`). Скрипт вырезает сквиркл
+  и убирает тень macOS: углы прозрачные на любом фоне. Иконка в приложении сменилась: повторить.
+- `public/og-image.png` (1200×630): знак, «Every Agent in Sight», подзаголовок на тёмном фоне. Снят
+  вручную в браузере (Nothing, 1200×630 @2x, затем уменьшен sharp). Меняется заголовок, переснять.
 - `public/features/*.webp`: кадры How it works (`how-*`) и сетки фич (`feat-*`), 1536×1024 (3:2), webp q82.
   Генерируются через Codex по заданию на каждую картинку:
   ```

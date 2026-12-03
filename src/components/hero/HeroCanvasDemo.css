@@ -8,7 +8,7 @@
    ───────────────────────────────────────────────────────────── */
 
 .hero-library-demo {
-  --qc-canvas: #ebeae7;
+  --qc-canvas: #16171b;
   --qc-win: #1f1f20;
   --qc-win-line: #38383a;
   --qc-text: #ecece9;
@@ -29,7 +29,7 @@
   aspect-ratio: 1180 / 720;
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid #d8d8d4;
+  border: 1px solid var(--color-border-strong);
   background: var(--qc-canvas);
   font-family: var(--qc-ui);
   text-align: left;

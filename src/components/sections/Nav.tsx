@@ -59,14 +59,14 @@ export function Nav() {
         style={{
           height: "56px",
           backgroundColor: scrolled
-            ? "rgba(255, 255, 255, 0.85)"
-            : "rgba(255, 255, 255, 0.72)",
-          border: "1px solid rgba(0, 0, 0, 0.07)",
+            ? "rgba(19, 20, 24, 0.88)"
+            : "rgba(19, 20, 24, 0.72)",
+          border: "1px solid rgba(255, 255, 255, 0.08)",
           backdropFilter: "saturate(180%) blur(20px)",
           WebkitBackdropFilter: "saturate(180%) blur(20px)",
           boxShadow: scrolled
-            ? "0 6px 22px rgba(0, 0, 0, 0.08)"
-            : "0 4px 14px rgba(0, 0, 0, 0.05)",
+            ? "0 6px 22px rgba(0, 0, 0, 0.45)"
+            : "0 4px 14px rgba(0, 0, 0, 0.3)",
           transition:
             "background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1)",
         }}
@@ -88,7 +88,7 @@ export function Nav() {
         <span
           aria-hidden
           className="mx-2 hidden h-5 w-px md:block"
-          style={{ backgroundColor: "rgba(0, 0, 0, 0.1)" }}
+          style={{ backgroundColor: "rgba(255, 255, 255, 0.12)" }}
         />
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -229,8 +229,8 @@ export function Nav() {
 }
 
 function QeeplMark() {
-  // The Qeepl app icon, cut from the app's own art (white rounded square
-  // with the terminal prompt). 128 for 1x, 256 for 2x and up.
+  // The Qeepl app icon: the squircle from Qeepl.icns, transparent
+  // corners. 128 for 1x, 256 for 2x and up.
   return (
     <img
       src={withBase("/brand-mark-128.png")}

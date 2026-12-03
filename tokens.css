@@ -1,9 +1,9 @@
 /*
  * qeepl-landing: complete token set.
  *
- * Black and white like the Qeepl icon, one blue accent taken from the
- * switches in Qeepl's Settings. White background, IBM Plex serif/sans/mono.
- * Change the accent here and the whole page follows.
+ * Dark like the Qeepl canvas, one blue accent taken from the switches in
+ * Qeepl's Settings. Dark is the only theme. IBM Plex serif/sans/mono.
+ * Change a token here and the whole page follows.
  */
 
 @theme {
@@ -17,27 +17,34 @@
   --color-accent-hover: #2459b8;
   --color-accent-subtle: rgba(47, 111, 219, 0.08);
   --color-accent-soft: rgba(47, 111, 219, 0.18);
-  --color-accent-deep: #173b7a;
+  --color-accent-deep: #1f4fa8;
+  /* Blue for TEXT on the dark page: the fill blue reads 4.1:1 on the
+     background, this one 6.4:1. Fills (buttons) keep --color-accent. */
+  --color-accent-text: #5a92f2;
+  /* Text and glyphs on an accent fill (white on #2f6fdb is 4.75:1). */
+  --color-on-accent: #ffffff;
+  --color-accent-text-hover: #8cb4f7;
 
   /* =====================================================================
    * HEADLINE WORD: the one tinted word in the hero headline and the
    * footer slogan. Same blue as the accent.
    * ===================================================================== */
-  --rec: var(--color-accent);
+  --rec: var(--color-accent-text);
 
   /* =====================================================================
-   * NEUTRAL — warm-paper light palette aligned with the macOS app
+   * NEUTRAL: dark, near-black with a cool tint. Contrast on --color-bg:
+   * text 16.5:1, muted 8:1, subtle 6:1.
    * ===================================================================== */
-  --color-bg: #ffffff;
-  --color-surface: #f7f7f6;
-  --color-surface-2: #fafaf8;
-  --color-surface-3: #f3f3f1;
-  --color-border: #ececea;
-  --color-border-strong: #d8d8d4;
-  --color-text: #0e0e0d;
-  --color-text-muted: #6b6b68;
-  --color-text-subtle: #a0a09c;
-  --color-text-faint: #d4d4d4;
+  --color-bg: #0b0c0f;
+  --color-surface: #131418;
+  --color-surface-2: #101114;
+  --color-surface-3: #18191e;
+  --color-border: #23252b;
+  --color-border-strong: #32353c;
+  --color-text: #ececea;
+  --color-text-muted: #a4a6ad;
+  --color-text-subtle: #8b8e96;
+  --color-text-faint: #3a3d44;
 
   /* =====================================================================
    * TYPOGRAPHY — Plex trio, fluid display scale
@@ -81,6 +88,10 @@
 }
 
 ::selection {
-  background: rgba(47, 111, 219, 0.22);
+  background: rgba(90, 146, 242, 0.35);
   color: inherit;
+}
+
+:root {
+  color-scheme: dark;
 }
