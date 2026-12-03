@@ -1359,7 +1359,11 @@ button.cta-pill {
   color: var(--color-accent-text);
 }
 
-/* Quiet llms.txt link at the right of the baseline. */
+.site-footer__sep {
+  padding: 0 4px;
+}
+
+/* Quiet llms.txt link after the copyright. */
 .site-footer__llms {
   color: var(--color-text-subtle);
   text-decoration: none;
