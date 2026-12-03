@@ -104,58 +104,6 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD structured data: SoftwareApplication + Organization + WebSite +
-// FAQPage, one <script type="application/ld+json"> in the head.
-const JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${SITE_URL}/#software`,
-      name: "Qeepl",
-      url: `${SITE_URL}/`,
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "macOS 14 or later (Apple Silicon)",
-      description: copy.meta.description,
-      image: `${SITE_URL}/og-image.png`,
-      softwareVersion: "0.4.338",
-      downloadUrl: `${SITE_URL}/install/`,
-      featureList: copy.features.cells.map((c) => c.heading).join(", "),
-    },
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#org`,
-      name: "Qeepl",
-      url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/icon-512.png`,
-      sameAs: ["https://github.com/halinskiy/qeepl-updates"],
-      email: copy.support.email,
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "customer support",
-        email: copy.support.email,
-      },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#site`,
-      url: `${SITE_URL}/`,
-      name: "Qeepl",
-      publisher: { "@id": `${SITE_URL}/#org` },
-      inLanguage: "en",
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/#faq`,
-      mainEntity: copy.faq.items.map(({ q, a }) => ({
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a },
-      })),
-    },
-  ],
-};
-
 // Synchronous pre-hydration script: read `?motion=0` and `prefers-reduced-motion`
 // before first paint and set <html data-motion="off"> so global CSS short-circuits
 // any motion (including native CSS animation-timeline scroll-driven work). Runs
@@ -190,13 +138,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {PLAUSIBLE_DOMAIN && (
           <link rel="preconnect" href="https://plausible.io" crossOrigin="" />
         )}
-        {/* Structured data: SoftwareApplication + Organization + WebSite.
-         * Inline before scripts so Googlebot encounters it early in HEAD. */}
-        <script
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
-        />
         <script
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: MOTION_BOOTSTRAP_SCRIPT }}

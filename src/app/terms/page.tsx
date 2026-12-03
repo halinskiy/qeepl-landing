@@ -1,14 +1,19 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/seo/JsonLd";
 import { copy } from "@/content/copy";
 import { pageMeta } from "@/lib/page-meta";
+import { pageGraph } from "@/lib/structured-data";
+
+const TITLE = "Terms";
+const DESCRIPTION =
+  "Plain-language terms for Qeepl, the free Mac app for terminals and notes: no account, nothing to pay, and the agents you run stay your responsibility.";
 
 export const metadata: Metadata = pageMeta({
   path: "/terms/",
-  title: "Terms",
-  description:
-    "Plain-language terms for Qeepl, the free Mac app for terminals and notes: no account, nothing to pay, and the agents you run stay your responsibility.",
+  title: TITLE,
+  description: DESCRIPTION,
   ogTitle: "Qeepl Terms",
 });
 
@@ -23,6 +28,7 @@ const EMAIL = copy.support.email;
 export default function TermsPage() {
   return (
     <main data-component="TermsPage" data-source={DATA_SOURCE} className="legal-page">
+      <JsonLd data={pageGraph("terms", { title: `${TITLE} | Qeepl`, description: DESCRIPTION })} />
       <div className="page-container py-16 md:py-24">
         <div className="mx-auto max-w-[1080px]">
           <h1 className="install-page__heading">Terms</h1>

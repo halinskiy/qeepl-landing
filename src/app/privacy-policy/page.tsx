@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/seo/JsonLd";
 import { copy } from "@/content/copy";
 import { pageMeta } from "@/lib/page-meta";
+import { pageGraph } from "@/lib/structured-data";
+
+const TITLE = "Privacy Policy";
+const DESCRIPTION =
+  "What the Qeepl Mac app and this site send, and what stays on your Mac. Diagnostics, not analytics: no window titles, file paths, clipboard or keystrokes.";
 
 export const metadata: Metadata = pageMeta({
   path: "/privacy-policy/",
-  title: "Privacy Policy",
-  description:
-    "What the Qeepl Mac app and this site send, and what stays on your Mac. Diagnostics, not analytics: no window titles, file paths, clipboard or keystrokes.",
+  title: TITLE,
+  description: DESCRIPTION,
   ogTitle: "Qeepl Privacy Policy",
 });
 
@@ -28,6 +33,7 @@ export default function PrivacyPolicyPage() {
       data-source={DATA_SOURCE}
       className="legal-page"
     >
+      <JsonLd data={pageGraph("privacy", { title: `${TITLE} | Qeepl`, description: DESCRIPTION })} />
       <div className="page-container py-16 md:py-24">
         <div className="mx-auto max-w-[1080px]">
           <h1 className="install-page__heading">Privacy Policy</h1>

@@ -13,8 +13,10 @@ import {
   QeeplPresenceFormSentinel,
   QeeplPresenceStaticSection,
 } from "@/components/presence/QeeplPresence";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { copy } from "@/content/copy";
 import { pageMeta } from "@/lib/page-meta";
+import { homeGraph } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMeta({
   path: "/",
@@ -27,6 +29,9 @@ export const metadata: Metadata = pageMeta({
 export default function HomePage() {
   return (
     <main id="top">
+      {/* Structured data for the home page only: WebSite, the app, the
+          studio and the FAQ (src/lib/structured-data.ts). */}
+      <JsonLd data={homeGraph()} />
       <SmoothAnchors />
       <Hero />
       <hr className="section-divider" />

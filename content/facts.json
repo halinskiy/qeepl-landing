@@ -1,0 +1,38 @@
+{
+  "oneLiner": "Qeepl puts terminals and notes on one endless canvas on your Mac, so you can run Claude Code, Codex and other coding agents side by side and see which one needs you.",
+  "definition": "Qeepl is a free macOS app: an endless, zoomable canvas for terminals and notes, made for running several coding agents at once.",
+  "summary": "Qeepl is a free macOS app that puts terminals and notes on one endless, zoomable canvas. It is made for running several coding agents at once (Claude Code, Codex, Gemini, Kimi) and seeing which one is working and which one needs you. macOS 14 or later on Apple Silicon. No account.",
+  "disambiguatingDescription": "Qeepl the macOS app for developers: terminals and notes on one zoomable canvas, with an MCP server for coding agents.",
+  "applicationSubCategory": "Terminal workspace for coding agents",
+  "os": "macOS 14 or later",
+  "processor": "Apple Silicon (M1 and newer)",
+  "processorRequirements": "Apple Silicon (M1 or newer). Intel Macs are not supported.",
+  "notSupported": "Intel Macs, Windows and Linux",
+  "language": "English",
+  "price": "Free download. No account and nothing to sign up for. Your agents keep using your own subscriptions.",
+  "signed": "The app and the DMG are signed with Developer ID and notarized by Apple.",
+  "updates": "Qeepl updates itself. A new version installs after a short pause in your typing, and terminals keep running through the restart.",
+  "dataLocation": "Terminals, notes, settings and profiles stay on the Mac under `~/Library/Application Support/Qeepl/`, the log under `~/Library/Logs/Qeepl/`.",
+  "canvas": [
+    "Terminals: every window is a real zsh shell on the Mac. Claude Code, Codex, vim, htop, ssh, tmux and git run as they do anywhere else. A new terminal offers the agents it finds on the Mac (Claude and each Claude profile, Codex, Gemini, Kimi) and starts one with a digit; Esc keeps a plain shell.",
+    "Notes: task lists. Dock a note to a terminal with the knob on the seam; the agent keeps its tasks there, marks the one it is on, and asks you right in the note.",
+    "There is no browser, code editor or other apps' windows on the canvas. Links and files open in the Mac's own apps."
+  ],
+  "moreFeatures": [
+    "Restarts: terminals keep running through Qeepl restarts and updates; windows, notes and conversations come back where they were. An interactive ssh session comes back to the same remote session when tmux is installed on the server.",
+    "Two Macs: run Qeepl on both Macs on the same network (or a Tailscale network you set up) and connect them in Settings > Macs. The other Mac's windows appear as live mirrors with an amber frame; what you type runs there; notes sync both ways. Data goes directly between the two Macs.",
+    "Phone: a Telegram bot of your own (made with @BotFather, token pasted in Settings) tells you when an agent waits and takes your answer.",
+    "Shared notes: Share Note publishes a note as a web page on your own Cloudflare account; people can comment from the web."
+  ],
+  "privacy": [
+    "Terminals and notes stay on the Mac. No Qeepl account, no Qeepl server for your work.",
+    "Qeepl sends diagnostics, not analytics: crash reports, counters, timings, app version, a random install ID, Mac model, macOS version and the Mac's name (used to tell two linked Macs apart). Never window titles, file paths, terminal or note content, clipboard or keystrokes.",
+    "This website sets no cookies and runs no analytics."
+  ],
+  "mcp": {
+    "binary": "/Applications/Qeepl.app/Contents/MacOS/qeeplctl",
+    "claude": "claude mcp add --scope user qeepl -- /Applications/Qeepl.app/Contents/MacOS/qeeplctl mcp",
+    "codex": "[mcp_servers.qeepl]\ncommand = \"/Applications/Qeepl.app/Contents/MacOS/qeeplctl\"\nargs = [\"mcp\"]",
+    "notRunning": "Qeepl must be running; otherwise the tools answer \"Qeepl is not running\"."
+  }
+}
