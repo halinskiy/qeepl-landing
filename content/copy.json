@@ -1,8 +1,8 @@
 {
   "meta": {
     "lang": "en",
-    "title": "Qeepl: one canvas for all your agents on the Mac",
-    "description": "Qeepl is an endless canvas on your Mac where terminals and notes sit side by side. Run Claude Code and Codex at once, keep their tasks next to them and see which one needs you. Free to download for macOS 14 or later on Apple Silicon",
+    "title": "Qeepl: run Claude Code and Codex side by side on your Mac",
+    "description": "Qeepl is a free Mac app: terminals and notes on one endless canvas. Run Claude Code and Codex side by side, see which needs you. macOS 14+, Apple Silicon.",
     "ogTitle": "Qeepl. Every agent in sight",
     "ogDescription": "An endless canvas on your Mac for terminals and notes. Run Claude Code and Codex side by side and see which one needs you"
   },

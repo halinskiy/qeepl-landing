@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 
+const TITLE = "Not found | Qeepl";
+const DESCRIPTION =
+  "The page you were looking for moved or never existed. Head back to the Qeepl home page.";
 
+// No canonical and no og:url: a missing page has no address of its own.
 export const metadata: Metadata = {
-  title: { absolute: "Not found | Qeepl" },
-  description:
-    "The page you were looking for moved or never existed. Head back to the Qeepl home page.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   robots: { index: false, follow: true },
+  alternates: { canonical: null },
+  openGraph: { title: TITLE, description: DESCRIPTION },
+  twitter: { title: TITLE, description: DESCRIPTION },
 };
 
 const DATA_SOURCE = "src/app/not-found.tsx";

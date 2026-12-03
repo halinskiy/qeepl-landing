@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 
 import { copy } from "@/content/copy";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/privacy-policy/",
   title: "Privacy Policy",
   description:
     "What the Qeepl Mac app and this site send, and what stays on your Mac. Diagnostics, not analytics: no window titles, file paths, clipboard or keystrokes.",
-  alternates: { canonical: "/privacy-policy/" },
-};
+  ogTitle: "Qeepl Privacy Policy",
+});
 
 const DATA_SOURCE = "src/app/privacy-policy/page.tsx";
 

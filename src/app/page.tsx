@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { Fit } from "@/components/sections/Fit";
 import { Faq } from "@/components/sections/Faq";
 import { Features } from "@/components/sections/Features";
@@ -11,6 +13,16 @@ import {
   QeeplPresenceFormSentinel,
   QeeplPresenceStaticSection,
 } from "@/components/presence/QeeplPresence";
+import { copy } from "@/content/copy";
+import { pageMeta } from "@/lib/page-meta";
+
+export const metadata: Metadata = pageMeta({
+  path: "/",
+  title: { absolute: copy.meta.title },
+  description: copy.meta.description,
+  ogTitle: copy.meta.ogTitle,
+  ogDescription: copy.meta.ogDescription,
+});
 
 export default function HomePage() {
   return (

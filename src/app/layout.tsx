@@ -11,6 +11,8 @@ import { Nav } from "@/components/sections/Nav";
 
 import { copy } from "@/content/copy";
 import { SITE_URL, withBase } from "@/lib/base-path";
+import { OG_IMAGE } from "@/lib/page-meta";
+import { STUDIO_URL } from "@/lib/site";
 
 import "./globals.css";
 
@@ -44,9 +46,9 @@ export const metadata: Metadata = {
   },
   description: copy.meta.description,
   applicationName: "Qeepl",
-  authors: [{ name: "Qeepl", url: `${SITE_URL}/` }],
-  creator: "Qeepl",
-  publisher: "Qeepl",
+  authors: [{ name: "3mpq Studio", url: STUDIO_URL }],
+  creator: "3mpq Studio",
+  publisher: "3mpq Studio",
   keywords: [
     "qeepl",
     "mac canvas for terminals",
@@ -59,32 +61,22 @@ export const metadata: Metadata = {
     "mcp canvas",
   ],
   category: "developer tools",
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
+  // Canonical, og:url and the page's own og:title live in each page's
+  // metadata (src/lib/page-meta.ts). These are only the defaults for a
+  // page that sets none, so they carry no URL.
   openGraph: {
     title: copy.meta.ogTitle,
     description: copy.meta.ogDescription,
     type: "website",
     locale: "en_US",
     siteName: "Qeepl",
-    url: `${SITE_URL}/`,
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        secureUrl: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Qeepl. Every agent in sight. Terminals and notes on one endless canvas on your Mac.",
-        type: "image/png",
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: copy.meta.ogTitle,
     description: copy.meta.ogDescription,
-    images: [`${SITE_URL}/og-image.png`],
+    images: [OG_IMAGE.url],
   },
   icons: {
     icon: [

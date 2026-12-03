@@ -2,12 +2,15 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 import { copy } from "@/content/copy";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/terms/",
   title: "Terms",
-  description: "Terms of use for Qeepl, the canvas for terminals and notes on your Mac, in plain language.",
-  alternates: { canonical: "/terms/" },
-};
+  description:
+    "Plain-language terms for Qeepl, the free Mac app for terminals and notes: no account, nothing to pay, and the agents you run stay your responsibility.",
+  ogTitle: "Qeepl Terms",
+});
 
 const DATA_SOURCE = "src/app/terms/page.tsx";
 
