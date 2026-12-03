@@ -34,8 +34,9 @@ export const SEGMENTS: Segment[] = [
   { src: "c", from: 8.6, to: 13.9, rate: 3 },
   { src: "c", from: 13.9, to: 15.4, rate: 1 }, // done, Done 2
   { src: "d", from: 4.9, to: 7.6, rate: 1.2, fade: 0.35 }, // agents get work
-  { src: "d", from: 7.6, to: 8.45, rate: 1 }, // Qeepl pulls the camera out
-  // 8.45-9.2 cut: an idle hover hint (dashed empty cell) flashes at the top edge.
+  // 7.6-9.2 cut: Qeepl pulls its camera out with a cross-dissolve (a double
+  // exposure in the frame) and an idle hover hint flashes at the top edge.
+  // The edit cuts to the overview instead and zooms out of it (PULL_OUT).
   { src: "d", from: 9.2, to: 11.5, rate: 1 }, // overview; loops into segment 0
 ];
 
@@ -76,6 +77,13 @@ export const CHECKOUT_CLOSE = { x: 800, y: 488, w: 850 };
 
 export type Cam = { t: number; z: number; x: number; y: number };
 
+// The cut from the close take d to its overview: in d the overview is the close
+// frame scaled by 0.563 (both dock knobs and the note title line up). At z 1/0.563
+// around this point the overview frame matches the last close frame, then the
+// camera zooms out.
+const CUT = T("d", 7.6);
+export const PULL_OUT = { t: CUT, z: 1 / 0.563, x: 540.5 + 0.563 * 800, y: 345.3 + 0.563 * 488 };
+
 // Camera after the fly: zoom and the frame point that sits in the middle.
 export const CAMERA: Cam[] = [
   { t: FLY_END, z: 1.5, x: 800, y: 600 },
@@ -89,6 +97,9 @@ export const CAMERA: Cam[] = [
   { t: T("c", 4.2), z: 1.35, x: 800, y: 600 },
   { t: T("d", 5.6), z: 1.35, x: 800, y: 600 },
   { t: T("d", 7.4), z: 1.0, x: 800, y: 488 },
+  { t: CUT, z: 1.0, x: 800, y: 488 },
+  PULL_OUT,
+  { t: CUT + 0.8, z: 1.0, x: 800, y: 488 },
   { t: DURATION, z: 1.0, x: 800, y: 488 },
 ];
 

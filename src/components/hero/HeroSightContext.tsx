@@ -30,9 +30,9 @@ type Ctx = {
 
 /** Seconds of hero.mp4 where the whole canvas is in frame. */
 const OVERVIEW_UNTIL = 2.05;
-const OVERVIEW_FROM = 26.4;
+const OVERVIEW_FROM = 26.5;
 /** Where `toggle()` jumps: the camera pulling out, the fly into checkout. */
-const PULL_OUT_AT = 26.1;
+const PULL_OUT_AT = 25.95;
 const FLY_IN_AT = 2.0;
 
 const isOverview = (t: number) => t < OVERVIEW_UNTIL || t >= OVERVIEW_FROM;
