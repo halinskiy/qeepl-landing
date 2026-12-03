@@ -28,9 +28,10 @@
     "ctaPrimaryMobile": "Download"
   },
   "hero": {
+    "eyebrow": "Qeepl for Mac",
     "headline": "Every Agent in Sight",
     "headlineTarget": "Sight",
-    "subhead": "Terminals and notes on one endless canvas. See who works and who needs you",
+    "subhead": "Qeepl puts your terminals and notes on one endless canvas, so you see which agent works and which needs you",
     "ctaPrimary": "Download for Mac",
     "ctaHint": "Requires macOS 14 or later on Apple Silicon",
     "ctaGithub": "Releases on GitHub",

@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
 import { HeroVideo } from "@/components/hero/HeroVideo";
 import { HeroSightProvider, useHeroSight } from "@/components/hero/HeroSightContext";
@@ -18,22 +18,15 @@ import { AppleIcon } from "@/components/icons/AppleIcon";
 import { GithubIcon } from "@/components/icons/GithubIcon";
 
 const DATA_SOURCE = "src/components/sections/Hero.tsx";
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+/** Stagger for the CSS entrance (.hero-enter in globals.css). */
+function enterDelay(seconds: number): CSSProperties {
+  return { "--hero-enter-delay": `${seconds}s` } as CSSProperties;
+}
 
 export function Hero() {
-  const reduced = useReducedMotion() ?? false;
   const heroPresence = useHeroPresenceMode();
   const { hero } = copy;
-
-  const variants = reduced
-    ? {
-        hidden: { opacity: 1, y: 0, filter: "blur(0)" },
-        visible: { opacity: 1, y: 0, filter: "blur(0)" },
-      }
-    : {
-        hidden: { opacity: 0, y: 18, filter: "blur(8px)" },
-        visible: { opacity: 1, y: 0, filter: "blur(0px)" },
-      };
 
   return (
     <HeroSightProvider>
@@ -41,7 +34,7 @@ export function Hero() {
       data-component="Hero"
       data-source={DATA_SOURCE}
       data-tokens="display-lg,font-serif,color-text,ease-out"
-      className="relative w-full overflow-x-clip pt-[200px] pb-8 md:pt-[168px] md:pb-12"
+      className="relative w-full overflow-x-clip pt-[160px] pb-8 md:pt-[128px] md:pb-12"
     >
       {/* Atmospheric dot grid behind the demo, faded edges. */}
       <div
@@ -64,14 +57,27 @@ export function Hero() {
       <div aria-hidden className="hero-blob hero-blob--bl" />
 
       <div className="page-container">
+        {/* Entrance is a CSS animation (.hero-enter), not a framer initial
+            state: the text is in the static HTML at full opacity and reads
+            without JavaScript; with motion off it simply shows. The 40px
+            eyebrow block came out of the section's top padding, so the
+            headline sits where it did. */}
         <div className="mx-auto max-w-[1100px] text-center [text-wrap:balance]">
-          <motion.h1
-            initial="hidden"
-            animate="visible"
-            variants={variants}
-            transition={{ duration: 0.6, ease: EASE, delay: 0.08 }}
-            className="font-serif font-medium"
+          {hero.eyebrow && (
+            <p
+              className="hero-eyebrow hero-enter"
+              style={enterDelay(0.04)}
+              data-component="HeroEyebrow"
+              data-source={DATA_SOURCE}
+              data-tokens="ls-eyebrow,color-text-muted,font-sans"
+            >
+              {hero.eyebrow}
+            </p>
+          )}
+          <h1
+            className="hero-enter font-serif font-medium"
             style={{
+              ...enterDelay(0.08),
               fontSize: "clamp(36px, 5.2vw, 72px)",
               lineHeight: "var(--lh-display)",
               letterSpacing: "var(--ls-display)",
@@ -83,15 +89,12 @@ export function Hero() {
             data-pauseable
           >
             <HeadlineWithRec text={hero.headline} target={hero.headlineTarget} />
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial="hidden"
-            animate="visible"
-            variants={variants}
-            transition={{ duration: 0.6, ease: EASE, delay: 0.16 }}
-            className="mx-auto mt-3 max-w-[640px]"
+          <p
+            className="hero-enter mx-auto mt-3 max-w-[640px]"
             style={{
+              ...enterDelay(0.16),
               fontSize: "var(--text-body-lg)",
               lineHeight: "var(--lh-body)",
               color: "var(--color-text-muted)",
@@ -101,14 +104,11 @@ export function Hero() {
             data-tokens="body-lg,lh-body,color-text-muted,font-sans"
           >
             {hero.subhead.split(/\{\{(.+?)\}\}/).join("")}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={variants}
-            transition={{ duration: 0.6, ease: EASE, delay: 0.24 }}
-            className="mt-[42px] flex flex-col items-center justify-center gap-3"
+          <div
+            className="hero-enter mt-[42px] flex flex-col items-center justify-center gap-3"
+            style={enterDelay(0.24)}
             data-component="HeroCtas"
             data-source={DATA_SOURCE}
             data-tokens="radius-pill,color-accent,color-bg,ease-out"
@@ -153,7 +153,7 @@ export function Hero() {
                 {hero.ctaHint}
               </p>
             )}
-          </motion.div>
+          </div>
         </div>
 
         <div className="hero-demo-wrap mt-14 md:mt-20">

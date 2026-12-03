@@ -150,6 +150,44 @@ button.cta-pill {
   text-align: center;
 }
 
+/* Hero eyebrow: "Qeepl for Mac" above the headline, so the first words
+ * on the page say what this is. 24px line + 16px gap = 40px, taken out
+ * of the hero's top padding. */
+.hero-eyebrow {
+  margin: 0 0 16px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Hero entrance: the same rise and unblur framer used to run after
+ * hydration, as CSS. The resting state is the visible one, so the text
+ * is readable in the static HTML and without JavaScript. Stagger comes
+ * from --hero-enter-delay on each element. */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.hero-enter {
+  animation: hero-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--hero-enter-delay, 0s) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter { animation: none; }
+}
+:root[data-motion="off"] .hero-enter { animation: none; }
+
 /* ----------------------------------------------------------------------
  *  Standalone-page back-arrow
  *
