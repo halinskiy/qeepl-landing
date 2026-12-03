@@ -126,6 +126,10 @@ export function Footer() {
               3mpq Studio
             </a>
           </span>
+          {/* Plain-text summary for assistants and agents (llms.txt). */}
+          <a className="site-footer__llms" href={withBase("/llms.txt")}>
+            llms.txt
+          </a>
           {/* The "Cookie preferences" link was removed 2026-08-05: the
               bottom-left cookie circle already reopens the banner, and on
               /case the corner card covered the link anyway. */}

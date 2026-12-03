@@ -265,13 +265,25 @@
           },
           {
             "label": "Download",
-            "href": "/install/"
+            "href": "/download/"
+          },
+          {
+            "label": "Changelog",
+            "href": "/changelog/"
           }
         ]
       },
       {
         "heading": "Support",
         "links": [
+          {
+            "label": "Quick start",
+            "href": "/docs/quick-start/"
+          },
+          {
+            "label": "MCP server",
+            "href": "/docs/mcp/"
+          },
           {
             "label": "empqwork@gmail.com",
             "href": "mailto:empqwork@gmail.com"
