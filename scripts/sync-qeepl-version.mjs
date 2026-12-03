@@ -1,6 +1,11 @@
 #!/usr/bin/env node
-// Sync the hardcoded Qeepl version constants to the latest published
-// release, so they never have to be edited by hand again.
+// Sync the Qeepl release facts to the latest published release, so they
+// never have to be edited by hand again.
+//
+//   content/release.json
+//     version, publishedAt, dmgUrl, dmgName of the latest release. Read by
+//     the JSON-LD, the sitemap, /download/, /changelog/ and llms.txt. The
+//     committed file is the offline fallback.
 //
 // The install page's download CTA already resolves the latest DMG at
 // runtime via the GitHub API, so the actual download is always current.
@@ -11,8 +16,6 @@
 //     FALLBACK_NAME      download filename for that fallback
 //     VERSION            visible "What is new in <version>" label
 //     FALLBACK_NOTES_RAW "what is new" notes, shown when the live API is down
-//   src/app/layout.tsx
-//     softwareVersion  JSON-LD SoftwareApplication (SEO)
 //
 // The install page also fetches the release at RUNTIME and shows the live
 // version + notes; these constants are only the fail-soft snapshot, which
@@ -25,21 +28,32 @@
 // exits 0 — so it is safe as a `prebuild` hook and can never break a
 // deploy. The committed values are always a recent, valid fallback.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const RELEASES_API =
-  "https://api.github.com/repos/halinskiy/qeepl-updates/releases/latest";
+const REPO_API = "https://api.github.com/repos/halinskiy/qeepl-updates";
+const RELEASES_API = `${REPO_API}/releases/latest`;
 const DMG_RE = /^Qeepl[-.\w]*\.dmg$/i;
 const SEMVER_RE = /^\d+\.\d+\.\d+$/;
 
 const INSTALL = join(ROOT, "src/components/install/InstallClient.tsx");
-const LAYOUT = join(ROOT, "src/app/layout.tsx");
+const RELEASE_JSON = join(ROOT, "content/release.json");
 
 function warn(msg) {
   console.warn(`sync-qeepl-version: ${msg}`);
+}
+
+async function fetchRelease(url) {
+  const res = await fetch(url, {
+    headers: {
+      Accept: "application/vnd.github+json",
+      "User-Agent": "qeepl-landing-sync",
+    },
+  });
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  return res.json();
 }
 
 async function resolveTarget() {
@@ -47,23 +61,25 @@ async function resolveTarget() {
   if (pin) {
     const v = pin.slice("--version=".length).trim();
     if (!SEMVER_RE.test(v)) throw new Error(`bad --version "${v}"`);
+    // The release date comes from the tag's release when GitHub answers;
+    // without it the committed date is kept for the same version.
+    let publishedAt = null;
+    try {
+      publishedAt = (await fetchRelease(`${REPO_API}/releases/tags/v${v}`)).published_at ?? null;
+    } catch (e) {
+      warn(`no release date for v${v} (${e.message})`);
+    }
     return {
       version: v,
       url: `https://github.com/halinskiy/qeepl-updates/releases/download/v${v}/Qeepl-${v}.dmg`,
       name: `Qeepl-${v}.dmg`,
-      // A pinned version is constructed without fetching the release, so
-      // there are no notes to snapshot; leave the committed fallback as is.
+      publishedAt,
+      // A pinned version is constructed without reading the release body,
+      // so there are no notes to snapshot; leave the committed fallback.
       notes: null,
     };
   }
-  const res = await fetch(RELEASES_API, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      "User-Agent": "qeepl-landing-sync",
-    },
-  });
-  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-  const rel = await res.json();
+  const rel = await fetchRelease(RELEASES_API);
   const version = String(rel.tag_name || "").replace(/^v/, "").trim();
   if (!SEMVER_RE.test(version)) throw new Error(`unexpected tag "${rel.tag_name}"`);
   const asset = (rel.assets || []).find((a) => DMG_RE.test(a.name));
@@ -72,8 +88,34 @@ async function resolveTarget() {
     version,
     url: asset.browser_download_url,
     name: asset.name,
+    publishedAt: rel.published_at ?? null,
     notes: cleanBody(rel.body),
   };
+}
+
+// content/release.json: the release facts the static pages read. Written
+// only when a value changed, so an unchanged release leaves git clean.
+function writeReleaseJson({ version, url, name, publishedAt }, changed) {
+  let before = null;
+  if (existsSync(RELEASE_JSON)) {
+    try {
+      before = JSON.parse(readFileSync(RELEASE_JSON, "utf8"));
+    } catch {
+      before = null;
+    }
+  }
+  const keepDate = before && before.version === version ? before.publishedAt : null;
+  const next = {
+    version,
+    publishedAt: publishedAt ?? keepDate ?? null,
+    dmgUrl: url,
+    dmgName: name,
+  };
+  const text = `${JSON.stringify(next, null, 2)}\n`;
+  if (!before || JSON.stringify(before) !== JSON.stringify(next)) {
+    writeFileSync(RELEASE_JSON, text);
+    changed.push("content/release.json");
+  }
 }
 
 // Normalise the release body before it is snapshotted into the install
@@ -118,6 +160,8 @@ async function main() {
   const { version, url, name, notes } = target;
   const changed = [];
 
+  writeReleaseJson(target, changed);
+
   const installBefore = readFileSync(INSTALL, "utf8");
   let install = installBefore;
   install = patch(install, /(const FALLBACK_URL =\s*\n\s*")[^"]*(";)/, url, "FALLBACK_URL", changed);
@@ -139,11 +183,6 @@ async function main() {
     }
   }
   if (install !== installBefore) writeFileSync(INSTALL, install);
-
-  const layoutBefore = readFileSync(LAYOUT, "utf8");
-  let layout = layoutBefore;
-  layout = patch(layout, /(softwareVersion: ")[^"]*(",)/, version, "softwareVersion", changed);
-  if (layout !== layoutBefore) writeFileSync(LAYOUT, layout);
 
   if (changed.length) console.log(`sync-qeepl-version: set ${version} (${changed.join(", ")})`);
   else console.log(`sync-qeepl-version: already ${version}, nothing to do`);
