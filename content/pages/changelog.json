@@ -1,0 +1,12 @@
+{
+  "title": "Changelog",
+  "ogTitle": "Qeepl changelog",
+  "description": "Every Qeepl release with its date and what changed for you. Latest: {{version}}, {{releaseDate}}.",
+  "heading": "Changelog",
+  "sub": "What changed in Qeepl, newest first.",
+  "lead": [
+    "Qeepl for Mac updates itself. The latest version is {{version}}, released {{releaseDate}}.",
+    "Below are the releases with notes in English, one line per change. Every build, with its files, is on [GitHub Releases]({{releasesUrl}})."
+  ],
+  "sections": []
+}

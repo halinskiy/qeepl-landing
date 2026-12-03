@@ -1,0 +1,80 @@
+{
+  "title": "Download Qeepl for Mac",
+  "ogTitle": "Download Qeepl for Mac",
+  "description": "Download Qeepl for Mac. Free, no account. Needs macOS 14 or later on Apple Silicon (M1 and newer). A signed, notarized DMG that keeps itself up to date.",
+  "heading": "Download Qeepl",
+  "sub": "Free for Macs with Apple Silicon on macOS 14 or later.",
+  "cta": "Download for Mac",
+  "ctaSecondary": "Releases on GitHub",
+  "ctaHint": "Or get [{{dmgName}}]({{dmgUrl}}) straight from GitHub.",
+  "lead": [
+    "Qeepl for Mac is a free download for Apple Silicon Macs (M1 and newer) on macOS 14 or later. There is no account to create, and your agents keep using your own subscriptions."
+  ],
+  "sections": [
+    {
+      "id": "requirements",
+      "heading": "Requirements",
+      "blocks": [
+        {
+          "table": [
+            ["System", "{{os}}"],
+            ["Processor", "{{processor}}"],
+            ["Interface", "{{language}}"],
+            ["Account", "None"],
+            ["Price", "Free download"]
+          ]
+        },
+        { "p": "{{notSupported}} are not supported." }
+      ]
+    },
+    {
+      "id": "latest",
+      "heading": "Latest version",
+      "blocks": [
+        { "p": "Qeepl {{version}}, released {{releaseDate}}. See what changed in the [changelog](/changelog/), or every build on [GitHub Releases]({{releasesUrl}})." }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "heading": "What you get",
+      "blocks": [
+        { "p": "A disk image, {{dmgName}}, from GitHub Releases. {{signed}}" }
+      ]
+    },
+    {
+      "id": "install",
+      "heading": "Install",
+      "blocks": [
+        {
+          "ol": [
+            "Open {{dmgName}} from your Downloads folder.",
+            "Drag Qeepl into the Applications folder in the window that opens.",
+            "Open Qeepl from your Applications folder."
+          ]
+        },
+        { "p": "Then take the [quick start](/docs/quick-start/)." }
+      ]
+    },
+    {
+      "id": "updates",
+      "heading": "Updates",
+      "blocks": [
+        { "p": "Qeepl updates itself. It checks its public release feed on GitHub, downloads a new version quietly and installs it after a short pause in your typing. Your terminals keep running through the restart." }
+      ]
+    },
+    {
+      "id": "your-data",
+      "heading": "Your data",
+      "blocks": [
+        { "p": "{{dataLocation}} There is no Qeepl account and no Qeepl server for your work. The [Privacy Policy](/privacy-policy/) lists the diagnostics the app sends." }
+      ]
+    },
+    {
+      "id": "help",
+      "heading": "Help",
+      "blocks": [
+        { "p": "Write to [{{email}}](mailto:{{email}}). Say what happened and what you did right before." }
+      ]
+    }
+  ]
+}

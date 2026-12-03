@@ -1,0 +1,76 @@
+{
+  "title": "MCP and qeeplctl",
+  "ogTitle": "Qeepl MCP server",
+  "description": "Connect Claude Code or Codex to the Qeepl MCP server and qeeplctl. Agents open terminals and notes, read and write them and arrange windows.",
+  "heading": "MCP server",
+  "sub": "Let Claude Code, Codex and other agents work the canvas.",
+  "lead": [
+    "Qeepl for Mac ships an MCP server, `qeeplctl mcp`, inside the app. Through it an agent opens terminals and notes, reads and writes them and arranges windows on the Qeepl canvas, from any session, not only from a Qeepl terminal. {{mcpNotRunning}}"
+  ],
+  "sections": [
+    {
+      "id": "claude-code",
+      "heading": "Claude Code",
+      "blocks": [
+        { "p": "Running from the Applications folder, Qeepl puts its `qeepl` skill into every Claude profile and connects its MCP server where it is missing, so Claude on your Mac knows Qeepl from the start. To add the server yourself, run once per Mac:" },
+        { "code": "{{mcpClaude}}", "lang": "sh" }
+      ]
+    },
+    {
+      "id": "codex",
+      "heading": "Codex",
+      "blocks": [
+        { "p": "Add the server to `~/.codex/config.toml`:" },
+        { "code": "{{mcpCodex}}", "lang": "toml" },
+        { "p": "A note docks to Codex as it does to Claude, and Codex follows it through the same server." }
+      ]
+    },
+    {
+      "id": "other-agents",
+      "heading": "Other agents",
+      "blocks": [
+        { "p": "The server speaks MCP over stdio, so any client that starts a local server can use it. The command is `{{mcpBinary}} mcp`." }
+      ]
+    },
+    {
+      "id": "tools",
+      "heading": "Tools",
+      "blocks": [
+        {
+          "ul": [
+            "**Windows.** `qeepl_list` lists the windows and the camera; `qeepl_term` opens a terminal and `qeepl_note` a note; `qeepl_focus`, `qeepl_close` and `qeepl_title` focus, close and rename one.",
+            "**Notes as task boards.** `qeepl_note_get` reads a note with its tasks and the person's answers, and `qeepl_note_set` rewrites it while keeping what the person typed meanwhile. `qeepl_task_add`, `qeepl_task_update` and `qeepl_task_reply` add tasks, mark the one in work with a time estimate, close it with a result and answer the person under it; `qeepl_task_archive` folds a task into Done.",
+            "**Layout.** `qeepl_move`, `qeepl_dock`, `qeepl_undock`, `qeepl_wake` and `qeepl_find` put a window next to another, dock and undock, wake a sleeping one and find a window by its title, folder, screen or note text.",
+            "**Camera.** `qeepl_goto`, `qeepl_zoom` and `qeepl_fit` fly to a point, set the zoom and show every window.",
+            "**Terminals.** `qeepl_terminal_read` reads the screen, `qeepl_terminal_input` types into it, `qeepl_terminal_font` sets the text size, `qeepl_snapshot` returns a picture of one window and `qeepl_terminal_preset` edits the agents a new terminal offers.",
+            "**Two Macs.** `qeepl_load` shows the load of both Macs; `qeepl_remote_run` runs a command in a Qeepl terminal on the other Mac and returns its output.",
+            "**App.** `qeepl_settings` reads and changes Settings; `qeepl_profiles`, `qeepl_profile_switch` and `qeepl_profile_new` handle canvas profiles; `qeepl_version`, `qeepl_logs` and `qeepl_update` give the version, the log and an update check; `qeepl_command` reaches every command of the app."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alongside-you",
+      "heading": "Alongside you",
+      "blocks": [
+        { "p": "Windows an agent opens do not take focus: your camera, mouse and keyboard stay where they are. The camera moves only on an explicit focus, a goto or a profile switch." }
+      ]
+    },
+    {
+      "id": "agent-rules",
+      "heading": "Agent rules",
+      "blocks": [
+        { "p": "The server hands agents the note rules in its instructions: one task per piece of work, a spinner only on the task in work, every task closed with a one-line result, and the person's comments read and answered under the task." }
+      ]
+    },
+    {
+      "id": "qeeplctl",
+      "heading": "qeeplctl",
+      "blocks": [
+        { "p": "Every Qeepl terminal has `qeeplctl` in its PATH and `QEEPL=1` in its environment. The same commands work from the shell, and `qeeplctl help` lists them:" },
+        { "code": "qeeplctl list\nqeeplctl term --cwd ~/project --cmd claude --no-focus\nqeeplctl note \"Release checklist\" --no-focus\nqeeplctl open ~/project/README.md\nqeeplctl version", "lang": "sh" },
+        { "p": "`qeeplctl open` hands a file or a link to the Mac's own app." }
+      ]
+    }
+  ]
+}

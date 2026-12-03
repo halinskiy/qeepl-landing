@@ -1,0 +1,82 @@
+{
+  "title": "Quick start",
+  "ogTitle": "Get started with Qeepl",
+  "description": "Install Qeepl, open a terminal, start Claude Code or Codex with one key and dock a task note beside it. The first steps on the canvas.",
+  "heading": "Quick start",
+  "sub": "The first steps on the Qeepl canvas.",
+  "lead": [
+    "Qeepl is a Mac app that puts terminals and notes on one endless canvas. These steps take you from the download to an agent at work with its task note beside it."
+  ],
+  "sections": [
+    {
+      "id": "install",
+      "heading": "Install",
+      "blocks": [
+        { "p": "[Download Qeepl](/download/), open the DMG, drag Qeepl into Applications and open it. It needs {{os}} on an Apple Silicon Mac." }
+      ]
+    },
+    {
+      "id": "first-terminal",
+      "heading": "First terminal",
+      "blocks": [
+        { "p": "On an empty canvas a plus waits in the middle: click it for a terminal, or press Cmd+T. A new terminal offers the agents it finds on this Mac: Claude and each of your Claude profiles, Codex, Gemini and Kimi. Press a digit to start one, or Esc to keep a plain zsh shell." },
+        { "p": "Every terminal is a real shell on your Mac, so anything that runs in zsh runs here, ssh sessions included." }
+      ]
+    },
+    {
+      "id": "more-windows",
+      "heading": "More windows",
+      "blocks": [
+        { "p": "Hold Option near a window and pluses show in the free cells around it: click one for a terminal or a note right there. Option and a right click on the canvas opens a card with Terminal and Note, and Option+Cmd+N opens a note." },
+        { "figure": 0 },
+        { "p": "Windows sit on a grid. Drag one by its title bar, drop it on another window to swap them, and resize by the edges in whole cells. Cmd+Z undoes moves and closes, Cmd+Shift+T brings back the last closed window." }
+      ]
+    },
+    {
+      "id": "task-notes",
+      "heading": "Task notes",
+      "blocks": [
+        { "p": "Put a note next to a terminal and click the knob on the seam between them. The agent in that terminal keeps its tasks in the note, spins the one it is on and asks you right in the note. Answer under the task and it picks up, even after its turn ended." },
+        { "figure": 1 }
+      ]
+    },
+    {
+      "id": "waiting-agents",
+      "heading": "Waiting agents",
+      "blocks": [
+        { "p": "A window whose agent waits for you gets a chip in its title bar. Claude's questions and permission menus also come up as cards at the bottom left, and a click answers them. Turn on Edge Glow in Settings and the screen edge lights up toward waiting windows that are off screen." }
+      ]
+    },
+    {
+      "id": "zoom-out",
+      "heading": "Zoom out",
+      "blocks": [
+        { "p": "Pinch or Cmd+scroll to zoom, scroll with two fingers to pan, and Option+scroll to scroll the window under the pointer. A two-finger double tap on the background switches between the overview of every window and 100%." },
+        { "p": "The minimap shows who works and who is done. Idle windows fall asleep after a while and fade; a right click wakes them." }
+      ]
+    },
+    {
+      "id": "settings",
+      "heading": "Settings",
+      "blocks": [
+        { "p": "Cmd+, opens a panel at the right edge of the canvas: background, window gap, tools, minimap, Edge Glow, sleep and other Macs. Terminal presets, the Telegram bot, note sharing, folder access, profiles and the keys are deeper pages that come in as cards." },
+        { "figure": 2 },
+        { "p": "The simple view for Claude and Codex, with your prompt, the answer and when it finished, is off by default: turn on Simple Terminals in Settings." }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "heading": "Next steps",
+      "blocks": [
+        {
+          "ul": [
+            "[Connect agents over MCP](/docs/mcp/), so they open terminals and notes themselves.",
+            "Two Macs: run Qeepl on both and connect them in Settings > Macs. The other Mac's windows show up here as mirrors with an amber frame.",
+            "Phone: make a Telegram bot with @BotFather and paste its token in Settings to answer waiting agents from your phone.",
+            "See what changed lately in the [changelog](/changelog/)."
+          ]
+        }
+      ]
+    }
+  ]
+}
