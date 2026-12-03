@@ -1,0 +1,86 @@
+/*
+ * qeepl-landing: complete token set.
+ *
+ * Black and white like the Qeepl icon, one blue accent taken from the
+ * switches in Qeepl's Settings. White background, IBM Plex serif/sans/mono.
+ * Change the accent here and the whole page follows.
+ */
+
+@theme {
+  /* =====================================================================
+   * ACCENT: Qeepl blue, the colour of the switches in Qeepl's Settings.
+   * The only accent on the page. --color-accent-rgb feeds every
+   * translucent tint, so one edit here recolours everything.
+   * ===================================================================== */
+  --color-accent: #2f6fdb;
+  --color-accent-rgb: 47, 111, 219;
+  --color-accent-hover: #2459b8;
+  --color-accent-subtle: rgba(47, 111, 219, 0.08);
+  --color-accent-soft: rgba(47, 111, 219, 0.18);
+  --color-accent-deep: #173b7a;
+
+  /* =====================================================================
+   * HEADLINE WORD: the one tinted word in the hero headline and the
+   * footer slogan. Same blue as the accent.
+   * ===================================================================== */
+  --rec: var(--color-accent);
+
+  /* =====================================================================
+   * NEUTRAL — warm-paper light palette aligned with the macOS app
+   * ===================================================================== */
+  --color-bg: #ffffff;
+  --color-surface: #f7f7f6;
+  --color-surface-2: #fafaf8;
+  --color-surface-3: #f3f3f1;
+  --color-border: #ececea;
+  --color-border-strong: #d8d8d4;
+  --color-text: #0e0e0d;
+  --color-text-muted: #6b6b68;
+  --color-text-subtle: #a0a09c;
+  --color-text-faint: #d4d4d4;
+
+  /* =====================================================================
+   * TYPOGRAPHY — Plex trio, fluid display scale
+   * ===================================================================== */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Display scale tuned for the hero headline. */
+  --text-display-xl: clamp(48px, 7.5vw, 112px);
+  --text-display-lg: clamp(40px, 6vw, 88px);
+  --text-display-md: clamp(32px, 4.5vw, 64px);
+
+  --text-h1: clamp(28px, 3.5vw, 48px);
+  --text-h2: clamp(22px, 2.5vw, 36px);
+  --text-h3: 20px;
+
+  --text-body-xl: 22px;
+  --text-body-lg: 18px;
+  --text-body: 16px;
+  --text-eyebrow: 12px;
+
+  --lh-display: 1.05;
+  --lh-h1: 1.1;
+  --lh-h2: 1.15;
+  --lh-body: 1.6;
+
+  --ls-display: -0.018em;
+  --ls-eyebrow: 0.062em;
+
+  /* =====================================================================
+   * RADIUS — rounded corners
+   * ===================================================================== */
+  --radius-window: 12px;
+  /* Buttons, code blocks, small cards, calendar day cells. Was never
+     defined, so every `var(--radius-button)` consumer resolved to 0 and
+     rendered square; defining it at the doctrine 8px fixes them all in
+     one place. Text inputs and buttons are pill (radius-pill), not this. */
+  --radius-button: 8px;
+  --radius-pill: 999px;
+}
+
+::selection {
+  background: rgba(47, 111, 219, 0.22);
+  color: inherit;
+}

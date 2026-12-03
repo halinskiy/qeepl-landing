@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "lang": "en",
+    "title": "Qeepl: one canvas for all your agents on the Mac",
+    "description": "Qeepl is an endless canvas on your Mac where terminals and notes sit side by side. Run Claude Code and Codex at once, keep their tasks next to them and see which one needs you. Free to download for macOS 14 or later on Apple Silicon",
+    "ogTitle": "Qeepl. Every agent in sight",
+    "ogDescription": "An endless canvas on your Mac for terminals and notes. Run Claude Code and Codex side by side and see which one needs you"
+  },
+  "nav": {
+    "links": [
+      {
+        "label": "How it works",
+        "href": "#how-it-works"
+      },
+      {
+        "label": "Features",
+        "href": "#features"
+      },
+      {
+        "label": "FAQ",
+        "href": "#faq"
+      }
+    ],
+    "ctaPrimary": "Download",
+    "ctaPrimaryMobile": "Download"
+  },
+  "hero": {
+    "headline": "Every Agent in Sight",
+    "headlineTarget": "Sight",
+    "subhead": "Terminals and notes on one endless canvas. See who works and who needs you",
+    "ctaPrimary": "Download for Mac",
+    "ctaHint": "Requires macOS 14 or later on Apple Silicon",
+    "ctaGithub": "Releases on GitHub",
+    "githubUrl": "https://github.com/halinskiy/qeepl-updates/releases"
+  },
+  "howItWorks": {
+    "eyebrow": "",
+    "heading": "How Qeepl works",
+    "subhead": "Open, work, zoom out",
+    "steps": [
+      {
+        "number": "01",
+        "side": "right",
+        "heading": "Open a window anywhere",
+        "body": "One canvas over your desktop. Hold Option near a window and pluses show in the free cells: a terminal or a note, right there. A new terminal offers the agents it finds on this Mac, and a digit starts one",
+        "image": "/features/how-1-open.webp",
+        "imageAlt": "A terminal on the Qeepl canvas with pluses in the free cells next to it and a card to open a terminal or a note"
+      },
+      {
+        "number": "02",
+        "side": "left",
+        "heading": "Keep the task beside the agent",
+        "body": "Dock a note to a terminal with the knob on the seam. The agent keeps its tasks there, spins the one it is on and asks you right in the note. Answer there and it picks up, even after its turn ended",
+        "image": "/features/how-2-dock.webp",
+        "imageAlt": "A Claude terminal docked to a Qeepl note with a task in progress and a question from the agent"
+      },
+      {
+        "number": "03",
+        "side": "right",
+        "heading": "Tune it to your workflow",
+        "body": "Cmd+, opens a quiet panel at the edge of the canvas: background, window gap, minimap, sleep, simple terminals. Deeper pages slide in as cards, with an arrow back",
+        "image": "/features/how-3-settings.webp",
+        "imageAlt": "Qeepl Settings panel at the right edge of the canvas"
+      }
+    ]
+  },
+  "yoursPrivacy": {
+    "eyebrow": "On your Mac",
+    "heading": "Your work stays yours",
+    "subhead": "Real terminals on your Mac. No account, nothing in between.",
+    "cards": [
+      {
+        "icon": "lock",
+        "heading": "Real terminals",
+        "body": "Every terminal is a real shell on this Mac. Claude Code, Codex, vim and htop run as they do anywhere else."
+      },
+      {
+        "icon": "user-x",
+        "heading": "No account",
+        "body": "Nothing to sign up for. Your agents keep using your own subscriptions, Qeepl just gives them room."
+      },
+      {
+        "icon": "eye-off",
+        "heading": "Diagnostics, not analytics",
+        "body": "Crash reports and counters only. No window titles, file paths, clipboard or keystrokes."
+      }
+    ]
+  },
+  "fit": {
+    "heading": "Is Qeepl for you?",
+    "subhead": "Two cards. Read the one that sounds like you",
+    "yes": {
+      "heading": "Yes, if you:",
+      "items": [
+        "Run several agents at once",
+        "Juggle more than one project a day",
+        "Want the task list next to the agent doing it",
+        "Leave agents working and come back later"
+      ]
+    },
+    "no": {
+      "heading": "Probably not, if you:",
+      "items": [
+        "Are on Windows, Linux or an Intel Mac",
+        "Prefer one terminal filling the screen",
+        "Want a browser or an editor on the canvas",
+        "Want agents running without your Mac"
+      ]
+    }
+  },
+  "worksWith": {
+    "eyebrow": "",
+    "heading": "Runs anything a terminal runs",
+    "subhead": "Every window is a real shell on your Mac. A new terminal offers the agents it finds, the rest is a keystroke away. The list below is where most people start.",
+    "clusters": [
+      {
+        "label": "Agents",
+        "apps": [
+          "Claude Code",
+          "Codex",
+          "Gemini",
+          "Kimi"
+        ]
+      },
+      {
+        "label": "Tools",
+        "apps": [
+          "zsh",
+          "ssh",
+          "tmux",
+          "git",
+          "vim",
+          "htop"
+        ]
+      }
+    ],
+    "footnote": "Runs anything that runs in zsh, ssh sessions included"
+  },
+  "features": {
+    "eyebrow": "",
+    "heading": "Features",
+    "cells": [
+      {
+        "heading": "Zoom out on everything",
+        "body": "Pinch to see every project. The minimap shows who works and who is done.",
+        "image": "/features/feat-canvas.webp",
+        "imageAlt": "The Qeepl canvas zoomed out over three projects, with the minimap in the corner"
+      },
+      {
+        "heading": "A calmer terminal",
+        "body": "Simple view for Claude and Codex: your prompt, the answer, when it finished.",
+        "image": "/features/feat-simple.webp",
+        "imageAlt": "Claude Code in Qeepl's simple view with two prompts and their answers"
+      },
+      {
+        "heading": "Knows who needs you",
+        "body": "A chip on the window that waits. Claude's questions come up as cards you answer with a click.",
+        "image": "/features/feat-waiting.webp",
+        "imageAlt": "A terminal with a Needs You chip and a question card in the corner of the canvas"
+      },
+      {
+        "heading": "Agents set up the canvas",
+        "body": "Through MCP and qeeplctl an agent opens terminals and notes next to its own window.",
+        "image": "/features/feat-agents.webp",
+        "imageAlt": "An agent's terminal next to the note and terminal it just opened"
+      },
+      {
+        "heading": "Two Macs, one canvas",
+        "body": "The other Mac's windows show up here. Type, and it runs there.",
+        "image": "/features/feat-two-macs.webp",
+        "imageAlt": "Terminals from a second Mac on the same canvas, framed in amber"
+      },
+      {
+        "heading": "Answer from your phone",
+        "body": "A Telegram bot of your own tells you when an agent waits and takes your answer.",
+        "image": "/features/feat-phone.webp",
+        "imageAlt": "A phone chat where a bot asks a question from a waiting agent"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "heading": "Things people ask",
+    "items": [
+      {
+        "q": "Which agents does it work with?",
+        "a": "Anything that runs in a terminal. A new terminal offers the agents it finds on your Mac, Claude and each of your Claude profiles, Codex, Gemini and Kimi, and starts one with a digit. Esc keeps a plain shell. Claude and Codex also get the simple view: your prompt, the answer and when it finished, without the terminal noise."
+      },
+      {
+        "q": "Does Qeepl send my work anywhere?",
+        "a": "No. Terminals and notes live on your Mac. Qeepl sends diagnostics: crash reports, counters, timings, the Mac model, the macOS version and the Mac's name, which tells two Macs apart. No window titles, file paths, clipboard or keystrokes. A note leaves the Mac only when you share it, connect a second Mac or turn on the Telegram bot."
+      },
+      {
+        "q": "What happens to my terminals when Qeepl restarts?",
+        "a": "They keep running, through restarts and updates. Windows, notes and conversations come back where they were. Idle windows can fall asleep and fade, a right click wakes them."
+      },
+      {
+        "q": "How do two Macs work together?",
+        "a": "Run Qeepl on both Macs on the same network and connect them in Settings > Macs. The other Mac's windows appear on your canvas as live mirrors with an amber frame. What you type runs there, moving a mirror moves the real window, and notes sync both ways."
+      },
+      {
+        "q": "How does the Telegram bot work?",
+        "a": "You make your own bot with @BotFather and paste its token in Settings. The bot lives on your Mac and answers only you. When an agent waits for you and you are away from your Macs, it tells you, and you answer from the phone."
+      },
+      {
+        "q": "Can agents control Qeepl?",
+        "a": "Yes. Qeepl comes with an MCP server and the qeeplctl command, in reach of every terminal. Agents open terminals and notes, read and write them, dock and arrange windows, all without moving your mouse or your camera."
+      },
+      {
+        "q": "Can I share a note?",
+        "a": "Yes. Share Note publishes it as a page and copies the link. While it is shared, your edits update the page and people can comment from the web. Sharing runs on your own Cloudflare account: paste a token once and Qeepl sets up the page there."
+      },
+      {
+        "q": "Can I put a browser or other apps on the canvas?",
+        "a": "No. The canvas holds terminals and notes. Links and files open in your Mac's own apps, and other apps' windows stay where they are."
+      },
+      {
+        "q": "How does it update?",
+        "a": "By itself. A new version installs after a short pause in your typing, and your terminals keep running through the restart."
+      },
+      {
+        "q": "Which version of macOS does it require?",
+        "a": "macOS 14 or later on an Apple Silicon Mac (M1 and newer). Intel Macs are not supported."
+      },
+      {
+        "q": "Is there a Windows version?",
+        "a": "No. Qeepl is a Mac app and only runs on macOS."
+      }
+    ]
+  },
+  "footer": {
+    "brandMark": "Qeepl",
+    "slogan": "Every Agent in Sight",
+    "sloganTarget": "Sight",
+    "socials": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/halinskiy/qeepl-updates",
+        "icon": "github"
+      }
+    ],
+    "columns": [
+      {
+        "heading": "Product",
+        "links": [
+          {
+            "label": "How it works",
+            "href": "#how-it-works"
+          },
+          {
+            "label": "Features",
+            "href": "#features"
+          },
+          {
+            "label": "FAQ",
+            "href": "#faq"
+          },
+          {
+            "label": "Download",
+            "href": "/install/"
+          }
+        ]
+      },
+      {
+        "heading": "Legal",
+        "links": [
+          {
+            "label": "Privacy Policy",
+            "href": "/privacy-policy/"
+          },
+          {
+            "label": "Terms",
+            "href": "/terms/"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 Qeepl. Powered by"
+  },
+  "presenceCta": {
+    "heading": "Ready to zoom out?",
+    "subhead": "Free download. macOS 14 or later, Apple Silicon",
+    "cta": "Download for Mac",
+    "ctaHref": "/install/"
+  }
+}

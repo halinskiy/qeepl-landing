@@ -1,0 +1,174 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "What the Qeepl Mac app and this site send, and what stays on your Mac. Diagnostics, not analytics: no window titles, file paths, clipboard or keystrokes.",
+  alternates: { canonical: "/privacy-policy/" },
+};
+
+const DATA_SOURCE = "src/app/privacy-policy/page.tsx";
+
+const ISSUES_URL = "https://github.com/halinskiy/qeepl-updates/issues";
+
+/**
+ * Privacy Policy. Two surfaces: the Qeepl Mac app and this static site.
+ * Facts come from the app's telemetry, remote and sharing docs; update
+ * this page whenever a new kind of data leaves the Mac or site analytics
+ * are switched on.
+ */
+export default function PrivacyPolicyPage() {
+  return (
+    <main
+      data-component="PrivacyPolicyPage"
+      data-source={DATA_SOURCE}
+      className="legal-page"
+    >
+      <div className="page-container py-16 md:py-24">
+        <div className="mx-auto max-w-[1080px]">
+          <h1 className="install-page__heading">Privacy Policy</h1>
+          <p className="install-page__sub">Last updated: 3 December 2026.</p>
+
+          <div className="legal-body">
+            <h2>Who runs Qeepl</h2>
+            <p>
+              Qeepl is a Mac app and this website, made by an independent
+              developer. For any privacy question or request, open an issue
+              at{" "}
+              <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">
+                github.com/halinskiy/qeepl-updates
+              </a>
+              . Do not post anything private there: we will reply with a way
+              to send it privately.
+            </p>
+
+            <h2>The Mac app</h2>
+
+            <h3>What stays on your Mac</h3>
+            <ul>
+              <li>
+                Your terminals and everything in them, your notes, settings
+                and profiles. Qeepl keeps them under{" "}
+                <code>~/Library/Application Support/Qeepl/</code> and its log
+                under <code>~/Library/Logs/Qeepl/</code>.
+              </li>
+              <li>
+                There is no Qeepl account. Nothing you type or read in Qeepl
+                goes to a Qeepl server.
+              </li>
+            </ul>
+
+            <h3>Diagnostics</h3>
+            <p>
+              Qeepl sends diagnostics so its developer can find and fix
+              crashes. This is diagnostics, not analytics:
+            </p>
+            <ul>
+              <li>
+                <strong>Sent:</strong> when the app starts and quits, how
+                many windows of each kind are open, the zoom level, how long
+                things take and whether they worked (updates, connections
+                between Macs), error messages and crash reports with a short
+                trail of the last app events, the app version, a random
+                install ID, the Mac model, macOS version, processor,
+                memory, number of cores, displays, language setting and
+                light or dark appearance.
+              </li>
+              <li>
+                <strong>The Mac&apos;s name.</strong> Diagnostics include
+                your Mac&apos;s network name, used to tell two linked Macs
+                apart. Mac names often contain a first name; you can change
+                yours in System Settings &gt; General &gt; Sharing.
+              </li>
+              <li>
+                <strong>Never sent:</strong> window titles, file paths, what
+                is in your terminals or notes, the clipboard and keystrokes.
+              </li>
+            </ul>
+            <p>
+              Diagnostics go to a server run by the developer on
+              Cloudflare. They are used only to make Qeepl work better and
+              are not sold or shared for advertising.
+            </p>
+
+            <h3>Updates</h3>
+            <p>
+              Qeepl checks for new versions in its public release feed on
+              GitHub and downloads them from there. GitHub sees the request
+              like any other download.
+            </p>
+
+            <h3>The agents you run</h3>
+            <p>
+              Claude Code, Codex, Gemini, Kimi and anything else you start
+              in a Qeepl terminal are separate programs. They talk to their
+              own services under their own terms, with your own accounts.
+              Qeepl does not send your work to them; it gives them a window.
+            </p>
+
+            <h3>Features that send data only when you turn them on</h3>
+            <ul>
+              <li>
+                <strong>Two Macs.</strong> When you connect a second Mac,
+                windows, typing and notes travel directly between your two
+                Macs, over your local network or a Tailscale network you set
+                up. They do not pass through any Qeepl server.
+              </li>
+              <li>
+                <strong>Telegram bot.</strong> You create your own bot and
+                paste its token into Qeepl. When an agent waits for you and
+                you are away, the bot sends you the waiting window&apos;s
+                name and its question, or a poll from a note, and your
+                reply comes back the same way. These messages pass through Telegram under
+                Telegram&apos;s terms.
+              </li>
+              <li>
+                <strong>Shared notes.</strong> Share Note publishes a note as
+                a web page on your own Cloudflare account, with a token you
+                paste into Qeepl once. Anyone with the
+                link can read it while it is shared, and comments left on
+                the page come back into the note. Stop sharing to take the
+                page down.
+              </li>
+            </ul>
+
+            <h2>This website</h2>
+            <ul>
+              <li>
+                The site is a set of static pages served by GitHub Pages. It
+                sets no cookies and runs no analytics or advertising
+                scripts. Fonts and images are served from the site itself.
+              </li>
+              <li>
+                The Download button asks the GitHub API for the latest
+                release from your browser, then downloads the file from
+                GitHub.
+              </li>
+              <li>
+                GitHub, as the host, receives your IP address and browser
+                details with every request, as described in its own privacy
+                statement.
+              </li>
+            </ul>
+
+            <h2>Your rights</h2>
+            <p>
+              Diagnostics are tied to a random install ID, not to your name
+              or email. If you are in the EU or UK you can ask what we hold
+              about your install and ask us to delete it: open an issue at
+              the address above and we will tell you how to send your
+              install ID privately. You can also complain to your local
+              data protection authority.
+            </p>
+
+            <h2>Changes</h2>
+            <p>
+              When this policy changes, the date at the top of the page
+              changes with it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
