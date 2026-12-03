@@ -30,9 +30,12 @@
 - `src/components/sections/`: секции главной по порядку из `src/app/page.tsx`.
 - `src/components/hero/HeroVideo.*`: запись настоящего Qeepl в hero (`public/hero/hero.webm`, `hero.mp4`,
   постер `hero-poster.webp` = первый кадр). Видео грузится и играет только из скрипта: при reduced motion
-  остаётся постер, вне экрана пауза. Класс рамки `.hero-library-demo` общий с окном How it works (морф).
+  остаётся постер до выбора главы, вне экрана пауза, клик по видео = пауза/плей. Класс рамки
+  `.hero-library-demo` общий с окном How it works (морф). `HeroChapters.tsx`: ряд глав под видео
+  (`copy.json` → `hero.chapters`, секунды начала из `video/src/timeline.ts` → `CHAPTERS`), играющая
+  отмечена и заполняется, клик играет с начала главы; на телефоне ряд листается вбок.
   `HeroSightContext.tsx` красит слово Sight, пока в кадре весь холст (секунды в константах файла),
-  клик по слову или видео перематывает к влёту в терминал или к отъезду.
+  клик по слову перематывает к влёту в терминал или к отъезду.
 - `src/components/presence/QeeplPresence.tsx`: морф-компаньон и карточка «Ready to zoom out?».
 - `src/components/install/InstallClient.tsx`: страница после скачивания.
 
@@ -109,35 +112,36 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
 - `public/og-image.png` (1200×630): знак, «Every Agent in Sight», подзаголовок на тёмном фоне. Снят
   вручную в браузере (Nothing, 1200×630 @2x, затем уменьшен sharp). Меняется заголовок, переснять.
 - `public/features/*.webp`: кадры How it works (`how-*`) и сетки фич (`feat-*`), 1536×1024 (3:2), webp q82.
-  Генерируются через Codex по заданию на каждую картинку:
-  ```
-  codex exec -c approval_policy=never --sandbox workspace-write \
-    -i ref1.png -i ref2.png < qa.noindex/codex-tasks/<имя>.md
-  ```
-  Задание читать из stdin: `-i` съедает следующий аргумент, и строка-промпт после него теряется.
-  В задании: сцена, что видно, размер 3:2, стиль (настоящий интерфейс Qeepl, тёмные окна на светлом
-  холсте), куда положить PNG (Codex сохраняет в `~/.codex/generated_images/<session>/`, просить
-  копировать в `qa.noindex/`). Референсы: скриншоты настоящего Qeepl без личного (переписки, имена,
-  токены). Потом PNG → webp через sharp в `public/features/`.
-- Локально, не в репо: исходные PNG фич в `qa.noindex/features-png/` (источник для пережатия),
-  задания в `qa.noindex/codex-tasks/`, кадры сравнения с getcorder.com в `qa.noindex/shots/` и `ref/`.
+  Это кадры настоящей записи hero (тестовая копия на Air поверх стандартных обоев macOS): стоп-кадры
+  дублей или отдельные снимки окна копии, обрезанные до 3:2 вокруг нужного окна, без перерисовки.
+  Исходники кадров в `qa.noindex/hero-v2/` (`s-*.png`, `cand/`, `crops/`), локально.
 
 ## Видео в hero
 
-Монтаж в `video/` (Remotion 4, свой `package.json`, в корневой сборке не участвует). Исходники записей
-в `video/public/footage/{a,c,d}.mp4` (в `.gitignore`): окно тестовой копии Qeepl на Air (свой
-`QEEPL_SUPPORT_DIR`, демо-проект магазина, настоящий Claude Code в простом виде), захват 2880×1740.
-`video/src/timeline.ts` = куски дублей, скорость, камера и курсор; `Hero.tsx` = сборка кадра.
-Видео начинается и кончается общим планом, поэтому петля без шва.
+Монтаж в `video/` (Remotion 4, свой `package.json`, в корневой сборке не участвует). Дубли сняты
+на Air 03.12.2026: окно тестовой копии Qeepl (свой `QEEPL_SUPPORT_DIR`, демо-проект магазина,
+настоящий Claude Code) поверх стандартных обоев, захват 2880×1740 с настоящим курсором. Все движения,
+ховеры и клики сделаны настоящим указателем (CGEvent), поэтому ховеры рисует сам Qeepl; на монтаже
+никакого дорисованного курсора и вспышек. Исходники дублей `qa.noindex/tour/t*.mov` (HEVC, переменная
+частота, локально); прокси для Remotion с постоянными 30 к/с в `video/public/footage/v2/` (в `.gitignore`):
+```
+for t in t1 t2 t3 t3b t5 t7 t8 t9; do ffmpeg -i qa.noindex/tour/$t.mov -vf fps=30 -c:v libx264 -preset faster \
+  -crf 15 -pix_fmt yuv420p -g 15 -movflags +faststart -an video/public/footage/v2/$t.mp4; done
+```
+`video/src/timeline.ts` = куски дублей, скорость, главы и камера (ключи на часах дубля, z=1 весь кадр);
+`Hero.tsx` = сборка кадра. Ролик ~2,5 мин, 1920×1160, главы выводятся `CHAPTERS` и переносятся
+в `copy.json` → `hero.chapters` руками (секунды).
 ```
 cd video && npm ci
-npx remotion render Hero out/master.mp4 --codec=h264 --crf=12
+npx remotion render Hero out/master.mp4 --jpeg-quality 95 --crf 12
 ffmpeg -i out/master.mp4 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart -an out/hero.mp4
-ffmpeg -i out/master.mp4 -c:v libvpx-vp9 -b:v 0 -crf 40 -row-mt 1 -an out/hero.webm
+ffmpeg -i out/master.mp4 -c:v libvpx-vp9 -b:v 0 -crf 43 -row-mt 1 -an out/hero.webm
 ```
-Постер: первый кадр master → webp q80 через sharp. Готовое копировать в `public/hero/`, предел ~6 МБ.
+Постер: первый кадр master → webp q80. Готовое копировать в `public/hero/`; для 2,5 мин предел ~15 МБ.
 Переснять: тестовая копия только из своей копии приложения (`ditto` в `*.noindex`), не из
 `/Applications`; закрывать по PID; содержимое только демо.
+Копия должна быть 0.4.342 или новее: она пишет настройки в `<QEEPL_SUPPORT_DIR>/Defaults.plist`;
+старые сборки писали в общий домен и портили настройки рабочего Qeepl.
 
 ## Проверка перед выкладкой
 

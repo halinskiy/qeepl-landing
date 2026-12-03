@@ -11,36 +11,43 @@ import {
 } from "react";
 
 /**
- * Shared "in sight" state for the Hero block: the tinted headline word
- * follows the hero video. While the video shows every window at once (it
- * opens on the overview and ends on it, see video/src/timeline.ts) the
- * word is accent blue; while it is close on one terminal the word rests.
+ * Shared state of the Hero block around its video (video/src/timeline.ts):
  *
- * Clicking the word or the video calls `toggle()`: from a close-up it jumps
- * to the camera pulling out, from the overview to the fly into a terminal.
+ * - `overview`: the tinted headline word follows the video. While it shows
+ *   the whole canvas (the first moment, and the last chapter zoomed out
+ *   over every window) the word is accent blue; otherwise it rests.
+ *   Clicking the word calls `toggle()`: from a close-up it jumps to the
+ *   camera pulling out, from the overview to the fly into a terminal.
+ * - `video` and `seek()`: the chapter row under the video reads the time
+ *   and jumps to a chapter.
  */
 type Ctx = {
   /** True while the video shows the whole canvas. */
   overview: boolean;
   /** Jump to the other view. */
   toggle: () => void;
+  /** Play from `at` seconds; loads the video first if it never did. */
+  seek: (at: number) => void;
+  /** The hero video element, once mounted. */
+  video: HTMLVideoElement | null;
   /** The hero video registers itself here (null on unmount). */
   attach: (video: HTMLVideoElement | null) => void;
 };
 
 /** Seconds of hero.mp4 where the whole canvas is in frame. */
-const OVERVIEW_UNTIL = 2.05;
-const OVERVIEW_FROM = 26.5;
-/** Where `toggle()` jumps: the camera pulling out, the fly into checkout. */
-const PULL_OUT_AT = 25.95;
-const FLY_IN_AT = 2.0;
+const OVERVIEW_UNTIL = 1.6;
+const OVERVIEW_FROM = 134.6;
+const OVERVIEW_TO = 140.6;
+/** Where `toggle()` jumps: the camera pulling out, the double click flying in. */
+const PULL_OUT_AT = 132.9;
+const FLY_IN_AT = 139.8;
 
-const isOverview = (t: number) => t < OVERVIEW_UNTIL || t >= OVERVIEW_FROM;
+const isOverview = (t: number) => t < OVERVIEW_UNTIL || (t >= OVERVIEW_FROM && t < OVERVIEW_TO);
 
 const HeroSightContext = createContext<Ctx | null>(null);
 
 export function HeroSightProvider({ children }: { children: ReactNode }) {
-  // The poster is the overview, so the word starts blue.
+  // The poster is the first frame, the canvas over the desktop.
   const [overview, setOverview] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
@@ -77,15 +84,31 @@ export function HeroSightProvider({ children }: { children: ReactNode }) {
     };
   }, [video]);
 
-  const toggle = useCallback(() => {
+  const seek = useCallback((at: number) => {
     const v = videoRef.current;
-    if (!v || v.readyState < 1) return;
-    v.currentTime = isOverview(v.currentTime) ? FLY_IN_AT : PULL_OUT_AT;
-    if (v.paused) void v.play().catch(() => {});
+    if (!v) return;
+    const go = () => {
+      v.currentTime = at;
+      void v.play().catch(() => {});
+    };
+    if (v.readyState >= 1) {
+      go();
+    } else {
+      // With reduced motion the video never loaded: a click is consent.
+      v.addEventListener("loadedmetadata", go, { once: true });
+      v.preload = "auto";
+      v.load();
+    }
   }, []);
 
+  const toggle = useCallback(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    seek(isOverview(v.currentTime) ? FLY_IN_AT : PULL_OUT_AT);
+  }, [seek]);
+
   return (
-    <HeroSightContext.Provider value={{ overview, toggle, attach }}>
+    <HeroSightContext.Provider value={{ overview, toggle, seek, video, attach }}>
       {children}
     </HeroSightContext.Provider>
   );
@@ -94,5 +117,5 @@ export function HeroSightProvider({ children }: { children: ReactNode }) {
 export function useHeroSight(): Ctx {
   const ctx = useContext(HeroSightContext);
   // Outside the provider (the video on its own) nothing is linked.
-  return ctx ?? { overview: true, toggle: () => {}, attach: () => {} };
+  return ctx ?? { overview: true, toggle: () => {}, seek: () => {}, video: null, attach: () => {} };
 }

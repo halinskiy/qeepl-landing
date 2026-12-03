@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { motion } from "framer-motion";
 
 import { HeroVideo } from "@/components/hero/HeroVideo";
+import { HeroChapters } from "@/components/hero/HeroChapters";
 import { HeroSightProvider, useHeroSight } from "@/components/hero/HeroSightContext";
 import {
   QEEPL_PRESENCE_LAYOUT_ID,
@@ -182,6 +183,7 @@ export function Hero() {
             // flat, exactly as the pre-morph build did.
             <HeroVideo />
           )}
+          {heroPresence.mode !== "ghost" && <HeroChapters />}
         </div>
       </div>
     </section>

@@ -10,34 +10,36 @@ const DATA_SOURCE = "src/components/hero/HeroVideo.tsx";
 
 /**
  * HeroVideo: a screen recording of the real Qeepl (a test copy with a demo
- * shop project, real Claude Code in the simple view), edited in Remotion
- * (`video/`). It opens and ends on the whole canvas, so the loop has no seam,
- * and the poster is that first frame.
+ * shop project and real Claude Code) over the macOS desktop, edited in
+ * Remotion (`video/`). Every pointer move, hover and click in it is real;
+ * the edit only cuts, speeds up the waits and moves a camera. About two and
+ * a half minutes in chapters (HeroChapters under it jumps between them).
  *
- * The video starts only from script: with reduced motion it never loads and
- * the poster stays. Off screen it pauses.
+ * The video starts only from script: with reduced motion it stays on the
+ * poster until a chapter is picked. Off screen it pauses. A click on the
+ * video pauses or plays it.
  *
  * The root keeps the `.hero-library-demo` class: the hero -> How it works
  * morph and the HIW window share that frame.
  */
 export function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
-  const { toggle, attach } = useHeroSight();
+  const { attach } = useHeroSight();
   const [reveal, setReveal] = useState<"initial" | "visible" | "reduced">("initial");
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    attach(video);
     const reduced =
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       document.documentElement.dataset.motion === "off";
     if (reduced) {
       setReveal("reduced");
-      return;
+      return () => attach(null);
     }
     const id = window.requestAnimationFrame(() => setReveal("visible"));
 
-    attach(video);
     video.preload = "auto";
     const play = () => void video.play().catch(() => {});
     let io: IntersectionObserver | null = null;
@@ -57,13 +59,20 @@ export function HeroVideo() {
     };
   }, [attach]);
 
+  const playPause = () => {
+    const v = ref.current;
+    if (!v || v.readyState < 1) return;
+    if (v.paused) void v.play().catch(() => {});
+    else v.pause();
+  };
+
   return (
     <div
       className="hero-library-demo hero-video"
       data-component="HeroVideo"
       data-source={DATA_SOURCE}
       data-reveal={reveal}
-      onClick={toggle}
+      onClick={playPause}
     >
       <video
         ref={ref}
@@ -73,9 +82,9 @@ export function HeroVideo() {
         playsInline
         preload="none"
         poster={withBase("/hero/hero-poster.webp")}
-        width={1600}
-        height={976}
-        aria-label="Qeepl on a Mac: a Claude terminal finishes a task, a second terminal docks to it, a task note docks under it and its task spins, then the camera pulls out to every terminal, with the minimap and a question card"
+        width={1920}
+        height={1160}
+        aria-label="Qeepl over the macOS desktop: a new terminal from the plus at the edge, Claude fixes a test, two agents linked, a note docked under one, Claude plans in it and asks a question on a card, agents open windows themselves, a window dragged and put to sleep, light terminals and notes, then the whole canvas"
       >
         <source src={withBase("/hero/hero.webm")} type="video/webm" />
         <source src={withBase("/hero/hero.mp4")} type="video/mp4" />

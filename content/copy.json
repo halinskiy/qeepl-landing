@@ -35,7 +35,20 @@
     "ctaPrimary": "Download for Mac",
     "ctaHint": "Requires macOS 14 or later on Apple Silicon",
     "ctaGithub": "Releases on GitHub",
-    "githubUrl": "https://github.com/halinskiy/qeepl-updates/releases"
+    "githubUrl": "https://github.com/halinskiy/qeepl-updates/releases",
+    "chaptersLabel": "Chapters of the video",
+    "chapters": [
+      { "title": "New terminal", "at": 0 },
+      { "title": "Give a task", "at": 15.7 },
+      { "title": "Link agents", "at": 26.3 },
+      { "title": "Dock a note", "at": 33.8 },
+      { "title": "Agent plans", "at": 47.5 },
+      { "title": "Answer a poll", "at": 74.7 },
+      { "title": "Agents arrange", "at": 93.8 },
+      { "title": "Move and sleep", "at": 109.8 },
+      { "title": "Light mode", "at": 128.0 },
+      { "title": "Whole canvas", "at": 132.9 }
+    ]
   },
   "howItWorks": {
     "eyebrow": "",
@@ -48,7 +61,7 @@
         "heading": "Open a window anywhere",
         "body": "One canvas over your desktop. Hold Option near a window and pluses show in the free cells: a terminal or a note, right there. A new terminal offers the agents it finds on this Mac, and a digit starts one",
         "image": "/features/how-1-open.webp",
-        "imageAlt": "A terminal on the Qeepl canvas with pluses in the free cells next to it and a card to open a terminal or a note"
+        "imageAlt": "A Claude terminal on the Qeepl canvas over the macOS desktop, with the card to open a terminal or a note in the free cell next to it"
       },
       {
         "number": "02",
@@ -56,15 +69,15 @@
         "heading": "Keep the task beside the agent",
         "body": "Dock a note to a terminal with the knob on the seam. The agent keeps its tasks there, spins the one it is on and asks you right in the note. Answer there and it picks up, even after its turn ended",
         "image": "/features/how-2-dock.webp",
-        "imageAlt": "A Claude terminal docked to a Qeepl note with a task in progress and a question from the agent"
+        "imageAlt": "A Claude terminal docked to a note: the task in work with its estimate, and the plan under it"
       },
       {
         "number": "03",
         "side": "right",
-        "heading": "Tune it to your workflow",
-        "body": "Cmd+, opens a quiet panel at the edge of the canvas: background, window gap, minimap, sleep, simple terminals. Deeper pages slide in as cards, with an arrow back",
-        "image": "/features/how-3-settings.webp",
-        "imageAlt": "Qeepl Settings panel at the right edge of the canvas"
+        "heading": "Zoom out to every agent",
+        "body": "Pinch out and every terminal and note fits on screen, with a minimap in the corner. Double-click a title to fly back in",
+        "image": "/features/how-3-zoom.webp",
+        "imageAlt": "The Qeepl canvas zoomed out over light terminals and notes, with the minimap in the corner"
       }
     ]
   },
@@ -148,37 +161,37 @@
         "heading": "Zoom out on everything",
         "body": "Pinch to see every project. The minimap shows who works and who is done.",
         "image": "/features/feat-canvas.webp",
-        "imageAlt": "The Qeepl canvas zoomed out over three projects, with the minimap in the corner"
+        "imageAlt": "The Qeepl canvas zoomed out over many terminals and notes on the macOS desktop"
       },
       {
         "heading": "A calmer terminal",
         "body": "Simple view for Claude and Codex: your prompt, the answer, when it finished.",
         "image": "/features/feat-simple.webp",
-        "imageAlt": "Claude Code in Qeepl's simple view with two prompts and their answers"
+        "imageAlt": "Claude Code in Qeepl's simple view: the answer, when it finished and the next prompt"
       },
       {
         "heading": "Knows who needs you",
         "body": "A chip on the window that waits. Claude's questions come up as cards you answer with a click.",
         "image": "/features/feat-waiting.webp",
-        "imageAlt": "A terminal with a Needs You chip and a question card in the corner of the canvas"
+        "imageAlt": "A question card in the corner of the canvas and the same question in the agent's note"
       },
       {
         "heading": "Agents set up the canvas",
         "body": "Through MCP and qeeplctl an agent opens terminals and notes next to its own window.",
         "image": "/features/feat-agents.webp",
-        "imageAlt": "An agent's terminal next to the note and terminal it just opened"
+        "imageAlt": "A Claude terminal next to the npm test terminal and the Release 1.5 note it just opened"
       },
       {
         "heading": "Two Macs, one canvas",
         "body": "The other Mac's windows show up here. Type, and it runs there.",
         "image": "/features/feat-two-macs.webp",
-        "imageAlt": "Terminals from a second Mac on the same canvas, framed in amber"
+        "imageAlt": "Terminals from a second Mac on the same canvas, next to the local ones"
       },
       {
-        "heading": "Answer from your phone",
-        "body": "A Telegram bot of your own tells you when an agent waits and takes your answer.",
-        "image": "/features/feat-phone.webp",
-        "imageAlt": "A phone chat where a bot asks a question from a waiting agent"
+        "heading": "SSH in plain sight",
+        "body": "A terminal with an ssh session gets an amber badge, so you see which commands go to a server.",
+        "image": "/features/feat-ssh.webp",
+        "imageAlt": "A terminal on a staging server with an amber badge in its title bar"
       }
     ]
   },
