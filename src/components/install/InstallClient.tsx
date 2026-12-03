@@ -20,10 +20,10 @@ const RELEASES_PAGE = "https://github.com/halinskiy/qeepl-updates/releases";
 // runtime resolver upgrades to the live `/releases/latest` asset when it
 // succeeds.
 const FALLBACK_URL =
-  "https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.342/Qeepl-0.4.342.dmg";
-const FALLBACK_NAME = "Qeepl-0.4.342.dmg";
+  "https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.344/Qeepl-0.4.344.dmg";
+const FALLBACK_NAME = "Qeepl-0.4.344.dmg";
 
-const VERSION = "0.4.342";
+const VERSION = "0.4.344";
 
 // Fallback "What is new" notes, shown ONLY when the GitHub release API is
 // unreachable. Raw Keep-a-Changelog body, parsed by the SAME parser as the
