@@ -126,7 +126,7 @@ const JSON_LD = {
       operatingSystem: "macOS 14 or later (Apple Silicon)",
       description: copy.meta.description,
       image: `${SITE_URL}/og-image.png`,
-      softwareVersion: "0.4.336",
+      softwareVersion: "0.4.338",
       downloadUrl: `${SITE_URL}/install/`,
       featureList: copy.features.cells.map((c) => c.heading).join(", "),
     },
