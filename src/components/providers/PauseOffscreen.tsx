@@ -21,7 +21,7 @@ import { autoWireTracking, trackEvent } from "@/lib/track";
  *
  * What it pauses:
  *   - `works-with-scroll` (the marquee in WorksWith)
- *   - the hero canvas demo (spinners, cursor, progress bars)
+ *   - (the hero video pauses itself, see HeroVideo.tsx)
  */
 export function PauseOffscreen() {
   useEffect(() => {

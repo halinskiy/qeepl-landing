@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { motion, useReducedMotion } from "framer-motion";
 
-import { HeroCanvasDemo } from "@/components/hero/HeroCanvasDemo";
+import { HeroVideo } from "@/components/hero/HeroVideo";
 import { HeroSightProvider, useHeroSight } from "@/components/hero/HeroSightContext";
 import {
   QEEPL_PRESENCE_LAYOUT_ID,
@@ -158,7 +158,7 @@ export function Hero() {
 
         <div className="hero-demo-wrap mt-14 md:mt-20">
           {heroPresence.mode === "live" ? (
-            // Live block: HeroCanvasDemo wrapped in motion.div with the
+            // Live block: HeroVideo wrapped in motion.div with the
             // shared layoutId. When the user scrolls into HIW, the
             // sentinel flips pastHero true; this element unmounts, HIW's
             // window-wrap mounts with the same layoutId, and framer
@@ -170,7 +170,7 @@ export function Hero() {
               className="hero-demo-live"
               data-component="HeroDemoLive"
             >
-              <HeroCanvasDemo />
+              <HeroVideo />
             </motion.div>
           ) : heroPresence.mode === "ghost" ? (
             // Past the handoff. HIW owns the layoutId now; Hero shows a
@@ -180,7 +180,7 @@ export function Hero() {
           ) : (
             // Motion disabled. No morph, no layoutId. Render the demo
             // flat, exactly as the pre-morph build did.
-            <HeroCanvasDemo />
+            <HeroVideo />
           )}
         </div>
       </div>

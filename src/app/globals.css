@@ -38,7 +38,7 @@ html:focus-within {
  * stops paying paint cost while it can't be seen, then resumes from its
  * current frame the moment any pixel enters the viewport.
  *
- * Used by .works-with (marquee) and .hero-library-demo (caret + scrub).
+ * Used by .works-with (marquee). The hero video pauses itself off screen.
  * Sparkles and blobs used to live behind this gate too -- both are now
  * removed entirely. */
 [data-anim-paused="true"],
@@ -424,7 +424,7 @@ button.cta-pill {
 
 /* ----------------------------------------------------------------------
  *  Section 4: How it works. The window reuses the hero canvas frame
- *  (.hero-library-demo in HeroCanvasDemo.css); `.how-window--app`
+ *  (.hero-library-demo in HeroVideo.css); `.how-window--app`
  *  overrides only the layout box.
  * ---------------------------------------------------------------------- */
 .how-window--app {

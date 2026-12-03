@@ -20,9 +20,11 @@
 - `src/app/`: `layout.tsx` (meta, OG, JSON-LD), страницы `/`, `/install/`, `/privacy-policy/`, `/terms/`,
   `manifest.ts`, `robots.ts`, `sitemap.ts`.
 - `src/components/sections/`: секции главной по порядку из `src/app/page.tsx`.
-- `src/components/hero/HeroCanvasDemo.*`: живой холст в hero, чистый CSS. Масштаб через container query:
-  `--u = 100cqw / 1180`, все размеры `calc(var(--u) * N)`. `HeroSightContext.tsx` переключает обзор
-  (клик по слову Sight в заголовке или по холсту, плюс автоцикл; при reduced motion цикла нет).
+- `src/components/hero/HeroVideo.*`: запись настоящего Qeepl в hero (`public/hero/hero.webm`, `hero.mp4`,
+  постер `hero-poster.webp` = первый кадр). Видео грузится и играет только из скрипта: при reduced motion
+  остаётся постер, вне экрана пауза. Класс рамки `.hero-library-demo` общий с окном How it works (морф).
+  `HeroSightContext.tsx` красит слово Sight, пока в кадре весь холст (секунды в константах файла),
+  клик по слову или видео перематывает к влёту в терминал или к отъезду.
 - `src/components/presence/QeeplPresence.tsx`: морф-компаньон и карточка «Ready to zoom out?».
 - `src/components/install/InstallClient.tsx`: страница после скачивания.
 
@@ -89,6 +91,23 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
   токены). Потом PNG → webp через sharp в `public/features/`.
 - Локально, не в репо: исходные PNG фич в `qa.noindex/features-png/` (источник для пережатия),
   задания в `qa.noindex/codex-tasks/`, кадры сравнения с getcorder.com в `qa.noindex/shots/` и `ref/`.
+
+## Видео в hero
+
+Монтаж в `video/` (Remotion 4, свой `package.json`, в корневой сборке не участвует). Исходники записей
+в `video/public/footage/{a,c,d}.mp4` (в `.gitignore`): окно тестовой копии Qeepl на Air (свой
+`QEEPL_SUPPORT_DIR`, демо-проект магазина, настоящий Claude Code в простом виде), захват 2880×1740.
+`video/src/timeline.ts` = куски дублей, скорость, камера и курсор; `Hero.tsx` = сборка кадра.
+Видео начинается и кончается общим планом, поэтому петля без шва.
+```
+cd video && npm ci
+npx remotion render Hero out/master.mp4 --codec=h264 --crf=12
+ffmpeg -i out/master.mp4 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart -an out/hero.mp4
+ffmpeg -i out/master.mp4 -c:v libvpx-vp9 -b:v 0 -crf 40 -row-mt 1 -an out/hero.webm
+```
+Постер: первый кадр master → webp q80 через sharp. Готовое копировать в `public/hero/`, предел ~6 МБ.
+Переснять: тестовая копия только из своей копии приложения (`ditto` в `*.noindex`), не из
+`/Applications`; закрывать по PID; содержимое только демо.
 
 ## Проверка перед выкладкой
 

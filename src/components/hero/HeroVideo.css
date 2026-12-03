@@ -1,0 +1,98 @@
+/* ─────────────────────────────────────────────────────────────
+   The hero frame: the recording of Qeepl in the hero, and the frame
+   the How it works window shares with it (`.how-window--app` carries
+   `.hero-library-demo` too).
+   ───────────────────────────────────────────────────────────── */
+
+.hero-library-demo {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  aspect-ratio: 1180 / 720;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-strong);
+  /* Qeepl's canvas grey, so the frame reads as Qeepl before the poster loads. */
+  background: #2c2c2e;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.25),
+    0 18px 40px rgba(0, 0, 0, 0.35);
+  transition:
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-library-demo:hover {
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.3),
+    0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.hero-library-demo[data-reveal="initial"] {
+  opacity: 0;
+  transform: perspective(1600px) rotateX(14deg) translateY(36px) scale(0.97);
+}
+.hero-library-demo[data-reveal="visible"] {
+  opacity: 1;
+  transform: perspective(1600px) rotateX(0deg) translateY(0) scale(1);
+}
+.hero-library-demo[data-reveal="reduced"] {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-video {
+  cursor: pointer;
+}
+
+.hero-video__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hero -> HIW morph helpers.
+ *
+ * `.hero-demo-live`: the framer motion.div that wraps the video while the
+ * visitor is still in the hero. It carries the shared layoutId; when the
+ * HIW window mounts with the same id, framer FLIP-morphs the bounds.
+ *
+ * `.hero-demo-ghost`: dashed placeholder shown after the live element has
+ * morphed away, same box as the video so the hero keeps its weight. */
+.hero-demo-live {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hero-demo-ghost {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  aspect-ratio: 1180 / 720;
+  border: 1.5px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-library-demo {
+    transition-duration: 0ms !important;
+  }
+}
+html[data-motion="off"] .hero-library-demo {
+  transition-duration: 0ms !important;
+}
+
+/* Phones: no background art behind the hero; the recording stays. */
+@media (max-width: 640px) {
+  .hero-art,
+  .dot-grid-surface {
+    display: none !important;
+  }
+}
