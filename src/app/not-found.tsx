@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { LLMS_ALTERNATE_TYPES } from "@/lib/page-meta";
+
 const TITLE = "Not found | Qeepl";
 const DESCRIPTION =
   "The page you were looking for moved or never existed. Head back to the Qeepl home page.";
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   robots: { index: false, follow: true },
-  alternates: { canonical: null },
+  alternates: { canonical: null, types: LLMS_ALTERNATE_TYPES },
   openGraph: { title: TITLE, description: DESCRIPTION },
   twitter: { title: TITLE, description: DESCRIPTION },
 };

@@ -34,6 +34,12 @@ export type PageMetaInput = {
   noindex?: boolean;
 };
 
+/** <link rel="alternate" type="text/plain"> to llms.txt on every page,
+ *  so agents reading any page find the plain-text summary. */
+export const LLMS_ALTERNATE_TYPES = {
+  "text/plain": [{ url: `${SITE_URL}/llms.txt`, title: "llms.txt" }],
+};
+
 export function pageUrl(path: string): string {
   return `${SITE_URL}${path}`;
 }
@@ -46,7 +52,7 @@ export function pageMeta(o: PageMetaInput): Metadata {
   return {
     title: o.title,
     description: o.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: LLMS_ALTERNATE_TYPES },
     openGraph: {
       type: "website",
       siteName: "Qeepl",
