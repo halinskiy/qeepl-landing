@@ -12,3 +12,4 @@ docs/brief.md
 
 # Heavy temporary files: QA shots, render scratch, generation logs.
 *.noindex/
+docs/brief-hero-video.md

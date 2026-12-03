@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { copy } from "@/content/copy";
 import { trackEvent } from "@/lib/track";
 import { parseWhatsNew, type WhatsNewGroup } from "@/lib/release-notes";
 
@@ -201,6 +202,17 @@ export function InstallClient() {
               </p>
             </li>
           </ol>
+
+          <p className="install-page__help">
+            Stuck? Write to{" "}
+            <a
+              href={`mailto:${copy.support.email}`}
+              className="install-page__manual-link"
+              data-track-event="install_help_click"
+            >
+              {copy.support.email}
+            </a>
+          </p>
 
           {notes.length > 0 && (
             <section

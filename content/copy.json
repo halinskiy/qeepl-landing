@@ -6,6 +6,9 @@
     "ogTitle": "Qeepl. Every agent in sight",
     "ogDescription": "An endless canvas on your Mac for terminals and notes. Run Claude Code and Codex side by side and see which one needs you"
   },
+  "support": {
+    "email": "empqwork@gmail.com"
+  },
   "nav": {
     "links": [
       {
@@ -225,6 +228,10 @@
       {
         "q": "Is there a Windows version?",
         "a": "No. Qeepl is a Mac app and only runs on macOS."
+      },
+      {
+        "q": "Where do I get help?",
+        "a": "Write to empqwork@gmail.com. Say what happened and what you did right before, and we will sort it out."
       }
     ]
   },
@@ -258,6 +265,15 @@
           {
             "label": "Download",
             "href": "/install/"
+          }
+        ]
+      },
+      {
+        "heading": "Support",
+        "links": [
+          {
+            "label": "empqwork@gmail.com",
+            "href": "mailto:empqwork@gmail.com"
           }
         ]
       },

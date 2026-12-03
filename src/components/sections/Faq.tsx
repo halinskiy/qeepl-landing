@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { FAQAccordion } from "@/lib/ui-vendor/FAQAccordion";
 
 import { copy } from "@/content/copy";
@@ -18,7 +20,7 @@ export function Faq() {
   const { faq } = copy;
   const items = faq.items.map((q) => ({
     question: q.q,
-    answer: q.a,
+    answer: withEmailLink(q.a, copy.support.email),
   }));
 
   return (
@@ -69,5 +71,18 @@ export function Faq() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Turn the support address inside an answer into a mailto link. */
+function withEmailLink(text: string, email: string): ReactNode {
+  const at = text.indexOf(email);
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <a href={`mailto:${email}`}>{email}</a>
+      {text.slice(at + email.length)}
+    </>
   );
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { copy } from "@/content/copy";
+
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
 
 const DATA_SOURCE = "src/app/privacy-policy/page.tsx";
 
-const ISSUES_URL = "https://github.com/halinskiy/qeepl-updates/issues";
+const EMAIL = copy.support.email;
 
 /**
  * Privacy Policy. Two surfaces: the Qeepl Mac app and this static site.
@@ -33,13 +35,8 @@ export default function PrivacyPolicyPage() {
             <h2>Who runs Qeepl</h2>
             <p>
               Qeepl is a Mac app and this website, made by an independent
-              developer. For any privacy question or request, open an issue
-              at{" "}
-              <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">
-                github.com/halinskiy/qeepl-updates
-              </a>
-              . Do not post anything private there: we will reply with a way
-              to send it privately.
+              developer. For any privacy question or request, write to{" "}
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
             </p>
 
             <h2>The Mac app</h2>
@@ -155,10 +152,10 @@ export default function PrivacyPolicyPage() {
             <p>
               Diagnostics are tied to a random install ID, not to your name
               or email. If you are in the EU or UK you can ask what we hold
-              about your install and ask us to delete it: open an issue at
-              the address above and we will tell you how to send your
-              install ID privately. You can also complain to your local
-              data protection authority.
+              about your install and ask us to delete it: write to{" "}
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and we will tell you
+              how to find your install ID. You can also complain to your
+              local data protection authority.
             </p>
 
             <h2>Changes</h2>

@@ -138,6 +138,12 @@ const JSON_LD = {
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/icon-512.png`,
       sameAs: ["https://github.com/halinskiy/qeepl-updates"],
+      email: copy.support.email,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: copy.support.email,
+      },
     },
     {
       "@type": "WebSite",

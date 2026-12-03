@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import { copy } from "@/content/copy";
+
 export const metadata: Metadata = {
   title: "Terms",
   description: "Terms of use for Qeepl, the canvas for terminals and notes on your Mac, in plain language.",
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
 
 const DATA_SOURCE = "src/app/terms/page.tsx";
 
-const ISSUES_URL = "https://github.com/halinskiy/qeepl-updates/issues";
+const EMAIL = copy.support.email;
 
 /**
  * Terms of Use, plain language. Covers the app as it ships: a free
@@ -66,11 +68,7 @@ export default function TermsPage() {
 
             <h2>Questions</h2>
             <p>
-              Open an issue at{" "}
-              <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">
-                github.com/halinskiy/qeepl-updates
-              </a>
-              .
+              Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
             </p>
 
             <h2>Changes</h2>

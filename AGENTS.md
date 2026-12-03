@@ -59,6 +59,7 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
 Писать только то, что есть в источниках: `~/qeepl/docs/00-overview.md`, `02-controls.md`, `06-mcp.md`,
 `07-remote-protocol.md`, `08-telemetry.md`, `changelog.en.md`, `~/qeepl/AGENTS.md`, скилл `qeepl`.
 - macOS 14 и новее, только Apple Silicon. Интерфейс на английском. Цен нет, «Free download».
+- Почта поддержки: `support.email` в `content/copy.json` (подвал, FAQ, /install, Privacy, Terms, JSON-LD).
 - Браузер, VS Code и перетаскивание файлов убраны из Qeepl в 0.4.198: на сайте их нет.
 - Телеметрия = диагностика (`08-telemetry.md`): без заголовков окон, путей, буфера и клавиш, плюс имя мака.
 - Без длинных тире. Стоп-слова: seamless, powerful, robust, cutting-edge, supercharge, unlock, leverage,

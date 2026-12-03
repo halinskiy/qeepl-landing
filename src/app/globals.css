@@ -1240,11 +1240,7 @@ button.cta-pill {
 
 @media (min-width: 768px) {
   .site-footer__grid {
-    /* 4 columns at md+: brand (wide) + Product + Developers + Legal.
-     * Developers was added 2026-05-28 (/docs/mcp + /docs/api links)
-     * which is why the template moved from 3 to 4 cols. Gap dropped
-     * 64 -> 40 to keep all three link cols breathing without forcing
-     * the grid past the floating QeeplPresenceForm card at lg+. */
+    /* 4 columns at md+: brand (wide) + Product + Support + Legal. */
     grid-template-columns: 2fr 1fr 1fr 1fr;
     gap: 40px;
   }
@@ -2062,6 +2058,15 @@ button.cta-pill {
 }
 .install-page__manual-link:hover {
   color: var(--color-accent-deep, #173b7a);
+}
+/* Support line under the install steps. */
+.install-page__help {
+  margin: 32px 0 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  text-align: center;
 }
 .install-page__manual-link--standalone {
   display: inline-block;
