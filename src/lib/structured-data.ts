@@ -16,7 +16,7 @@ import { facts } from "@/content/facts";
 import { SITE_URL } from "@/lib/base-path";
 import { OG_IMAGE, pageUrl } from "@/lib/page-meta";
 import { pageDate } from "@/lib/page-dates";
-import { release, RELEASES_URL } from "@/lib/release";
+import { release } from "@/lib/release";
 import { PAGES, type PageKey } from "@/lib/site-pages";
 import { STUDIO_NAME, STUDIO_URL } from "@/lib/site";
 
@@ -78,7 +78,8 @@ function softwareApplication() {
     softwareVersion: release.version,
     ...(release.publishedAt ? { dateModified: release.publishedAt } : {}),
     downloadUrl: release.dmgUrl,
-    releaseNotes: RELEASES_URL,
+    installUrl: pageUrl(PAGES.download.path),
+    releaseNotes: pageUrl(PAGES.changelog.path),
     license: pageUrl("/terms/"),
     image: OG_IMAGE.url,
     ...(screenshots.length ? { screenshot: screenshots } : {}),
