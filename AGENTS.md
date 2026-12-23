@@ -58,6 +58,9 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
 `release.json` (`src/lib/release.ts`). Без сети сборка не падает. Живая страница `/install/` сама спрашивает GitHub API и качает свежий `Qeepl-*.dmg`
 скрытым iframe; список «What is new» появляется, только если в описании релиза есть пункты.
 
+Если сборка падает в `next/font` с `Cannot read properties of null (reading '1')`, это испорченный кэш:
+`rm -rf .next` и собрать снова (24.12.2026).
+
 Локальный просмотр: раздать `out/` под путём `/qeepl-landing/` (папка с симлинком
 `qeepl-landing -> out`, `python3 -m http.server <порт>`). Порты 3000 и 8765 не занимать.
 
