@@ -35,12 +35,12 @@ type Ctx = {
 };
 
 /** Seconds of hero.mp4 where the whole canvas is in frame. */
-const OVERVIEW_UNTIL = 1.6;
-const OVERVIEW_FROM = 134.6;
-const OVERVIEW_TO = 140.6;
+const OVERVIEW_UNTIL = 9.4;
+const OVERVIEW_FROM = 128.4;
+const OVERVIEW_TO = 134.3;
 /** Where `toggle()` jumps: the camera pulling out, the double click flying in. */
-const PULL_OUT_AT = 132.9;
-const FLY_IN_AT = 139.8;
+const PULL_OUT_AT = 127.2;
+const FLY_IN_AT = 133.6;
 
 const isOverview = (t: number) => t < OVERVIEW_UNTIL || (t >= OVERVIEW_FROM && t < OVERVIEW_TO);
 

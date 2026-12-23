@@ -84,7 +84,7 @@ export function HeroVideo() {
         poster={withBase("/hero/hero-poster.webp")}
         width={1920}
         height={1160}
-        aria-label="Qeepl over the macOS desktop: a new terminal from the plus at the edge, Claude fixes a test, two agents linked, a note docked under one, Claude plans in it and asks a question on a card, agents open windows themselves, a window dragged and put to sleep, light terminals and notes, then the whole canvas"
+        aria-label="Qeepl over the macOS desktop: seven agents at work on one canvas, a new terminal from the plus in a free cell, Claude adds a feature beside its tests, a note docked to it, Claude plans in the note and asks a question on a card, an agent opens a terminal under itself, a window put to sleep and woken, a window dragged to a free cell, then the whole canvas and a double click flying back in"
       >
         <source src={withBase("/hero/hero.webm")} type="video/webm" />
         <source src={withBase("/hero/hero.mp4")} type="video/mp4" />

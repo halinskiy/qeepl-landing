@@ -112,39 +112,56 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
 - `public/og-image.png` (1200×630): знак, «Every Agent in Sight», подзаголовок на тёмном фоне. Снят
   вручную в браузере (Nothing, 1200×630 @2x, затем уменьшен sharp). Меняется заголовок, переснять.
 - `public/features/*.webp`: кадры How it works (`how-*`) и сетки фич (`feat-*`), 1536×1024 (3:2), webp q82.
-  Это кадры настоящей записи hero (тестовая копия на Air поверх стандартных обоев macOS): стоп-кадры
-  дублей или отдельные снимки окна копии, обрезанные до 3:2 вокруг нужного окна, без перерисовки.
-  Исходники кадров в `qa.noindex/hero-v2/` (`s-*.png`, `cand/`, `crops/`), локально.
+  Это кадры настоящей съёмки hero 24.12.2026 (тестовая копия на Air): стоп-кадры дублей и два снимка
+  окна копии с мини-картой. Окно шире 3:2, поэтому сверху (у how-1/how-2 и снизу) обои продолжены
+  размытыми крайними строками; интерфейс не перерисован. Собирает `qa.noindex/rec-scripts3/mkstills.sh`
+  из `qa.noindex/tour3/stills/*.png` (локально). `feat-two-macs` и `feat-ssh` из прошлой съёмки.
 
 ## Видео в hero
 
-Монтаж в `video/` (Remotion 4, свой `package.json`, в корневой сборке не участвует). Дубли сняты
-на Air 03.12.2026: окно тестовой копии Qeepl (свой `QEEPL_SUPPORT_DIR`, демо-проект магазина,
-настоящий Claude Code) поверх стандартных обоев, захват 2880×1740 с настоящим курсором. Все движения,
-ховеры и клики сделаны настоящим указателем (CGEvent), поэтому ховеры рисует сам Qeepl; на монтаже
-никакого дорисованного курсора и вспышек. Исходники дублей `qa.noindex/tour/t*.mov` (HEVC, переменная
-частота, локально); прокси для Remotion с постоянными 30 к/с в `video/public/footage/v2/` (в `.gitignore`):
+Монтаж в `video/` (Remotion 4, свой `package.json`, в корневой сборке не участвует). Ролик 139 с,
+1920×1160, 10 сцен, по сцене на функцию; у каждой подпись (заголовок и строка), что она показывает.
+
+Съёмка 24.12.2026 на Air: окно тестовой копии Qeepl (свой `QEEPL_SUPPORT_DIR`, демо-магазин в
+`/tmp/shop`, настоящий Claude Code) поверх стандартных обоев, захват окна 2880×1740 без курсора.
+Камеру ставит сам Qeepl до начала дубля (IPC `goto`), поэтому на монтаже кадр неподвижен: ни
+зума, ни панорам. Все наведения и клики сделаны настоящим указателем (CGEvent), ховеры рисует сам
+Qeepl. Указатель в кадре дорисован стандартной стрелкой macOS (`@remotion/mac-cursors`) ровно по
+записанному пути настоящего указателя: `video/tools/trace.mjs` берёт `qa.noindex/tour3/trace.log` и
+логи дублей и пишет `video/src/trace.json`. Колец, вспышек и придуманных движений нет.
+
+Дубли `qa.noindex/tour3/s1..s10.mov` (+ `.log`, локально, ~105 МБ):
+s1 семь агентов на общем виде, s2 терминал через Option и плюс, s3 задача Claude рядом с тестами,
+s4 заметка и пристыковка ручкой на шве, s5 план в заметке, s6 ответ на опрос кликом, s7 агент
+открывает терминал под собой (MCP) и собирает, s8 Lock Window и пробуждение правым кликом,
+s10 перетаскивание в свободную клетку, s9 отдаление и двойной клик по заголовку.
+Сценарии съёмки в `qa.noindex/rec-scripts3/` (`film.py` = сцены, `pup.py`/`puppet.swift` = указатель,
+`tourrec.swift` = запись окна, `ocrfind.swift` = поиск кнопок по тексту, `mkshop.sh` = демо-магазин).
+
+Прокси для Remotion (30 к/с, постоянная частота) в `video/public/footage/v3/` (в `.gitignore`):
 ```
-for t in t1 t2 t3 t3b t5 t7 t8 t9; do ffmpeg -i qa.noindex/tour/$t.mov -vf fps=30 -c:v libx264 -preset faster \
-  -crf 15 -pix_fmt yuv420p -g 15 -movflags +faststart -an video/public/footage/v2/$t.mp4; done
+for n in s1 s2 s3 s4 s5 s6 s7 s8 s9 s10; do ffmpeg -i qa.noindex/tour3/$n.mov \
+  -vf "fps=30,scale=1920:1160:flags=lanczos,format=yuv420p" -c:v libx264 -preset medium -crf 12 -g 30 \
+  -an video/public/footage/v3/$n.mp4; done
 ```
-`video/src/timeline.ts` = куски дублей, скорость, главы и камера (ключи на часах дубля, z=1 весь кадр);
-`Hero.tsx` = сборка кадра. Ролик ~2,5 мин, 1920×1160, главы выводятся `CHAPTERS` и переносятся
-в `copy.json` → `hero.chapters` руками (секунды).
+`video/src/timeline.ts` = сцены: дубль, подпись, куски `[from, to, rate]` на часах дубля. Скорость 1×,
+пока двигается указатель или анимирует Qeepl; паузы между шагами быстрее без пометки; работа агента
+быстрее с чипом «N×» на подписи (`chip`). Сцены сходятся наплывом 0,4 с. `Hero.tsx` = кадр, указатель,
+подписи (IBM Plex Sans из `video/public/fonts`). Главы `CHAPTERS` переносятся в `copy.json` →
+`hero.chapters` руками, отрезки общего вида в `HeroSightContext.tsx` (`OVERVIEW_*`, `PULL_OUT_AT`,
+`FLY_IN_AT`) тоже.
 ```
-cd video && npm ci
+cd video && npm ci && node tools/trace.mjs
 npx remotion render Hero out/master.mp4 --jpeg-quality 95 --crf 12
 ffmpeg -i out/master.mp4 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart -an out/hero.mp4
 ffmpeg -i out/master.mp4 -c:v libvpx-vp9 -b:v 0 -crf 43 -row-mt 1 -an out/hero.webm
 ```
-Постер: первый кадр master → webp q80. Готовое копировать в `public/hero/`; для 2,5 мин предел ~15 МБ.
+Постер: первый кадр master → webp q80. Готовое копировать в `public/hero/` (сейчас mp4 5 МБ, webm 3,9 МБ).
 Переснять: тестовая копия только из своей копии приложения (`ditto` в `*.noindex`), не из
-`/Applications`; закрывать по PID; содержимое только демо.
-Копия должна быть 0.4.342 или новее: она пишет настройки в `<QEEPL_SUPPORT_DIR>/Defaults.plist`;
-старые сборки писали в общий домен и портили настройки рабочего Qeepl.
-Локально держим только исходники: дубли `qa.noindex/tour/t*.mov` (~400 МБ) и скрипты съёмки
-`qa.noindex/rec-scripts/` (Swift-указатель и запись, сценарии дублей); прокси, `video/out` и
-`video/node_modules` после выпуска удалены, восстанавливаются командами выше.
+`/Applications`; закрывать по PID; содержимое только демо, без имён профилей и домашних путей.
+Копия 0.4.342 или новее (пишет настройки в `<QEEPL_SUPPORT_DIR>/Defaults.plist`).
+Системные окна согласия на Air не нажимать: сценарий обходит их (`clear()` в `film.py`).
+Прокси, `video/out` и `video/node_modules` после выпуска удалены, восстанавливаются командами выше.
 
 ## Проверка перед выкладкой
 
