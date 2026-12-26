@@ -1,6 +1,1667 @@
 {
   "releases": [
     {
+      "version": "0.4.526",
+      "date": "2026-12-26T14:43:54Z",
+      "items": [
+        "Pairing two Macs: both show the 6-digit code large and on its own, and the Mac that connects asks in a window with Cancel as the default instead of a toast.",
+        "A Mac whose key is turned down no longer starts pairing by itself: it says so and offers Pair Again, and the old key stays until the new pairing is done.",
+        "After three refused or abandoned pairings in ten minutes, Qeepl asks about no new Mac for ten minutes.",
+        "If the port for the other Mac is briefly taken, Qeepl tries it again before using another one, and pairing no longer hangs when it cannot listen.",
+        "A broken window frame or gap from the other Mac no longer ends Qeepl, also at launch.",
+        "Opening a terminal no longer waits behind a slow terminal keeper, and an agent's Stop or Notification is not lost while Qeepl is busy.",
+        "A Keychain that was locked or refused no longer turns note sharing off until restart.",
+        "A toast's button under the pointer darkens in the toast's own colour instead of melting into it.",
+        "Note tabs show their name under the pointer only when it is cut.",
+        "Edits a guest makes through a share link leave a \"(web)\" line under the task, and agents see them as the guest's, not yours.",
+        "Paths in notes and Open on link cards never start a program, and cards open only web and mail links.",
+        "The Telegram bot's owner and the map's write key are kept in the Keychain.",
+        "The Telegram map server limits and size-checks the Mac's calls."
+      ]
+    },
+    {
+      "version": "0.4.525",
+      "date": "2026-12-26T13:20:03Z",
+      "items": [
+        "Qeepl on two Macs now talks over an encrypted link with its own key for each pair of Macs.",
+        "The first connection after the update pairs the two Macs once: both show the same 6-digit code; check it, press Pair on the Mac that connects and Allow on the other.",
+        "The menu at the pointer closes when Settings, What's New or the menu bar opens.",
+        "The pairing alert for another Mac defaults to Deny and no longer jumps in front of other apps.",
+        "Agents need a yes on screen before turning on remote access, connecting to another Mac or setting up the Telegram bot.",
+        "Comments from a shared note page are marked as a guest's: they never count as your answer and never wake the agent.",
+        "A canvas link ends by itself after 24 hours, and a guest can no longer write note markers or change lines hidden from them.",
+        "Links to apps and scripts show them in Finder instead of running them.",
+        "Tokens, keys and Telegram file links never reach the log, and telemetry carries no paths or names.",
+        "The canvas map in Telegram opens only for the bot's owner, and its snapshot is gone after 10 minutes.",
+        "Windows from the other Mac land on their cells after either Mac changes Window Gap, and both Macs settle on one docking mode and gap.",
+        "Idle terminals running a dev server or a script no longer go to sleep.",
+        "Quit and update restart no longer hang when a terminal floods output.",
+        "A broken session file is kept aside and its previous copy loads instead of an empty canvas.",
+        "Broken numbers, repeated windows or bad lines from the other Mac are dropped and logged without their content instead of crashing Qeepl.",
+        "The simple view keeps a prompt with a large screenshot and copies emoji whole.",
+        "An answer picked on a question card is sent only while the terminal still asks the same question.",
+        "Comments posted on a shared note at the same moment all stay, and two board tasks with the same words are two cards.",
+        "When a dock holds a window's size, the whole dock turns coral again, not only its knob."
+      ]
+    },
+    {
+      "version": "0.4.524",
+      "date": "2026-12-26T10:36:51Z",
+      "items": [
+        "Guests of a shared canvas no longer read a window's history unless Scroll Back is switched on in Settings."
+      ]
+    },
+    {
+      "version": "0.4.523",
+      "date": "2026-12-26T10:07:34Z",
+      "items": [
+        "The other Mac's windows stay in their cells while Window Gap is dragged here; before, they jumped a cell or two at every step."
+      ]
+    },
+    {
+      "version": "0.4.522",
+      "date": "2026-12-26T07:05:32Z",
+      "items": [
+        "Settings has an Appearance section in place of Theme: Color Theme, Background with Wallpaper, Loading Screen with Animation, and Highlight Working."
+      ]
+    },
+    {
+      "version": "0.4.521",
+      "date": "2026-12-26T06:19:16Z",
+      "items": [
+        "Hover hints are Qeepl's own: the terminal font in regular weight on a small card like the menus, right at the pointer and following it.",
+        "A grey menu item says why at once (\"Canvas Sharing is off\"); close buttons, Send and numbers wait a moment, so nothing flickers on the way past."
+      ]
+    },
+    {
+      "version": "0.4.520",
+      "date": "2026-12-26T06:07:48Z",
+      "items": [
+        "The subtitle in the Settings and What's New headers sits closer to the title."
+      ]
+    },
+    {
+      "version": "0.4.519",
+      "date": "2026-12-26T05:50:43Z",
+      "items": [
+        "Canvas Sharing is now its own row in Integrations.",
+        "Choose what guests may do on a shared canvas: type in terminals, edit notes, scroll back, see your pointer.",
+        "Settings pages no longer repeat the status above each row."
+      ]
+    },
+    {
+      "version": "0.4.518",
+      "date": "2026-12-26T04:20:00Z",
+      "items": [
+        "Setting up note sharing and the Telegram bot is now three rows, like the rest of Settings: open the page, paste the token, connect."
+      ]
+    },
+    {
+      "version": "0.4.517",
+      "date": "2026-12-25T16:16:33Z",
+      "items": [
+        "Hold the middle mouse button to pan the canvas from anywhere, over windows too."
+      ]
+    },
+    {
+      "version": "0.4.516",
+      "date": "2026-12-25T15:58:36Z",
+      "items": [
+        "The Nodes gap goes from 40 to 88 pt, with the old 64 pt in the middle."
+      ]
+    },
+    {
+      "version": "0.4.515",
+      "date": "2026-12-25T15:52:18Z",
+      "items": [
+        "The bot takes videos and any files, not only photos: a video comes to the agent with a picture of its frames, and an album comes as one message.",
+        "Photos and files for an agent on the other Mac reach it: the file goes to that Mac first."
+      ]
+    },
+    {
+      "version": "0.4.514",
+      "date": "2026-12-25T15:24:58Z",
+      "items": [
+        "Window Gap works in Nodes docking: there it sets the Nodes gap, 40 to 128 pt, and Default keeps a gap of its own."
+      ]
+    },
+    {
+      "version": "0.4.513",
+      "date": "2026-12-25T13:06:19Z",
+      "items": [
+        "In Nodes, a note linked to a window of the other Mac stays linked through a restart of Qeepl or a dropped connection."
+      ]
+    },
+    {
+      "version": "0.4.512",
+      "date": "2026-12-25T11:58:33Z",
+      "items": [
+        "Words for an agent on a Mac that is offline wait in the bot: Send again and Don't send under \"Can't reach\", and once that Mac is back the bot asks again with a Send button.",
+        "The bot's chat keeps one window.",
+        "The bot's description in Telegram is in the bot's language."
+      ]
+    },
+    {
+      "version": "0.4.508",
+      "date": "2026-12-23T21:17:47Z",
+      "items": [
+        "A cleanup inside, Qeepl works as before."
+      ]
+    },
+    {
+      "version": "0.4.507",
+      "date": "2026-12-23T16:41:26Z",
+      "items": [
+        "A sleeping window whose ssh the network cut wakes with the failure card too: the waking animation ends with \"The connection to the server broke\" and ssh's last words."
+      ]
+    },
+    {
+      "version": "0.4.506",
+      "date": "2026-12-23T16:16:20Z",
+      "items": [
+        "A sleeping window whose agent cannot come back wakes with the failure card: its waking animation plays, then shows why (the conversation is gone, or the agent ended when the window fell asleep) with Close window."
+      ]
+    },
+    {
+      "version": "0.4.505",
+      "date": "2026-12-23T14:54:15Z",
+      "items": [
+        "When a terminal cannot come up, each waking animation ends in its own way: the moon dims to a red crescent, the auroras redden and fade, the waves draw back to a red strip, the letters redden and fall, the checklist puts a red cross on its step.",
+        "The log names the window that makes a zoom out slow, so it can be fixed next."
+      ]
+    },
+    {
+      "version": "0.4.504",
+      "date": "2026-12-23T14:14:28Z",
+      "items": [
+        "A toast rises from its pixels at once: it no longer shows itself for a moment and fades out before the pixels come."
+      ]
+    },
+    {
+      "version": "0.4.503",
+      "date": "2026-12-23T13:58:40Z",
+      "items": [
+        "Qeepl no longer updates itself while the Mac is overloaded: it waits until the load calms down.",
+        "On a busy Mac Qeepl waits longer for the terminals it kept through a restart, so working agents are no longer started anew.",
+        "A terminal that is slow to start no longer shows \"did not start\" with Close window: the waking screen waits, and after a while the terminal itself shows."
+      ]
+    },
+    {
+      "version": "0.4.502",
+      "date": "2026-12-23T13:33:20Z",
+      "items": [
+        "An agent's answer in Telegram goes away as soon as you write back to that agent; words to another agent leave it.",
+        "Words from Telegram reach the agent with a short [Telegram] mark instead of a long line of rules.",
+        "The toast's words stand closer to the tick and right in the middle of the capsule."
+      ]
+    },
+    {
+      "version": "0.4.501",
+      "date": "2026-12-23T12:25:44Z",
+      "items": [
+        "The Telegram bot sends the agent's answer as text once it finishes the task you gave it from the phone: Got it takes the answer away, Write and Screenshot work as before."
+      ]
+    },
+    {
+      "version": "0.4.500",
+      "date": "2026-12-23T12:11:58Z",
+      "items": [
+        "A terminal whose program cannot come up now says why: the loading ring turns red, the words become the reason, and one button closes the window.",
+        "Zooming no longer waits for the canvas's own drawing: it pauses while your fingers are on the trackpad."
+      ]
+    },
+    {
+      "version": "0.4.499",
+      "date": "2026-12-23T11:46:47Z",
+      "items": [
+        "Toasts are a capsule of square pixels in a pale colour with dark words: the pixels rise out of the light, close up and fall back when the toast goes.",
+        "Docking shows a link in its toast, undocking the link pulled apart."
+      ]
+    },
+    {
+      "version": "0.4.498",
+      "date": "2026-12-23T11:05:09Z",
+      "items": [
+        "Undocking says so with a short toast too, and a dock made on the other Mac's windows shows its toast where you clicked.",
+        "Docked agents hand a task over whole and answer it in one go; files of the other Mac are read there over ssh, not copied."
+      ]
+    },
+    {
+      "version": "0.4.497",
+      "date": "2026-12-23T08:46:48Z",
+      "items": [
+        "A Claude that cannot start is no longer restarted over and over: at most three times in ten minutes, never in a locked window or without its conversation."
+      ]
+    },
+    {
+      "version": "0.4.496",
+      "date": "2026-12-23T08:37:23Z",
+      "items": [
+        "A new Codex opens empty after it updates itself, not with an older conversation.",
+        "The simple view of Codex 0.180 follows the right conversation and shows its start-up choices whole."
+      ]
+    },
+    {
+      "version": "0.4.495",
+      "date": "2026-12-22T21:19:18Z",
+      "items": [
+        "A note line no longer jumps while you type its first letter.",
+        "A window title is no longer cut short when it gets longer."
+      ]
+    },
+    {
+      "version": "0.4.494",
+      "date": "2026-12-22T18:57:57Z",
+      "items": [
+        "Pasting a big picture into a terminal of the other Mac no longer stalls both Macs."
+      ]
+    },
+    {
+      "version": "0.4.493",
+      "date": "2026-12-22T18:48:54Z",
+      "items": [
+        "Every task is on the board: no Show more or Collapse, the board scrolls."
+      ]
+    },
+    {
+      "version": "0.4.492",
+      "date": "2026-12-22T18:27:08Z",
+      "items": [
+        "A window of the other Mac no longer jumps back after a swap.",
+        "In Default a link holds only while its windows touch: a pair apart is removed and draws no line.",
+        "Option+Delete deletes a word with Claude's box up over the conversation too."
+      ]
+    },
+    {
+      "version": "0.4.491",
+      "date": "2026-12-22T18:04:20Z",
+      "items": [
+        "Toasts are short, and no toast is wider than 460 pt."
+      ]
+    },
+    {
+      "version": "0.4.490",
+      "date": "2026-12-22T17:51:57Z",
+      "items": [
+        "The note board's For the agent tab is now called Notes, on the shared page too."
+      ]
+    },
+    {
+      "version": "0.4.489",
+      "date": "2026-12-21T19:06:27Z",
+      "items": [
+        "Switching the docking mode is smoother, and the seam turns into a line both ways.",
+        "Back in Default, links between windows that do not touch are removed; Undo brings them back in Nodes."
+      ]
+    },
+    {
+      "version": "0.4.488",
+      "date": "2026-12-21T18:23:05Z",
+      "items": [
+        "The toast on connecting to the other Mac is short: just its name."
+      ]
+    },
+    {
+      "version": "0.4.487",
+      "date": "2026-12-21T18:14:42Z",
+      "items": [
+        "Switching the docking mode, a seam draws in to a drop and stretches into a line, and back, on a little spring."
+      ]
+    },
+    {
+      "version": "0.4.486",
+      "date": "2026-12-21T17:52:52Z",
+      "items": [
+        "Windows of the other Mac no longer fly off for a moment when the docking mode changes.",
+        "The ends of a Nodes line grow under the pointer and can be carried to another terminal; let go over nothing, the link is removed.",
+        "The terminal a line is drawn to lights up.",
+        "A click on a line offers a cross that removes it.",
+        "The plus for a new line shows when zoomed much further out, and a line drawn to the edge of the screen moves the canvas.",
+        "Lines run down the middle of the gap and under the docking buttons.",
+        "Toasts stay 2 seconds longer, with no tooltip."
+      ]
+    },
+    {
+      "version": "0.4.485",
+      "date": "2026-12-21T16:11:26Z",
+      "items": [
+        "The window gap is shared by both Macs as well."
+      ]
+    },
+    {
+      "version": "0.4.484",
+      "date": "2026-12-21T15:59:48Z",
+      "items": [
+        "The docking mode is shared by both Macs: switching it on one switches the other, and both part their windows by the same cells."
+      ]
+    },
+    {
+      "version": "0.4.483",
+      "date": "2026-12-21T15:48:06Z",
+      "items": [
+        "A click on a sent prompt's quote goes to the words it replied to and lights them a moment."
+      ]
+    },
+    {
+      "version": "0.4.482",
+      "date": "2026-12-21T15:42:34Z",
+      "items": [
+        "Text copied from a Claude window keeps the empty line between paragraphs.",
+        "The docking mode Adjacent is now called Default."
+      ]
+    },
+    {
+      "version": "0.4.481",
+      "date": "2026-12-21T15:36:19Z",
+      "items": [
+        "Nodes stays off while the other Mac's windows are on the canvas: they could end up far away from this Mac's windows."
+      ]
+    },
+    {
+      "version": "0.4.480",
+      "date": "2026-12-21T15:19:25Z",
+      "items": [
+        "New docking mode, Nodes: link any two windows wherever they stand.",
+        "In Nodes the windows move apart, and each link is a line through the gaps between them.",
+        "Linked windows move one at a time in Nodes, and their lines follow."
+      ]
+    },
+    {
+      "version": "0.4.479",
+      "date": "2026-12-20T16:14:51Z",
+      "items": [
+        "When Claude asks something before it loads a conversation (\"Resume this conversation?\"), the question shows in the window at once.",
+        "Question cards show the whole question, not just its last line."
+      ]
+    },
+    {
+      "version": "0.4.478",
+      "date": "2026-12-20T15:42:01Z",
+      "items": [
+        "Let a guest of a shared canvas type into a terminal: right-click the shared terminal and choose their name.",
+        "Their name stays in the window's header while they can type; click it to stop.",
+        "Codex limits under its box turn yellow, orange and red as they run out, like Claude's."
+      ]
+    },
+    {
+      "version": "0.4.477",
+      "date": "2026-12-20T13:57:06Z",
+      "items": [
+        "A terminal that is waking up shows a loading screen with what it waits for, step 1 to 3, and it goes the moment the program is ready.",
+        "Settings > Terminals: turn Loading Screen on or off, and pick one of eleven under Animation."
+      ]
+    },
+    {
+      "version": "0.4.476",
+      "date": "2026-12-20T13:06:41Z",
+      "items": [
+        "A plain click on one of several selected windows ends the selection.",
+        "A file:/// address in an agent's answer opens with a click."
+      ]
+    },
+    {
+      "version": "0.4.475",
+      "date": "2026-12-20T11:27:27Z",
+      "items": [
+        "Adding a window to a canvas you already share is called Add to Share now."
+      ]
+    },
+    {
+      "version": "0.4.474",
+      "date": "2026-12-20T11:11:34Z",
+      "items": [
+        "Share a canvas window by window: right-click any window, notes too, and choose Share Window, then Share This Window Too on the others."
+      ]
+    },
+    {
+      "version": "0.4.473",
+      "date": "2026-12-20T10:03:59Z",
+      "items": [
+        "Guests of a shared canvas can edit a note with you, if you let them: right-click a shared note and choose Let Guests Edit.",
+        "It is off for every note until you turn it on."
+      ]
+    },
+    {
+      "version": "0.4.472",
+      "date": "2026-12-20T09:51:54Z",
+      "items": [
+        "Sharing a canvas is on the right click now: Share Window on a window, Share 3 Windows on selected ones, Share Canvas… on the empty canvas.",
+        "A right click on a window's header opens the same menu as inside the window."
+      ]
+    },
+    {
+      "version": "0.4.471",
+      "date": "2026-12-20T00:34:58Z",
+      "items": [
+        "A comment left on a shared note's page reaches the note at once, and an edit reaches the page at once.",
+        "Qeepl no longer asks its servers by the clock: one quiet line instead of thousands of requests a day, with a daily ceiling."
+      ]
+    },
+    {
+      "version": "0.4.470",
+      "date": "2026-12-19T23:24:01Z",
+      "items": [
+        "Guests of a shared canvas scroll terminals and notes on their own, back through the whole history; your windows stay where they are.",
+        "The mark of a shared canvas is a small dot that tells its words under the pointer and when something changes."
+      ]
+    },
+    {
+      "version": "0.4.469",
+      "date": "2026-12-19T22:35:09Z",
+      "items": [
+        "Share your canvas by link.",
+        "While a canvas is shared, a mark at the top left says so and counts the guests; click it to copy the link or stop."
+      ]
+    },
+    {
+      "version": "0.4.468",
+      "date": "2026-12-19T22:06:34Z",
+      "items": [
+        "Sharing a note copies its link and offers Open right in the toast, without the long address."
+      ]
+    },
+    {
+      "version": "0.4.467",
+      "date": "2026-12-19T19:25:19Z",
+      "items": [
+        "A Claude docked to a note waits for your answer by itself again (Claude Code 2.1.348 and newer): no extra step at the end of every turn and no \"1 shell still running\" under an idle agent.",
+        "A web page Claude opens shows as a plain step in the simple view, not as an agent that never finishes."
+      ]
+    },
+    {
+      "version": "0.4.466",
+      "date": "2026-12-19T15:07:18Z",
+      "items": [
+        "The working dots run only while an agent works: not after the other Mac wakes up, and not for a command left running in the background.",
+        "Claude's limits stay in the status line: every window of a subscription knows them, on both Macs."
+      ]
+    },
+    {
+      "version": "0.4.465",
+      "date": "2026-12-17T21:35:42Z",
+      "items": [
+        "A file of the other Mac whose copy is already here and unchanged opens at once instead of copying again.",
+        "Every button shows the pointer over it: white buttons turn grey under it."
+      ]
+    },
+    {
+      "version": "0.4.464",
+      "date": "2026-12-17T20:31:34Z",
+      "items": [
+        "Copying a file from the other Mac or a server can be cancelled: the copying toast has a Cancel button.",
+        "Right-clicking a path of the other Mac's file offers Show in Finder for its copy on this Mac."
+      ]
+    },
+    {
+      "version": "0.4.463",
+      "date": "2026-12-17T16:05:53Z",
+      "items": [
+        "A permission request cut to a small window no longer hides under the conversation: its command and question stay in sight."
+      ]
+    },
+    {
+      "version": "0.4.462",
+      "date": "2026-12-17T15:46:15Z",
+      "items": [
+        "Claude Code's own lines (\"∷ Conversation compacted\") keep their mark on the same column as the dots and the dotted line."
+      ]
+    },
+    {
+      "version": "0.4.461",
+      "date": "2026-12-17T15:24:40Z",
+      "items": [
+        "The button in a toast is the same white pill as What's New and lights up under the pointer."
+      ]
+    },
+    {
+      "version": "0.4.460",
+      "date": "2026-12-17T13:46:24Z",
+      "items": [
+        "Claude's detailed transcript (ctrl+o) no longer shows the raw terminal in the simple view: the conversation stays, with a line that Esc goes back.",
+        "The words you reply to are lit in the theme's main hue, and the reply icon moves on hover."
+      ]
+    },
+    {
+      "version": "0.4.459",
+      "date": "2026-12-17T13:12:39Z",
+      "items": [
+        "The status line names a Claude subscription by the account its profile is signed in to, as you named its preset, the same on both Macs.",
+        "Claude over ssh keeps the same room under its mode line as a Claude on this Mac."
+      ]
+    },
+    {
+      "version": "0.4.458",
+      "date": "2026-12-17T12:49:50Z",
+      "items": [
+        "Replying: the words you answer stay lit while you write, a click on the quote over Claude's box takes you back to them, and no line of text shows under the quote any more."
+      ]
+    },
+    {
+      "version": "0.4.457",
+      "date": "2026-12-17T12:06:05Z",
+      "items": [
+        "The simple view comes on in a session with a long name too: a name that fills the whole upper line of Claude's box no longer hides the box.",
+        "Windows of two Macs no longer stay on top of each other after a restart: of two sleeping windows on one spot, one gives way, so their texts no longer overlap and a drop there swaps again.",
+        "A terminal docked to a note of the other Mac undocks again.",
+        "A file Claude names on the other Mac or on a server opens with a click: the copy lands in Downloads/Qeepl and opens there, ready to send on.",
+        "A task folds back to its row once its poll is answered.",
+        "The notifications in the top left corner are off by default; Settings > Canvas > Notifications turns them on."
+      ]
+    },
+    {
+      "version": "0.4.456",
+      "date": "2026-12-15T16:32:47Z",
+      "items": [
+        "In the simple view the first dot of \"N steps\" stands right over the dot of the step below it, where the dotted line starts."
+      ]
+    },
+    {
+      "version": "0.4.455",
+      "date": "2026-12-15T16:04:55Z",
+      "items": [
+        "A board shows as many tasks as the window holds, new tasks included; before, the room for Show more stood empty and a seventh task left four in sight.",
+        "When the tasks do not fit, the last one in sight fades into the paper above Show more, so you can see there is more.",
+        "The highlight under the pointer no longer sticks."
+      ]
+    },
+    {
+      "version": "0.4.454",
+      "date": "2026-12-15T15:36:29Z",
+      "items": [
+        "Any task on a board can be deleted by its circle: with the pointer on the task, the circle turns into a cross, and a click on it deletes the task.",
+        "It works on every tab, Later and Done included; Undo in the notice or ⌘Z brings the task back."
+      ]
+    },
+    {
+      "version": "0.4.453",
+      "date": "2026-12-14T21:02:51Z",
+      "items": [
+        "The Solid background has wallpapers: eleven blurred pictures and ten plain shades, in Settings > Wallpaper.",
+        "Your own picture can be the background too: press Add Picture… or drop a file on the tiles, then set Blur and Dim.",
+        "On a light wallpaper sleeping windows get denser, and the texts and the plus on the canvas turn dark, so everything stays readable.",
+        "A wallpaper costs the Mac nothing: it is one still picture, not a live blur of your desktop."
+      ]
+    },
+    {
+      "version": "0.4.452",
+      "date": "2026-12-14T18:14:00Z",
+      "items": [
+        "A notice at the bottom is as wide as its words, and it stretches smoothly when the next one takes its place."
+      ]
+    },
+    {
+      "version": "0.4.451",
+      "date": "2026-12-14T18:03:48Z",
+      "items": [
+        "⌘X says \"Cut\", not \"Copied\", and words that could not be taken out say \"Copied\".",
+        "Every other notice was checked against what really happens: docking names the agent that stands there, and \"click Allow\" shows only when the other Mac is really asking.",
+        "An answer that did not reach the shared page goes again with Try Again in the notice.",
+        "Several notes closed at once give one notice, and Undo brings back all of them.",
+        "A picture that could not be copied says so."
+      ]
+    },
+    {
+      "version": "0.4.450",
+      "date": "2026-12-14T15:02:19Z",
+      "items": [
+        "Quitting Qeepl from the Dock no longer ends your terminals and the agents in them.",
+        "On an overloaded Mac Qeepl waits for its terminals instead of starting new ones over them.",
+        "A terminal connected over ssh comes back by itself whatever cut it off, unless you left it yourself.",
+        "Claude's words never fold into \"N steps\" any more.",
+        "A message with a Reply quote goes with the quote however long Claude takes, and \"Sending…\" shows while it is on its way.",
+        "Docked windows no longer run away when the Mac misses the release of the mouse button.",
+        "The cross and the check in a task's circle are sharp at every zoom.",
+        "One heavy command at a time: an agent's build waits for another agent's, so the Mac stays usable.",
+        "A task name cut with \"…\" shows whole in a tooltip: rest the pointer on it.",
+        "The time bar of a task in work keeps its colour past the estimate.",
+        "The Telegram bot no longer says \"Not connected\" while Qeepl runs."
+      ]
+    },
+    {
+      "version": "0.4.449",
+      "date": "2026-12-14T13:09:28Z",
+      "items": [
+        "Every copy says whether it worked.",
+        "A double click and a drag select whole words to the end, even while Claude writes, and selected words stay selected when the conversation grows.",
+        "A right click on a link lights the whole link and offers Copy Link first, everywhere; a path to a file has Copy Path.",
+        "A long message in a task can be selected and copied without opening it.",
+        "The reply line of a task wraps and grows with your words, and the caret stands where you clicked.",
+        "A task with a poll opens without a jump: the question stays in sight.",
+        "The circle of a task that could not be done turns white with a black cross when the pointer is anywhere on its card."
+      ]
+    },
+    {
+      "version": "0.4.448",
+      "date": "2026-12-14T11:15:35Z",
+      "items": [
+        "Qeepl no longer freezes while its windows open after a start: their conversations are read in the background, the windows on the screen first.",
+        "A file found for a name in a conversation lays out only that conversation, not every window's.",
+        "A sleeping window shows its conversation even when its turn comes late.",
+        "While a conversation is being read, its window says \"Reading the conversation…\" instead of showing the old terminal screen.",
+        "A terminal that goes away before its shell has ended no longer keeps a processor core busy until Qeepl quits.",
+        "A task that could not be done closes by its cross: the red circle turns white under the pointer and a click removes the task with its conversation.",
+        "The weekly and the 5-hour limit under Claude's box take the same shades as \"ctx\": yellow from half, red from 85%."
+      ]
+    },
+    {
+      "version": "0.4.447",
+      "date": "2026-12-14T09:54:23Z",
+      "items": [
+        "Qeepl no longer crashes when the pointer rests on a task's circle or on its dots in a note.",
+        "A new terminal and a new note look alike, as the tasks of a note: a tab with the number of presets or closed notes, the main button in the theme's second color, then cards.",
+        "The chosen card brightens its edge and its words, under the pointer or the arrows, instead of a colored fill.",
+        "Terminal is the first card, over the presets; Enter still starts the first preset at once.",
+        "A long list scrolls smoothly with Option and fades at the bottom when there is more."
+      ]
+    },
+    {
+      "version": "0.4.446",
+      "date": "2026-12-14T09:33:44Z",
+      "items": [
+        "A click on the empty part of a terminal stays in that window.",
+        "A terminal with Claude on a server (ssh) docks to a note and works in it, next to a Claude on this Mac: it reads the note, adds and closes tasks, asks you, and gets your answers.",
+        "\"ctx\" under Claude's box shows in color how full the conversation is: yellow from half, red near the limit.",
+        "\"ctx 0%\" no longer shows up after a restart or a compaction, when Claude simply has not counted yet.",
+        "Ctrl+Enter gets a prompt past a compaction that lost its connection, and starts a stuck /compact again.",
+        "Claude in Qeepl's terminals notices a lost request after one minute instead of three and asks again.",
+        "The lists in a new terminal and a new note scroll only with Option, and their main row takes the theme's second color.",
+        "The blurred spots of color in a note's corners are gone."
+      ]
+    },
+    {
+      "version": "0.4.445",
+      "date": "2026-12-13T20:44:56Z",
+      "items": [
+        "Terminals no longer lose access to Downloads, Desktop and Documents after Qeepl updates.",
+        "Terminals that already lost it repair themselves: once the agent rests and nothing is typed, the window gets a new shell and the agent its conversation back.",
+        "Claude's working line (\"Waiting for API response\" and the like) can be selected and copied when Qeepl shows it as one row, with the part behind the \"…\".",
+        "While Claude compacts the conversation, a queued prompt says it goes right after that: Claude takes no ctrl+enter until then."
+      ]
+    },
+    {
+      "version": "0.4.444",
+      "date": "2026-12-12T18:44:00Z",
+      "items": [
+        "Claude Code 2.1.346's panels (/help, /config, /status and the rest) show under the conversation in the simple view again instead of taking over the whole window.",
+        "A command typed while Claude works shows as Claude ran it (\"/model\" for \"/mod\" picked from its list, without the grey \"[model]\" hint) and with Claude's word on it (\"Set effort level to high\", \"Kept model as Opus 5.5\").",
+        "The workflows Claude runs show in the simple view: a line when one starts, and while it works \"Waiting for 1 workflow to finish\" with how many of its agents are done.",
+        "\"Waiting for N agents to finish\" shows only once Claude's own turn is over."
+      ]
+    },
+    {
+      "version": "0.4.443",
+      "date": "2026-12-12T17:02:19Z",
+      "items": [
+        "The simple view no longer shows command output, errors and file paths under the steps.",
+        "The agents Claude starts show in the simple view: a line when each one starts and finishes, and while they work, a list of them under the conversation with \"Waiting for 2 agents to finish\"."
+      ]
+    },
+    {
+      "version": "0.4.442",
+      "date": "2026-12-12T13:26:55Z",
+      "items": [
+        "The simple view shows what Claude Code prints in a plain terminal: what each step gave back under it (\"⎿ Error: Exit code 1\", the first output lines, \"Wrote 12 lines\"), a background command finishing, the conversation being compacted, the recap and a Stop hook's problem.",
+        "Each of Claude's steps shows once: a copy of every request Claude Code 2.1.34x keeps in its file no longer adds a second step.",
+        "The count of jobs in a window's header no longer counts the git watchers Claude Code leaves behind."
+      ]
+    },
+    {
+      "version": "0.4.441",
+      "date": "2026-12-11T16:46:26Z",
+      "items": [
+        "Commands typed with \"!\""
+      ]
+    },
+    {
+      "version": "0.4.440",
+      "date": "2026-12-11T15:47:07Z",
+      "items": [
+        "A Reply in a window with Claude on a server shows your words under the quote right away, not only the quote.",
+        "Text copied from the conversation pastes as Claude wrote it: one space after a list number and an empty line before the next paragraph, no wide gaps in Telegram."
+      ]
+    },
+    {
+      "version": "0.4.439",
+      "date": "2026-12-11T13:47:04Z",
+      "items": [
+        "The star of the recommended poll option is in the theme's color again; the option itself stays gray."
+      ]
+    },
+    {
+      "version": "0.4.438",
+      "date": "2026-12-11T13:37:07Z",
+      "items": [
+        "Terminal in the new terminal's preset picker and New note in the note picker go a shade darker under the pointer.",
+        "The option the agent recommends in a note's poll is gray like the others, with a star in place of the circle."
+      ]
+    },
+    {
+      "version": "0.4.437",
+      "date": "2026-12-11T11:24:36Z",
+      "items": [
+        "Reply's quote and Claude's \"✻\" line over it go down with the conversation when you scroll back, instead of staying on the window's bottom with the words scrolling under them.",
+        "The star of \"✻ Working…\" and \"✻ Starting Claude…\" in the simple view turns like Claude's own.",
+        "A window keeps its Claude when Claude is not running at a save (it did not come up, quit by itself, or the window fell asleep at the shell's prompt), so it comes back on wake and restart.",
+        "The window you drag is above everything on the canvas, dock seams and knobs included.",
+        "Dropping a window on a docked or tall window swaps them like single windows; every window that will move lights up, pink where it stands and blue where it goes."
+      ]
+    },
+    {
+      "version": "0.4.436",
+      "date": "2026-12-11T08:54:52Z",
+      "items": [
+        "Reply's quote stands right over Claude's box, with Claude's \"✻\" line over the quote while it works.",
+        "The minimap follows a zoom in as it happens, not once the pinch rests."
+      ]
+    },
+    {
+      "version": "0.4.435",
+      "date": "2026-12-11T08:26:32Z",
+      "items": [
+        "Reply in the simple view puts its quote over Claude's box again after a Qeepl update, instead of typing \"> \" lines into the box."
+      ]
+    },
+    {
+      "version": "0.4.434",
+      "date": "2026-12-10T18:04:25Z",
+      "items": [
+        "Any work of an agent shows in its window's jobs chip, each pill named: \"Waiting for <neighbour>\", \"Waiting for the note\", \"On <Mac>: <command>\", background commands, Claude's agents.",
+        "Every agent of a Claude session shows: an agent's own agents, and the agents of a Claude on a server over ssh (read from Claude's `subagents/*.meta.json`).",
+        "An agent in a Qeepl terminal reads and writes only the notes docked to its terminal; any other note, one the person undocked included, is refused."
+      ]
+    },
+    {
+      "version": "0.4.433",
+      "date": "2026-12-10T17:40:43Z",
+      "items": [
+        "In the simple view any path or file name opens on a click, not only a full path.",
+        "`qeeplctl note-set <id> --file <path>` reads the text from a file; another flag in place of the text, or an empty text, is refused."
+      ]
+    },
+    {
+      "version": "0.4.432",
+      "date": "2026-12-10T16:25:06Z",
+      "items": [
+        "The note for the agent on a server no longer goes missing after Qeepl restarts or a window is docked anew."
+      ]
+    },
+    {
+      "version": "0.4.431",
+      "date": "2026-12-10T16:18:33Z",
+      "items": [
+        "A server window docked to two terminals can write to either: a first line \"to: NAME\" picks one, and the note on the server names them all."
+      ]
+    },
+    {
+      "version": "0.4.430",
+      "date": "2026-12-10T16:11:39Z",
+      "items": [
+        "An agent on a server over ssh can write to the terminal docked to its window: it leaves the text as a file in `~/.qeepl/outbox/<tmux session>/`, and Qeepl types it there as \"[from …]\" and presses Enter.",
+        "A picture from the pasteboard or files copied in Finder can be pasted to an agent on a server: ⌘V or Ctrl+V puts them on the server and pastes their paths there.",
+        "The words of a card in the For the agent tab no longer squeeze or move under the pointer; their end fades under Copy and Open."
+      ]
+    },
+    {
+      "version": "0.4.429",
+      "date": "2026-12-10T15:50:32Z",
+      "items": [
+        "The simple view of Claude on a server over ssh comes back by itself after Qeepl restarts, before Claude's next turn."
+      ]
+    },
+    {
+      "version": "0.4.428",
+      "date": "2026-12-10T15:33:45Z",
+      "items": [
+        "Claude's list after \"/\" (skills, commands) shows while the conversation is read back too.",
+        "In the simple view of Claude in tmux over ssh, the \"auto mode on\" line no longer sits on the window's edge."
+      ]
+    },
+    {
+      "version": "0.4.427",
+      "date": "2026-12-10T15:16:25Z",
+      "items": [
+        "The simple view comes to Claude on a server over ssh.",
+        "New note in the note picker and Terminal in the preset picker are always filled with the theme's colour, chosen or not.",
+        "A path to a file with spaces in its name is one link in the simple view and opens on a click."
+      ]
+    },
+    {
+      "version": "0.4.426",
+      "date": "2026-12-10T13:06:42Z",
+      "items": [
+        "⌘⇧C on a new terminal that still shows the preset picker copies the picker, not the empty shell under it.",
+        "The Terminal row of the preset picker is a plain row of the list: a terminal icon where the presets have their dot, the regular font, no outline or dark fill, a little apart from the presets; chosen, it is filled like a preset.",
+        "The board of a note no longer stays dark with unreadable words when notes are light on a Mac in dark mode.",
+        "Dragging a selection no longer tears a dock."
+      ]
+    },
+    {
+      "version": "0.4.425",
+      "date": "2026-12-10T12:10:42Z",
+      "items": [
+        "A right click on a path to a file in the simple view has Show in Finder: its folder opens with the file selected.",
+        "The new note picker and the new terminal's preset picker look like the board: the system font, New note and Terminal outlined in the theme's colour, the chosen row filled with it like a chosen answer in a poll.",
+        "A chosen option without a number (and your own answer to a poll) no longer stands after an empty place on the left.",
+        "An answer you type on the board is never wiped.",
+        "The reply line no longer hides under Show more: while you type, the board lifts it above the button.",
+        "A picture goes into an answer: ⌘V with a screenshot saves it as a file and puts `[Image: <path>]` in the line, and the agent reads that file.",
+        "Two kinds of notes."
+      ]
+    },
+    {
+      "version": "0.4.424",
+      "date": "2026-12-10T11:23:56Z",
+      "items": [
+        "A right click in a message on the board opens Qeepl's card (Cut, Copy, Paste, the note's colour, Lock Window), not macOS's menu.",
+        "A task on the board opens and closes without overlaps: cards that come or go under Show more ride with the moving edge and fade instead of standing over others.",
+        "The board scrolls only up and down: a sideways swipe no longer moves it.",
+        "The button for earlier messages has no clock icon.",
+        "The option the agent recommends is marked with a filled star in the theme's primary instead of the word Recommended.",
+        "A Claude command (/effort, /model …) sent while Claude works shows in the simple view at once, after the turn it was typed in; once Claude writes it down, its own record takes the place.",
+        "The window in focus shows by its title: bright, the other windows' titles grey.",
+        "A note with tasks is a board at once, without the old text view flashing first: after a restart, for a note of the other Mac and for an agent's text the board stands from the first frame.",
+        "The chosen option of a poll on the board is filled with the theme's primary, with no white check; your own answer looks the same."
+      ]
+    },
+    {
+      "version": "0.4.423",
+      "date": "2026-12-10T10:55:25Z",
+      "items": [
+        "The board's send button is a circle filled with the theme's primary once there is something to send (it was a white rounded square).",
+        "Cards on the For the agent tab have no icons any more: just the name and the path or address under it.",
+        "Backspace brings Claude's box up too when the conversation is scrolled back.",
+        "After \"send now\" (Ctrl+Enter) the conversation stays where it was."
+      ]
+    },
+    {
+      "version": "0.4.422",
+      "date": "2026-12-10T08:20:34Z",
+      "items": [
+        "Claude's working line (\"✻ … (18s · ↓ 1.2k tokens · thought for 2s)\") no longer jumps.",
+        "The jobs chip in the title bar names the agent's command itself."
+      ]
+    },
+    {
+      "version": "0.4.421",
+      "date": "2026-12-10T07:26:13Z",
+      "items": [
+        "Your own answer to a poll on the board looks like one more option."
+      ]
+    },
+    {
+      "version": "0.4.420",
+      "date": "2026-12-10T06:02:05Z",
+      "items": [
+        "A path to a file in Claude's answer is a link now: underlined, with the hand over it, and a click opens the file (a PDF in Preview, a folder in Finder)."
+      ]
+    },
+    {
+      "version": "0.4.419",
+      "date": "2026-12-10T05:21:40Z",
+      "items": [
+        "Show more on the board always stands at the window's bottom, with as many tasks above it as the window holds.",
+        "The For the agent tab is cards, like tasks.",
+        "On the Done tab every task shows the day and time it was finished on its left, in the normal colour, not faded.",
+        "Reply in the simple view works as in Telegram."
+      ]
+    },
+    {
+      "version": "0.4.418",
+      "date": "2026-12-10T04:45:21Z",
+      "items": [
+        "More and Less in a board task open smoothly: the card's edge moves, the button rides down with it and turns into Less, and the words show as it goes.",
+        "Notes no longer have a scroll bar.",
+        "Typing \"!\"",
+        "An open board task has one spinner."
+      ]
+    },
+    {
+      "version": "0.4.417",
+      "date": "2026-12-09T23:26:27Z",
+      "items": [
+        "A Claude window you wake no longer shows the raw terminal while Claude starts.",
+        "The \"Claude ended before it started\" chip no longer shows for nothing.",
+        "The board's tabs switch smoothly: the line slides under the new tab, the old tab's tasks move aside and fade, the new ones come in from the tab's side.",
+        "The board no longer repeats the note's title: it is only in the window's header, the tabs sit right at the top.",
+        "An update no longer puts \"Not connected: Qeepl closed\" in the bot's chat.",
+        "The bot no longer pins its status message."
+      ]
+    },
+    {
+      "version": "0.4.416",
+      "date": "2026-12-09T22:32:42Z",
+      "items": [
+        "An open task on the note board reads like a document.",
+        "The time bar on a task's row no longer looks taller than the dots next to it.",
+        "The note board's tabs (Tasks, For the agent, Later, Done) no longer look like tasks: they are words without plates, the chosen one bold with a line under it, and a thin line across the note parts the tabs from the tasks."
+      ]
+    },
+    {
+      "version": "0.4.415",
+      "date": "2026-12-09T15:34:36Z",
+      "items": [
+        "Pasting into Claude while you read the conversation further up brings its box up over the bottom of the window, as typing does.",
+        "Esc with Claude's box brought up puts the box away and no longer stops Claude.",
+        "The For the agent tab on a note's board reads like its threads: the same 17 pt with 1.22 line height, each line a paragraph, the block's title a quiet label."
+      ]
+    },
+    {
+      "version": "0.4.414",
+      "date": "2026-12-09T15:12:13Z",
+      "items": [
+        "Copy Link on an email address copies just the address, without \"mailto:\" in front; on a phone number, the number."
+      ]
+    },
+    {
+      "version": "0.4.413",
+      "date": "2026-12-09T14:35:22Z",
+      "items": [
+        "Claude's agents show in the terminal's header.",
+        "The simple view no longer says \"No response requested\" after every report of an agent."
+      ]
+    },
+    {
+      "version": "0.4.412",
+      "date": "2026-12-09T14:19:22Z",
+      "items": [
+        "A window that fell asleep right after Qeepl started or updated no longer shows the raw terminal until you come to it."
+      ]
+    },
+    {
+      "version": "0.4.411",
+      "date": "2026-12-09T14:07:48Z",
+      "items": [
+        "A note's text no longer shows through its board while the canvas moves."
+      ]
+    },
+    {
+      "version": "0.4.410",
+      "date": "2026-12-09T10:07:42Z",
+      "items": [
+        "The panels of Claude's commands show whole in the simple view.",
+        "A note's board sits on glass, as in the design.",
+        "A task on the board opens and closes smoothly.",
+        "The board's threads read like the simple view of a terminal.",
+        "An empty tab of the board says so in the middle of the note, with a dash-dot line on each side.",
+        "A section the agent makes in a note (`::: Ideas`) becomes a tab of its own on the board."
+      ]
+    },
+    {
+      "version": "0.4.409",
+      "date": "2026-12-09T09:21:12Z",
+      "items": [
+        "Qeepl no longer freezes over a note's board.",
+        "A Claude that died as Qeepl quit comes back by itself.",
+        "The thread dots on the board show from two messages on, or when a question waits for you."
+      ]
+    },
+    {
+      "version": "0.4.408",
+      "date": "2026-12-09T09:07:34Z",
+      "items": [
+        "A note's board no longer shows the note's text over itself while the canvas moves.",
+        "The circles take the theme's colour, the tabs go Tasks, Done, Later, For the agent in the tasks' font, the time bar is filled with the theme's colour."
+      ]
+    },
+    {
+      "version": "0.4.407",
+      "date": "2026-12-09T06:48:43Z",
+      "items": [
+        "Notes with tasks show as a board."
+      ]
+    },
+    {
+      "version": "0.4.406",
+      "date": "2026-12-09T06:29:07Z",
+      "items": [
+        "Read back, only Claude's box comes up over the conversation: its \"✻ Spinning…\" line and the status line under it stay out of sight until you scroll to the end.",
+        "The Working dots in the menu bar take the theme's colour instead of always green."
+      ]
+    },
+    {
+      "version": "0.4.405",
+      "date": "2026-12-09T04:44:12Z",
+      "items": [
+        "Finished terminals docked to a note are red on the minimap too."
+      ]
+    },
+    {
+      "version": "0.4.404",
+      "date": "2026-12-09T04:18:22Z",
+      "items": [
+        "Typing while reading back no longer takes you to the end.",
+        "Reply on the right-click card of selected words puts them into Claude's box as a quote."
+      ]
+    },
+    {
+      "version": "0.4.403",
+      "date": "2026-12-09T04:04:55Z",
+      "items": [
+        "A right click on a link in a question card copies or opens it."
+      ]
+    },
+    {
+      "version": "0.4.402",
+      "date": "2026-12-09T03:49:17Z",
+      "items": [
+        "The simple view comes back after a restart even when Claude started a new conversation in the same process.",
+        "Finished terminals are red on the minimap."
+      ]
+    },
+    {
+      "version": "0.4.401",
+      "date": "2026-12-09T02:47:09Z",
+      "items": [
+        "The bot takes pictures with a caption: the picture is saved on the Mac and the agent gets the caption and the file's path.",
+        "Screenshot answers faster."
+      ]
+    },
+    {
+      "version": "0.4.400",
+      "date": "2026-12-08T16:39:57Z",
+      "items": [
+        "The bot no longer leaves dots in the chat.",
+        "A right click on a link in the simple view offers Copy Link and Open Link."
+      ]
+    },
+    {
+      "version": "0.4.399",
+      "date": "2026-12-08T15:04:27Z",
+      "items": [
+        "A Claude ended by a signal, not by you, comes back in its window."
+      ]
+    },
+    {
+      "version": "0.4.398",
+      "date": "2026-12-08T14:04:49Z",
+      "items": [
+        "Terminals no longer end with an old Qeepl.",
+        "Codex's menu after \"/\" shows again."
+      ]
+    },
+    {
+      "version": "0.4.397",
+      "date": "2026-12-08T12:36:53Z",
+      "items": [
+        "Qeepl starts again after an update."
+      ]
+    },
+    {
+      "version": "0.4.396",
+      "date": "2026-12-08T12:18:22Z",
+      "items": [
+        "The bot's status is shorter: \"✅ Ready to work\"."
+      ]
+    },
+    {
+      "version": "0.4.395",
+      "date": "2026-12-08T11:41:03Z",
+      "items": [
+        "A second Qeepl no longer starts next to the first: a stray copy of the app hands the launch over to /Applications/Qeepl.app.",
+        "An agent whose shell was lost comes back with its conversation after a restart, not as an empty terminal.",
+        "The bot's status no longer piles up: each change writes it anew and deletes the one before."
+      ]
+    },
+    {
+      "version": "0.4.393",
+      "date": "2026-12-08T11:08:04Z",
+      "items": [
+        "The Telegram bot keeps one pinned status message instead of a greeting per Mac and per start: \"Ready\" while it answers, \"Not connected\" with the reason when it cannot."
+      ]
+    },
+    {
+      "version": "0.4.392",
+      "date": "2026-12-08T10:48:36Z",
+      "items": [
+        "The Telegram bot can live on two Macs: the second keeps it as a spare and answers by itself when the first has been out of reach for a minute."
+      ]
+    },
+    {
+      "version": "0.4.391",
+      "date": "2026-12-08T08:44:50Z",
+      "items": [
+        "When you ask Claude a question, its first words before any step show at once as the answer instead of folding into \"N steps\"."
+      ]
+    },
+    {
+      "version": "0.4.390",
+      "date": "2026-12-08T08:32:14Z",
+      "items": [
+        "The minimap paints windows in the theme's colors: a working window in the primary, like its title, a docked one in the secondary; a new theme repaints it at once."
+      ]
+    },
+    {
+      "version": "0.4.389",
+      "date": "2026-12-08T08:25:20Z",
+      "items": [
+        "A Claude conversation in a window on the canvas is no longer lost however long the window stays locked.",
+        "When Claude in a window quits, the simple view steps aside and shows the shell, instead of staying over it with the old conversation while every key went into an unseen shell."
+      ]
+    },
+    {
+      "version": "0.4.387",
+      "date": "2026-12-08T02:01:50Z",
+      "items": [
+        "Windows of the other Mac no longer have an amber frame: they look like your own, the battery in the titlebar says whose they are."
+      ]
+    },
+    {
+      "version": "0.4.386",
+      "date": "2026-12-08T01:53:06Z",
+      "items": [
+        "Claude's box in the simple view no longer jumps a row and back at every tool call.",
+        "Prompt ticks no longer light up white while you move the canvas, only when you move the mouse over them."
+      ]
+    },
+    {
+      "version": "0.4.385",
+      "date": "2026-12-08T01:38:01Z",
+      "items": [
+        "Light Terminals lights the other Mac's windows too.",
+        "Claude's theme color follows each terminal's own look: no dark pink in a dark window.",
+        "Pluses beside windows no longer come up from zooming or panning, only when you move the mouse."
+      ]
+    },
+    {
+      "version": "0.4.384",
+      "date": "2026-12-08T01:14:35Z",
+      "items": [
+        "A window of the other Mac knows its agent is working even if your Mac restarted in the middle of the turn: the title lights up at once."
+      ]
+    },
+    {
+      "version": "0.4.383",
+      "date": "2026-12-08T01:07:14Z",
+      "items": [
+        "Claude thinking long (\"thinking some more\") is no longer yellow but the theme color, \"auto mode on\" too."
+      ]
+    },
+    {
+      "version": "0.4.382",
+      "date": "2026-12-08T00:58:43Z",
+      "items": [
+        "A terminal whose agent finished or waits for you has a red title, like its frame, until you click the window."
+      ]
+    },
+    {
+      "version": "0.4.381",
+      "date": "2026-12-08T00:41:34Z",
+      "items": [
+        "Links in the simple view are underlined.",
+        "Changing the theme recolors Claude in every terminal at once, the other Mac's windows too.",
+        "\"auto mode on\" and Claude's warnings are yellow again, not the theme color."
+      ]
+    },
+    {
+      "version": "0.4.380",
+      "date": "2026-12-08T00:26:58Z",
+      "items": [
+        "A terminal with the simple view no longer jumps when Claude calls a tool: Qeepl waits for Claude to finish drawing the frame.",
+        "Claude's spinner keeps the theme color while it thinks long, instead of turning orange."
+      ]
+    },
+    {
+      "version": "0.4.379",
+      "date": "2026-12-07T23:27:44Z",
+      "items": [
+        "\"Interrupted\" after Esc is red again in every theme, its star too: it is an error, not a theme accent."
+      ]
+    },
+    {
+      "version": "0.4.378",
+      "date": "2026-12-07T23:19:36Z",
+      "items": [
+        "⌘A then Backspace (or ⌘X) erases even a long dictated message from Claude's box.",
+        "The whole wave of Claude's orange spinner and the word \"Interrupted\" in the simple view follow the theme."
+      ]
+    },
+    {
+      "version": "0.4.377",
+      "date": "2026-12-07T23:06:42Z",
+      "items": [
+        "Nine new themes: Mono, Coral + Teal, Lavender + Mint, Lemon + Violet, Sakura + Matcha, Graphite + Lime, Silver + Ice, Frost + Aurora, Electric Blue + Tangerine.",
+        "Claude's own orange in a terminal (its working line, the profile name in the status line) follows the theme too.",
+        "Settings opens at full height over the tools and the update banner, not as a short panel under it.",
+        "⌘X in Claude's box cuts what is selected (after ⌘A, Shift with the arrows or the mouse)."
+      ]
+    },
+    {
+      "version": "0.4.376",
+      "date": "2026-12-07T16:09:49Z",
+      "items": [
+        "The title of a window whose agent is working lights up in the theme color, with three blinking dots.",
+        "Color themes: Settings > Theme > Color Theme offers Default, Pink, Pink + Mint and Lavender."
+      ]
+    },
+    {
+      "version": "0.4.375",
+      "date": "2026-12-07T13:28:19Z",
+      "items": [
+        "Qeepl no longer beeps: the system beep is gone everywhere."
+      ]
+    },
+    {
+      "version": "0.4.374",
+      "date": "2026-12-07T13:03:03Z",
+      "items": [
+        "/permissions and other Claude panels taller than the window show whole: after adding a rule the input no longer seems dead."
+      ]
+    },
+    {
+      "version": "0.4.373",
+      "date": "2026-12-07T12:41:17Z",
+      "items": [
+        "agy's simple view stays after a model error or a used-up quota: the conversation is found by the folder agy keeps open."
+      ]
+    },
+    {
+      "version": "0.4.372",
+      "date": "2026-12-07T12:22:34Z",
+      "items": [
+        "A note docks to a terminal running agy (Google's Antigravity CLI, the Gemini preset), and agy works with it as Claude does: it gets the note's rules and your answers, and does not end a turn while your answer waits for a reply.",
+        "Details: Qeepl puts its hook into `~/.gemini/config/hooks.json` (named `qeepl`, PreInvocation and Stop; your own hooks stay) and adds the qeepl MCP to agy.",
+        "The simple view reads agy: the conversation comes from its file, its input box, working line and hints stay the terminal."
+      ]
+    },
+    {
+      "version": "0.4.371",
+      "date": "2026-12-07T08:31:11Z",
+      "items": [
+        "A window you looked at on one Mac stops waiting on the other too: the red frame and Done go on both at once.",
+        "Details: a click or typing in a window already told the other Mac, but only its bot heard it, so every window had to be opened on both Macs.",
+        "A prompt you took back with Esc right after sending leaves the simple view, as in plain Claude, even after you changed it in the box or sent another one.",
+        "Claude's line with tokens and thinking shows under the conversation for the whole turn again, not a bare \"Working…\"."
+      ]
+    },
+    {
+      "version": "0.4.370",
+      "date": "2026-12-07T01:19:55Z",
+      "items": [
+        "The simple view no longer jerks while Claude works: the terminal under the conversation stays in place.",
+        "Details: while its hooks run at every step, Claude's line wraps onto a second row and its whole bottom moves a row for a moment."
+      ]
+    },
+    {
+      "version": "0.4.369",
+      "date": "2026-12-07T00:57:28Z",
+      "items": [
+        "When Codex updates itself at launch and quits (\"Please restart Codex\"), Qeepl starts it again with the same command, so the window no longer stays a bare shell.",
+        "Claude's question whether to trust the folder after a restart is answered in about a second and a half instead of seven.",
+        "Details: Claude drops keys for 0.7 s after the question opens; Qeepl waited 2 s before the first key and 1.5 s between keys.",
+        "Claude in Qeepl's terminals no longer offers its fullscreen mode or switches to it: the simple view reads Claude's classic screen."
+      ]
+    },
+    {
+      "version": "0.4.368",
+      "date": "2026-12-07T00:40:51Z",
+      "items": [
+        "Pressing Esc twice in Claude no longer turns the window into a plain terminal: the conversation stays, and Claude's rewind panel stands at the bottom in place of the box.",
+        "Details: Claude's Rewind panel and its other panels in place of the box are a menu under the simple view now.",
+        "Rewinding Claude to a message shows in the simple view at once: the answers from that prompt on are gone.",
+        "Details: Claude writes nothing to its file when it rewinds.",
+        "Every step of an agent stays in the turn's steps instead of being replaced by the next one, so every tool call can be looked back at.",
+        "Details: the line with what the agent does now used to be one line that changed with every call.",
+        "The Gemini preset runs Antigravity CLI (agy), and its row in the terminal picker is violet like Gemini's."
+      ]
+    },
+    {
+      "version": "0.4.367",
+      "date": "2026-12-06T16:58:27Z",
+      "items": [
+        "While an agent works, its screenshot in Telegram refreshes itself every 10 seconds; once the agent is done, the last picture comes as a new message with a notification.",
+        "Details: from the phone there was no telling whether the agent had answered without pressing Refresh again and again.",
+        "A long answer reads in Telegram with ▲ ▼ under the screenshot: they scroll the window's history a screen at a time and take it again in the same message.",
+        "Details: ▲ takes the window as it would look scrolled a screen back (the simple view scrolls the conversation, a plain terminal its history) and puts the window straight back; the caption says \"2 screens up\"."
+      ]
+    },
+    {
+      "version": "0.4.366",
+      "date": "2026-12-06T12:55:31Z",
+      "items": [
+        "A window's screenshot in Telegram has a Refresh button, and its caption says whether the agent works or is free and when the picture was taken.",
+        "Details: the caption used to be just the name and the Mac, so there was no telling whether the agent was done."
+      ]
+    },
+    {
+      "version": "0.4.365",
+      "date": "2026-12-06T05:40:25Z",
+      "items": [
+        "A terminal of the other Mac comes back with its output after a Qeepl update: its mirror no longer goes blank while the program in it carries on.",
+        "Details: restoring a terminal after a restart, Qeepl announced the window to the other Mac before putting the saved output back into it, so the mirror started empty.",
+        "Under folded steps the first step shown has a short dotted tail up: it is not the first one.",
+        "The simple view stays while you type a numbered answer in Claude's box (\"1. Yes, …\")."
+      ]
+    },
+    {
+      "version": "0.4.364",
+      "date": "2026-12-06T05:00:20Z",
+      "items": [
+        "The minimap is live: the window in focus, moved, new and closed windows show on it at once, without moving the canvas, and the screen frame glides during a pan.",
+        "Details: while the minimap was on screen only the camera and agents repainted it, so a click on another window showed there with the next pan, and during a pan it painted 30 times a second."
+      ]
+    },
+    {
+      "version": "0.4.363",
+      "date": "2026-12-06T03:56:31Z",
+      "items": [
+        "The dock knob shows the pointing hand again, not the window's resize arrows.",
+        "Details: the knob sits right on two windows' resize edges, and the canvas asks the view under the pointer for its cursor before the edges."
+      ]
+    },
+    {
+      "version": "0.4.362",
+      "date": "2026-12-05T21:48:51Z",
+      "items": [
+        "An agent hears your answers in every task of its note again.",
+        "Details: Qeepl remembers which tasks each agent wrote in, so two agents on one note do not get each other's answers."
+      ]
+    },
+    {
+      "version": "0.4.361",
+      "date": "2026-12-05T15:44:09Z",
+      "items": [
+        "An answer in a note reaches the agent only when you press Return: clicking elsewhere, switching windows or a pause no longer sends half a sentence.",
+        "Details: before, leaving the field confirmed the answer, and after 30 seconds the agent got even an unconfirmed one, so a click in the middle of a phrase handed half of it to Claude.",
+        "Sent answers are gray and read only: Claude already has them, a change would reach no one.",
+        "Details: the sent part of a turn is a gray bubble with a tick, lines written under it stay the input box, and Return sends the whole turn."
+      ]
+    },
+    {
+      "version": "0.4.360",
+      "date": "2026-12-05T14:54:25Z",
+      "items": [
+        "Details: Free is Qeepl as it comes: the canvas, windows, notes, gestures, sleeping windows, Folder Access, Controls.",
+        "Details: a license is the license server's Ed25519 signature over the key, the plan, the end of updates and this Mac's install id, so a copied or edited file opens nothing.",
+        "An admin Mac has an Admin page in Settings."
+      ]
+    },
+    {
+      "version": "0.4.359",
+      "date": "2026-12-05T14:00:29Z",
+      "items": [
+        "Details: Disconnect forgets nothing."
+      ]
+    },
+    {
+      "version": "0.4.358",
+      "date": "2026-12-05T13:14:14Z",
+      "items": [
+        "The Terminal / Note card a plus opens stays by its plus: it rides with the canvas instead of standing still on the screen.",
+        "Details: the card lay over the canvas in screen coordinates and closed only on a clear gesture, so on a slow pan the plus went away and the card stayed."
+      ]
+    },
+    {
+      "version": "0.4.357",
+      "date": "2026-12-05T12:44:17Z",
+      "items": [
+        "Agents' tables in the simple view are even: when an agent left out the head cell over the column of row names, Qeepl puts an empty one there, and every heading stands over its own column.",
+        "Details: agents often write a table's head row a cell shorter than its rows, and every heading slid one column to the left."
+      ]
+    },
+    {
+      "version": "0.4.356",
+      "date": "2026-12-05T12:38:39Z",
+      "items": [
+        "The input box at the bottom of a terminal is the size of the conversation above it again when zoomed.",
+        "Details: Metal draws a terminal at the screen's scale (the window's scale × zoom), but when the view's backing properties changed (`viewDidChangeBackingProperties`), SwiftTerm put the window's scale back on the layer.",
+        "The simple view shows what Claude is doing right now: its current step stands under its latest words as a quiet line («Run the full test suite», «Edit SimpleView.swift») until the turn ends.",
+        "Details: Claude writes a tool call into its conversation file the moment it makes it; Qeepl names it (`ClaudeToolLabel`: a Bash command's description, the file of Read/Edit/Write, what Grep/Glob look for, WebFetch's host, «server · tool» for MCP; Claude's own ToolSearch, TodoWrite and questions are left out).",
+        "Claude's «✻ …» line no longer goes under the conversation and no longer jerks the terminal: not when it wraps onto a second row while hooks run, and not when a tip comes under it.",
+        "Details: while a turn is open, the conversation leaves as many rows as Claude's longest line needs at this width (`room(open:cols:)`); rows Claude puts under it (a tip, its todo list) grow that room till the turn ends (`grownRoom`), so the conversation moves once instead of up and back."
+      ]
+    },
+    {
+      "version": "0.4.355",
+      "date": "2026-12-05T12:01:16Z",
+      "items": [
+        "Details: 0.4.354 drew Metal at the screen's scale only when zoomed out."
+      ]
+    },
+    {
+      "version": "0.4.354",
+      "date": "2026-12-05T11:05:39Z",
+      "items": [
+        "The plus at the edges of windows can be held and dragged: the canvas follows the hand like the Hand tool.",
+        "Details: a press on a plus is a click only when it lets go where it began (a tremble up to 4 pt is fine) within 0.5 s.",
+        "Details: terminals are drawn on the GPU (Metal) since 0.4.303, and SwiftTerm drew the window's picture at full screen size, which the canvas at 0.6 shrank with a linear filter."
+      ]
+    },
+    {
+      "version": "0.4.353",
+      "date": "2026-12-04T15:32:45Z",
+      "items": [
+        "The delay to the other Mac is measured honestly: a measurement taken while the canvas loads no longer makes the Wi-Fi look slow.",
+        "Details: pings start after the first snapshot, and a lower measurement is taken at once."
+      ]
+    },
+    {
+      "version": "0.4.352",
+      "date": "2026-12-04T15:18:26Z",
+      "items": [
+        "Typing into the other Mac's windows is quick again: when the link takes a slow way and that Mac is on the same network, Qeepl moves to the local network by itself.",
+        "Details: the client measures the round trip every 20 s; from 150 ms, with the same Mac seen over Bonjour, it knocks on the local address and moves only if it answers twice as fast."
+      ]
+    },
+    {
+      "version": "0.4.351",
+      "date": "2026-12-03T21:02:14Z",
+      "items": [
+        "ctrl+enter in Claude's box sends the prompt at once again, stopping the current work, instead of queueing it.",
+        "Details: Claude says \"ctrl+enter to send now\", but Qeepl's terminal (SwiftTerm) sends ctrl+enter as a plain Return unless the program asks for the kitty keys, and Claude does not.",
+        "Esc while a prompt waits in Claude's queue puts it back into the box instead of sending it: a prompt sent by mistake can be taken back again.",
+        "Details: Claude Code 2.1.336 stops its turn on Esc and sends the queue at once.",
+        "A queued prompt has two buttons under it: \"ctrl+enter to send now\" sends it at once, \"↑ to edit\" puts it back into the box while Claude goes on working.",
+        "Details: the \"⎿ Queued\" line of the simple view was only a hint.",
+        "A prompt Claude put back into the box on Esc no longer hangs in the conversation as if sent.",
+        "Details: Esc right after sending, before Claude begins, puts the prompt back into the box and writes nothing more to the conversation's file."
+      ]
+    },
+    {
+      "version": "0.4.350",
+      "date": "2026-12-03T20:21:07Z",
+      "items": [
+        "A Claude the other Mac started comes back into its window after the window slept.",
+        "Details: a command from the other Mac (`remote-run`) runs in a subshell, `(. file)`, so its Claude is the shell's grandchild.",
+        "Claude's panels (`/usage`, `/status`, `/model`, `/config`) opened while it works show whole: the simple view no longer covers them.",
+        "Details: while Claude works such a panel stands between its \"✻ …\" line and its box.",
+        "`/context`, `/effort`, `/rename`, `! ls` and the like show in the simple view with what they printed.",
+        "Details: Claude writes such commands into its file as `local_command` records (`<command-name>`, `<local-command-stdout>`), `!` commands as `<bash-input>` and `<bash-stdout>`."
+      ]
+    },
+    {
+      "version": "0.4.349",
+      "date": "2026-12-03T13:40:49Z",
+      "items": [
+        "⌘A no longer selects the canvas's windows, and in Claude's box it selects the text on the Russian layout too; Shift+Option+arrows select by words."
+      ]
+    },
+    {
+      "version": "0.4.348",
+      "date": "2026-12-03T12:58:57Z",
+      "items": [
+        "⌘A in Claude's box selects what is typed there, and Backspace takes out words selected with the mouse over several rows.",
+        "Details: the canvas took ⌘A first and selected every window (a white frame round the terminal)."
+      ]
+    },
+    {
+      "version": "0.4.347",
+      "date": "2026-12-03T12:29:22Z",
+      "items": [
+        "On the minimap the other Mac's windows are grey like your own, and the window in focus has a white edge instead of a lighter fill.",
+        "Details: the amber blocks of mirrors and the amber dashes of the other Mac's notes told nothing and distracted."
+      ]
+    },
+    {
+      "version": "0.4.346",
+      "date": "2026-12-03T12:09:26Z",
+      "items": [
+        "In the simple view a numbered item has one space after its number, and quotes in a row look alike: each one's edge starts at its words.",
+        "Details: the number stood on a 20 pt step, so \"1.\""
+      ]
+    },
+    {
+      "version": "0.4.345",
+      "date": "2026-12-03T11:10:04Z",
+      "items": [
+        "The limits line under Claude's and Codex's input reads in English like the rest of Qeepl.",
+        "Details: Qeepl draws the line under Codex itself (`CodexLimits.line`), and `qeeplctl statusline` prints the one under Claude for anyone without a command of their own (`claudeStatusText`)."
+      ]
+    },
+    {
+      "version": "0.4.344",
+      "date": "2026-12-03T10:44:32Z",
+      "items": [
+        "Links in the question cards at the bottom left are blue and open on a click.",
+        "Details: links an agent gave with a poll were grey text you could only open from the note.",
+        "A new person gets Edge Glow from the first launch: a red light at the screen edge shows where a window waits for an answer.",
+        "Details: `Onboarding.prepareAtLaunch` turns on `canvas.edgeGlow` on a fresh Mac (no `profiles.json`), as it does the Blur background."
+      ]
+    },
+    {
+      "version": "0.4.343",
+      "date": "2026-12-03T07:50:21Z",
+      "items": [
+        "The header of a note that starts with a block for the agent shows the note's real title, not \"%% For the agent\".",
+        "Details: a window's title is its first ordinary line (`NotePane.titleFrom`); `%% … %%` blocks and folded `::: … :::` sections are now skipped whole (a block without its closing line ends at the first task, as the note reads it), and a note of only a block is called Note."
+      ]
+    },
+    {
+      "version": "0.4.341",
+      "date": "2026-12-03T06:23:48Z",
+      "items": [
+        "New toasts at the bottom of the canvas: a glass bar in the middle and light of the message's colour rising from the bottom edge of the screen.",
+        "Details: variant 5, \"Light from below\", of the toasts page.",
+        "Three toasts got a button.",
+        "Details: Undo goes through the same canvas history as ⌘Z (`reopenClosed(id:)`), and the note leaves the archive.",
+        "Sending files to the other Mac shows real progress: the bar fills from left to right, the ring of the icon grows, the percent is on the right; done turns the ring into a tick.",
+        "Details: a progress with the same words moves only its fill, no new words (`setProgress`), test `testAProgressMovesOnWithoutNewWords`."
+      ]
+    },
+    {
+      "version": "0.4.340",
+      "date": "2026-12-03T05:37:41Z",
+      "items": [
+        "Qeepl no longer quits when a switch or a close of Settings is scrolled out of the panel.",
+        "Details: 0.4.339 gave the Settings switches (`AccentSwitch`) and icon buttons (`IconButton`) a hand rect of their own, the seen part of the view."
+      ]
+    },
+    {
+      "version": "0.4.339",
+      "date": "2026-12-03T05:27:34Z",
+      "items": [
+        "Over every button of Qeepl the hand stays for as long as the pointer is on it and no longer turns into the arrow: the What's New close, Settings, the update banner, window headers, menu cards.",
+        "Settings switches (`AccentSwitch`) got the hand, close and icon buttons (`IconButton`) their own cursor rect.",
+        "Details: `HandCursorAuditTests` walks every view of the canvas with What's New, the update banner, each Settings page, windows and a right-click card open and checks the middle of every visible clickable thing; a new button without the hand fails it.",
+        "Windows under a panel no longer change the cursor over it: no terminal I-beam over the empty part of What's New, no resize cursor from a window edge under a button.",
+        "Details: a window edge counts only where no panel lies (`overCanvasChrome`), a cursor update from a view covered by another window or a panel is muted (`coveredCursorUpdate`), and a button covered by a panel no longer sets the hand (`HandCursorTracker` checks the button is on top)."
+      ]
+    },
+    {
+      "version": "0.4.338",
+      "date": "2026-12-03T04:40:45Z",
+      "items": [
+        "While a woken or restored terminal brings up Claude or Codex, a spinner turns at the right of its header.",
+        "Details: `RestoreTrustWatch` watches the start until the program draws its screen (`ProgramStart`: starting, asking, stuck, exited), `TerminalPane.watchStart` hands the phase to the header (`TitlebarView.start`, `startChip` with `ChipSpinnerView`).",
+        "Details: the two minutes count from when the question shows, not from the start; no answer goes once the person typed in that terminal.",
+        "The hand over a window's header no longer turns into the arrow, at any zoom.",
+        "Details: AppKit sets the cursor from the cursor rects each time it builds them again, which it does whenever a view that has some moves."
+      ]
+    },
+    {
+      "version": "0.4.337",
+      "date": "2026-12-03T03:57:03Z",
+      "items": [
+        "\"[Image #N]\" in Claude's box opens the picture you just pasted again, not the one before it.",
+        "Details: Claude keeps every picture pasted into its box as `images/<N>.png` of its session under /tmp/claude-<uid>, right at ⌘V; the tag now opens that file (`ClaudePictures`, the session from the hooks or `sessions/<pid>.json`), and the file wins over an earlier guess.",
+        "A selection in Claude's simple view is blue as soon as the mouse moves, and copies everywhere, in a quote, code, a table or a list, with ⌘C and with right click, Copy: exactly the words selected.",
+        "\"[Image #N]\" that Claude wrapped onto the next row opens from either half, and a right click on it gives Copy Image.",
+        "A page of Settings slides in from the right on a click on its row, as it slides out on the way back.",
+        "The chat in the simple view no longer jumps when Claude's \"✻\" line comes and goes: the room for it above the box always stays.",
+        "A picture copies the way it does in Telegram: a picture from Claude opened full screen copies with ⌘C, and a right click on its tile under the prompt, on the open picture or on \"[Image #N]\" in Claude's box gives Copy Image."
+      ]
+    },
+    {
+      "version": "0.4.336",
+      "date": "2026-12-02T23:43:24Z",
+      "items": [
+        "The \"What's New\" banner after an update no longer covers the header of Settings: while it shows, the Settings panel starts under it, as the tools do, and moves back up when it goes."
+      ]
+    },
+    {
+      "version": "0.4.335",
+      "date": "2026-12-02T23:32:54Z",
+      "items": [
+        "Every field in Settings looks the same: a preset's name and command, the bot's token, the Cloudflare token and a profile's name share one colour, edge and text inset, with the focus ring inside the edge."
+      ]
+    },
+    {
+      "version": "0.4.334",
+      "date": "2026-12-02T23:13:34Z",
+      "items": [
+        "A preset's command in Settings wraps only at a space or a slash, never inside a word: \"claude\" no longer breaks into \"claud\" and \"e\".",
+        "Under the top card of Settings only the empty edges of the pages before show, without their text.",
+        "Every button in Settings looks the same, grey, in rows and on pages.",
+        "Hints on the Settings pages are short, one line each."
+      ]
+    },
+    {
+      "version": "0.4.333",
+      "date": "2026-12-02T22:50:31Z",
+      "items": [
+        "Settings opens as a panel at the right edge of the canvas instead of a window: ⌘, opens and closes it, a click on the canvas or Esc closes it, the canvas and its windows stay in sight.",
+        "What were separate windows and dialogs of settings are now pages of that panel.",
+        "A preset opens as its own page with its name and command; rows in the presets list still drag to a new place."
+      ]
+    },
+    {
+      "version": "0.4.332",
+      "date": "2026-12-02T19:09:13Z",
+      "items": [
+        "A picture of a terminal in the simple view (⌘⇧C) is now what the window shows: the conversation, Claude's box and the line under it, not Claude's raw screen under the simple view.",
+        "The Screenshot button and the map in Telegram, and window pictures for agents, give the same as the screen."
+      ]
+    },
+    {
+      "version": "0.4.331",
+      "date": "2026-12-02T18:38:37Z",
+      "items": [
+        "A dock in the way turns a softer red: a muted coral as bright and as rich as its usual blue, band, both lines and knob.",
+        "Task circles in a note sit right in the middle of the line, on the middle of the capitals: before they sat about 2 pt low."
+      ]
+    },
+    {
+      "version": "0.4.330",
+      "date": "2026-12-02T17:44:43Z",
+      "items": [
+        "A dock in the way is plain to see: when a window refuses to shrink, the whole dock turns bright red, band, both lines and knob, the knob gives a jolt and the clip shakes.",
+        "Switches in Settings are blue when on, like in macOS System Settings, even after a click on the canvas leaves Settings in the background."
+      ]
+    },
+    {
+      "version": "0.4.329",
+      "date": "2026-12-02T17:07:04Z",
+      "items": [
+        "The minimap shows your windows again.",
+        "Docking holds a size by one rule on every side: a window refuses to shrink only when the new size would pull a dock apart."
+      ]
+    },
+    {
+      "version": "0.4.328",
+      "date": "2026-12-02T16:40:45Z",
+      "items": [
+        "Docking holds a window's size: a window no longer shrinks so that one of its docks comes apart; undock first.",
+        "On a try the window keeps its size, and the knob in the way turns red for a moment and shakes; only the docks in the way do.",
+        "Agents resize windows in grid cells with `resize` (MCP `qeepl_resize`); a refusal names the docked windows in the way."
+      ]
+    },
+    {
+      "version": "0.4.327",
+      "date": "2026-12-02T16:22:07Z",
+      "items": [
+        "The map is its own layer inside the panel, so the hover animates without redrawing it; the click, the hand cursor and the minimap's fade work as before."
+      ]
+    },
+    {
       "version": "0.4.326",
       "date": "2026-12-02T11:36:59Z",
       "items": [
