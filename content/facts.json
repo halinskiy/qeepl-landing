@@ -20,7 +20,7 @@
   ],
   "moreFeatures": [
     "Restarts: terminals keep running through Qeepl restarts and updates; windows, notes and conversations come back where they were. An interactive ssh session comes back to the same remote session when tmux is installed on the server.",
-    "Two Macs: run Qeepl on both Macs on the same network (or a Tailscale network you set up) and connect them in Settings > Macs. The other Mac's windows appear as live mirrors with an amber frame; what you type runs there; notes sync both ways. Data goes directly between the two Macs.",
+    "Two Macs: run Qeepl on both Macs on the same network (or a Tailscale network you set up) and connect them in Settings > Macs. The other Mac's windows appear as live mirrors with an amber frame; what you type runs there; notes sync both ways. The Macs pair once with a 6-digit code both show, and data goes directly between them over an encrypted link (TLS with a key of their own).",
     "Phone: a Telegram bot of your own (made with @BotFather, token pasted in Settings) tells you when an agent waits and takes your answer.",
     "Shared notes: Share Note publishes a note as a web page on your own Cloudflare account; people can comment from the web."
   ],

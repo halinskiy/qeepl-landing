@@ -213,7 +213,7 @@
       },
       {
         "q": "How do two Macs work together?",
-        "a": "Run Qeepl on both Macs on the same network and connect them in Settings > Macs. The other Mac's windows appear on your canvas as live mirrors with an amber frame. What you type runs there, moving a mirror moves the real window, and notes sync both ways."
+        "a": "Run Qeepl on both Macs on the same network and connect them in Settings > Macs. The first time, both Macs show the same 6-digit code: check it and pair them once; after that they talk over an encrypted link. The other Mac's windows appear on your canvas as live mirrors with an amber frame. What you type runs there, moving a mirror moves the real window, and notes sync both ways."
       },
       {
         "q": "How does the Telegram bot work?",

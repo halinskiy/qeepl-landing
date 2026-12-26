@@ -117,7 +117,8 @@ export default function PrivacyPolicyPage() {
                 <strong>Two Macs.</strong> When you connect a second Mac,
                 windows, typing and notes travel directly between your two
                 Macs, over your local network or a Tailscale network you set
-                up. They do not pass through any Qeepl server.
+                up, encrypted with a key only those two Macs share. They do
+                not pass through any Qeepl server.
               </li>
               <li>
                 <strong>Telegram bot.</strong> You create your own bot and
