@@ -86,7 +86,7 @@ function softwareApplication() {
     featureList: featureCells().map((c) => `${c.heading}: ${c.body}`),
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
-    sameAs: ["https://github.com/halinskiy/qeepl-updates"],
+    sameAs: ["https://github.com/halinskiy/qeepl"],
   };
 }
 
