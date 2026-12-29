@@ -1,6 +1,7 @@
 # qeepl-landing
 
-Лендинг Qeepl: статический сайт на GitHub Pages, https://halinskiy.github.io/qeepl-landing/.
+Лендинг Qeepl: статический сайт на GitHub Pages со своим доменом https://qeepl.app (с 29.12.2026; www и старый
+адрес https://halinskiy.github.io/qeepl-landing/ GitHub перенаправляет на домен).
 Вёрстка, отступы, анимации и компоненты взяты один в один с лендинга getcorder.com (того же автора),
 тексты, картинки и иконки свои. Тема только тёмная (решение заказчика), акцент синий `#2f6fdb`.
 
@@ -41,9 +42,10 @@
 
 ## Базовый путь
 
-Сайт живёт под `/qeepl-landing` (`BASE_PATH` в `next.config.ts`). `<Link>` добавляет путь сам; обычные
-`<a href>`, `<img src>`, иконки и манифест оборачивать в `withBase()` из `src/lib/base-path.ts`.
-Переезд на свой домен: `BASE_PATH = ""`, `SITE_ORIGIN` в `src/lib/base-path.ts`, файл `public/CNAME`.
+С 29.12.2026 сайт на домене qeepl.app в корне: `BASE_PATH = ""` в `next.config.ts`, `SITE_ORIGIN` в
+`src/lib/base-path.ts`, файл `public/CNAME`. DNS домена в Cloudflare (аккаунт empqwork, регистратор Porkbun):
+`qeepl.app` и `www` CNAME на `halinskiy.github.io`, без прокси (иначе GitHub не выпустит сертификат).
+Обычные `<a href>`, `<img src>`, иконки и манифест всё равно оборачивать в `withBase()`.
 
 ## Сборка и выкладка
 
@@ -61,8 +63,7 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
 Если сборка падает в `next/font` с `Cannot read properties of null (reading '1')`, это испорченный кэш:
 `rm -rf .next` и собрать снова (24.12.2026).
 
-Локальный просмотр: раздать `out/` под путём `/qeepl-landing/` (папка с симлинком
-`qeepl-landing -> out`, `python3 -m http.server <порт>`). Порты 3000 и 8765 не занимать.
+Локальный просмотр: раздать `out/` из корня (`python3 -m http.server <порт> -d out`). Порты 3000 и 8765 не занимать.
 
 Выкладка: пуш в `main` запускает `.github/workflows/deploy.yml` (сборка и GitHub Pages). Pages на
 бесплатном плане работает только у публичного репо.

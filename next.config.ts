@@ -3,16 +3,16 @@ import type { NextConfig } from "next";
 /**
  * Static export for GitHub Pages.
  *
- * Until Qeepl has its own domain the site lives at
- * https://halinskiy.github.io/qeepl-landing/, so Next.js needs
- * basePath "/qeepl-landing" for routes and assets. On a custom domain set
- * BASE_PATH to "" (and add public/CNAME); src/lib/base-path.ts reads the
- * same value for plain <a>/<img> URLs, metadata and the manifest.
+ * The site lives at https://qeepl.app (custom domain of GitHub Pages since
+ * 29.12.2026, public/CNAME), so there is no base path. Until then it was
+ * https://halinskiy.github.io/qeepl-landing/ with basePath "/qeepl-landing";
+ * GitHub now redirects that address to the domain. src/lib/base-path.ts
+ * reads the same value for plain <a>/<img> URLs, metadata and the manifest.
  *
  * `trailingSlash: true` matches GitHub Pages' "folder + index.html" layout
  * (/install/, /privacy-policy/, /terms/).
  */
-const BASE_PATH = "/qeepl-landing";
+const BASE_PATH = "";
 
 const config: NextConfig = {
   reactStrictMode: true,
