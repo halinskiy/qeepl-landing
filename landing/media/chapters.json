@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Every agent",
+  "at": 0
+ },
+ {
+  "title": "New terminal",
+  "at": 9.6
+ },
+ {
+  "title": "Give a task",
+  "at": 22.9
+ },
+ {
+  "title": "Dock a note",
+  "at": 36.6
+ },
+ {
+  "title": "Agent plans",
+  "at": 53.7
+ },
+ {
+  "title": "Answer a poll",
+  "at": 70.4
+ },
+ {
+  "title": "Agents arrange",
+  "at": 84.6
+ },
+ {
+  "title": "Sleep and wake",
+  "at": 103.0
+ },
+ {
+  "title": "Drag a window",
+  "at": 117.2
+ },
+ {
+  "title": "Zoom out",
+  "at": 126.6
+ }
+]

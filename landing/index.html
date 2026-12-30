@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en" data-header="4" data-end="4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qeepl: run Claude Code and Codex side by side on your Mac</title>
+<meta name="description" content="Qeepl is a free Mac app: terminals and notes on one endless canvas. Run Claude Code and Codex side by side. See who has a question.">
+<link rel="canonical" href="https://qeepl.app/">
+<meta property="og:title" content="Qeepl. Every agent in sight">
+<meta property="og:description" content="An endless canvas on your Mac for terminals and notes. Run Claude Code and Codex side by side and see when either has a question.">
+<meta property="og:url" content="https://qeepl.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qeepl. Every agent in sight">
+<meta name="twitter:description" content="An endless canvas on your Mac for terminals and notes. Run Claude Code and Codex side by side and see when either has a question.">
+<link rel="alternate" type="text/plain" href="https://qeepl.app/llms.txt">
+<meta property="og:image" content="https://qeepl.app/og-image.png">
+<meta name="twitter:image" content="https://qeepl.app/og-image.png">
+<link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://qeepl.app/#website","url":"https://qeepl.app/","name":"Qeepl","alternateName":"Qeepl for Mac","inLanguage":"en","publisher":{"@id":"https://halinskiy.github.io/3mpq-studio/#org"}},{"@type":"WebPage","@id":"https://qeepl.app/#webpage","url":"https://qeepl.app/","name":"Qeepl: run Claude Code and Codex side by side on your Mac","description":"Qeepl is a free Mac app: terminals and notes on one endless canvas. Run Claude Code and Codex side by side, see which needs you. macOS 14+, Apple Silicon.","isPartOf":{"@id":"https://qeepl.app/#website"},"about":{"@id":"https://qeepl.app/#software"},"primaryImageOfPage":"https://qeepl.app/og-image.png","inLanguage":"en","dateModified":"2026-12-29T01:41:20Z"},{"@type":"Organization","@id":"https://halinskiy.github.io/3mpq-studio/#org","name":"3mpq Studio","url":"https://halinskiy.github.io/3mpq-studio/","email":"empqwork@gmail.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"empqwork@gmail.com","availableLanguage":["en"]}},{"@type":"SoftwareApplication","@id":"https://qeepl.app/#software","name":"Qeepl","alternateName":"Qeepl for Mac","url":"https://qeepl.app/","description":"Qeepl puts terminals and notes on one endless canvas on your Mac, so you can run Claude Code, Codex and other coding agents side by side and see which one needs you.","disambiguatingDescription":"Qeepl the macOS app for developers: terminals and notes on one zoomable canvas, with an MCP server for coding agents.","applicationCategory":"DeveloperApplication","applicationSubCategory":"Terminal workspace for coding agents","operatingSystem":"macOS 14 or later","processorRequirements":"Apple Silicon (M1 or newer). Intel Macs are not supported.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://qeepl.app/"},"softwareVersion":"{{version}}","dateModified":"2026-12-29T01:41:20Z","installUrl":"https://qeepl.app/download/","releaseNotes":"https://qeepl.app/changelog/","license":"https://qeepl.app/terms/","image":"https://qeepl.app/og-image.png","screenshot":[{"@type":"ImageObject","contentUrl":"https://qeepl.app/features/feat-canvas.webp","caption":"The Qeepl canvas zoomed out over many terminals and notes on the macOS desktop"},{"@type":"ImageObject","contentUrl":"https://qeepl.app/features/feat-simple.webp","caption":"Claude Code in Qeepl's simple view: the answer, when it finished and the next prompt"},{"@type":"ImageObject","contentUrl":"https://qeepl.app/features/feat-waiting.webp","caption":"A question card in the corner of the canvas and the same question in the agent's note"},{"@type":"ImageObject","contentUrl":"https://qeepl.app/features/feat-agents.webp","caption":"A Claude terminal, its Release 1.5 note and the npm run build terminal it opened under itself"},{"@type":"ImageObject","contentUrl":"https://qeepl.app/features/feat-two-macs.webp","caption":"Terminals from a second Mac on the same canvas, next to the local ones"},{"@type":"ImageObject","contentUrl":"https://qeepl.app/features/feat-ssh.webp","caption":"A terminal on a staging server with an amber badge in its title bar"}],"featureList":["Zoom out on everything: Pinch to see every project. The minimap shows who works and who is done.","A calmer terminal: Simple view for Claude and Codex: your prompt, the answer, when it finished.","Knows who needs you: A chip on the window that waits. Claude's questions come up as cards you answer with a click.","Agents set up the canvas: Through MCP and qeeplctl an agent opens terminals and notes next to its own window.","Two Macs, one canvas: The other Mac's windows show up here. Type, and it runs there.","SSH in plain sight: A terminal with an ssh session gets an amber badge, so you see which commands go to a server."],"author":{"@id":"https://halinskiy.github.io/3mpq-studio/#org"},"publisher":{"@id":"https://halinskiy.github.io/3mpq-studio/#org"},"sameAs":["https://github.com/halinskiy/qeepl"],"downloadUrl":"https://qeepl.app/install/"}]}</script>
+<link rel="icon" type="image/png" href="media/icon.png">
+<link rel="preload" href="fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>{
+  const root=document.documentElement,params=new URLSearchParams(location.search);
+  root.classList.add("js");
+  for(const key of ["header","end"]){
+    const value=params.get(key);
+    if(/^[1-5]$/.test(value))root.dataset[key]=value;
+    if(params.has(key))root.classList.add("comparing");
+  }
+  if(params.get("grid")==="1")root.classList.add("grid-debug");
+}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="variants.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qeepl","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 14 or later","processorRequirements":"Apple Silicon","url":"https://qeepl.app/","downloadUrl":"https://qeepl.app/install/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<noscript><style>
+#how-it-works,#how-it-works .pin{height:auto;position:relative}
+#how-it-works .pin>*:not(noscript),.hold,.categories,.wordmark,.signature{display:none}
+#how-it-works img{display:block;width:100%}
+#how-it-works a{display:block;padding:24px;text-align:center}
+#faq .category{display:block}
+</style></noscript>
+<script defer src="intro.js"></script>
+<script defer src="navigation.js"></script>
+<script defer src="consent.js"></script>
+<script defer src="page.js"></script>
+<script defer src="workspace.js"></script>
+<script defer src="art.js"></script>
+<script defer src="words.js"></script>
+<script defer src="showcase.js"></script>
+<script defer src="ending.js"></script>
+<script defer src="variants.js"></script>
+</head>
+<body id="top">
+<canvas id="intro" hidden aria-hidden="true"></canvas>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="Command" viewBox="0 0 24 24"><path d="M8 8h8V5a3 3 0 1 1 3 3h-3v8h3a3 3 0 1 1-3 3v-3H8v3a3 3 0 1 1-3-3h3V8H5a3 3 0 1 1 3-3z"/></symbol>
+  <symbol id="Option" viewBox="0 0 24 24"><path d="M2 5h5l10 14h5M15 5h7"/></symbol>
+  <symbol id="Shift" viewBox="0 0 24 24"><path d="M12 2 2 13h6v8h8v-8h6Z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="get" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 3v18l15-9z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></symbol>
+  <symbol id="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<header class="masthead">
+  <nav class="dock" aria-label="Main">
+    <a class="home" href="#top" aria-label="Qeepl home">
+      <picture>
+        <source media="(max-width:1023px)" srcset="media/home-24.png, media/home-48.png 2x">
+        <img src="media/home-30.png" srcset="media/home-60.png 2x" width="30" height="30" alt="">
+      </picture>
+      <span>Qeepl</span>
+    </a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="destinations"><span>Menu</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 7h16M2 13h16"/><path d="M3 3l14 14M3 17 17 3"/></svg></button>
+    <div id="destinations">
+      <a href="#overview">Demo</a>
+      <a href="#how-it-works">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/halinskiy/qeepl">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="reel">
+<div class="stage">
+<section class="hero">
+  <div class="intro-copy">
+    <h1>Agent terminals,<br>one canvas.</h1>
+    <p class="lead">Run Claude Code and Codex side by side on your Mac and see who has a question.</p>
+    <div class="actions">
+      <a class="cta" href="https://qeepl.app/install/"><svg><use href="#get"/></svg>Download for Mac</a>
+      <a class="cta secondary" href="#how-it-works">Try the canvas <svg><use href="#down"/></svg></a>
+    </div>
+  </div>
+  <div class="orbit">
+    <canvas id="ring" aria-hidden="true"></canvas>
+    <button class="hold" aria-label="Hold and release to send a wave through the words"><span>Click &amp; hold</span></button>
+  </div>
+</section>
+<section class="estimate" aria-labelledby="estimate-title">
+  <div class="inventory wrap">
+    <div class="balance">
+      <h2 id="estimate-title">Give agents<br>canvas access.</h2>
+      <p>An agent can use Qeepl's MCP server to run tests and put the results in a note.</p>
+      <div class="total"><span class="sr">38</span><span class="digits" aria-hidden="true">38</span></div>
+      <div class="unit">MCP tools <a class="show-all" href="https://qeepl.app/docs/mcp/">Setup guide <svg><use href="#out"/></svg></a></div>
+    </div>
+    <div class="ledger">
+      <div class="ledger-head"><span>Qeepl MCP server</span><span>Tools</span></div>
+      <dl>
+        <dt>Windows and camera <b>14</b></dt>
+        <dd>Find and manage windows <b>6</b></dd>
+        <dd>Move, resize, dock or undock <b>4</b></dd>
+        <dd>Focus, pan, zoom or fit <b>4</b></dd>
+        <dt>Notes and tasks <b>7</b></dt>
+        <dd>Create, read or edit a note <b>3</b></dd>
+        <dd>Add, update, reply or archive <b>4</b></dd>
+        <dt>Terminals and connections <b>10</b></dt>
+        <dd>Input, output, font and presets <b>4</b></dd>
+        <dd>List, switch or add profiles <b>3</b></dd>
+        <dd>Mac load, remote runs, Telegram <b>3</b></dd>
+        <dt>App controls <b>7</b></dt>
+        <dd>Version, logs and updates <b>3</b></dd>
+        <dd>Settings, input, snapshots, actions <b>4</b></dd>
+      </dl>
+      <div class="ledger-foot">Total <b>38</b></div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+<section id="overview" aria-labelledby="overview-title">
+  <div class="setup">
+    <h2 id="overview-title">Every agent in sight.</h2>
+    <p>Zoom out to see all your terminals and notes, then click a window to move closer.</p>
+  </div>
+  <a class="preview" href="media/demo.mp4" aria-label="Play the Qeepl demo" data-chapter="0">
+    <video width="960" height="570" src="media/demo-preview.mp4" poster="media/demo-poster.webp" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+    <span><svg><use href="#play"/></svg>Play the demo </span>
+  </a>
+</section>
+<canvas class="seam" aria-hidden="true"></canvas>
+<section id="how-it-works" aria-label="Try Qeepl">
+  <div class="pin mac" id="sandbox">
+    <noscript><img src="media/demo-poster.webp" alt="Agent terminals on the Qeepl canvas"><a href="media/demo.mp4">Play the demo</a></noscript>
+    <h2 class="sr">Check the cart total.</h2>
+    <div class="viewport" role="group" aria-label="Recorded Qeepl session" aria-describedby="help">
+      <button class="question" data-action="ask" aria-keyshortcuts="Q">Question</button>
+      <div class="world">
+        <button type="button" class="window" data-id="main" aria-label="Cart total. Claude Code is waiting"><img src="media/main.webp" alt="Check the cart total. All six tests pass. Should I commit on main or on a new branch?" width="760" height="520" draggable="false"></button>
+        <button type="button" class="window" data-id="board" aria-label="Commit release 1.5"><img src="media/board-closed.webp" alt="Commit release 1.5" width="760" height="520" draggable="false"></button>
+        <button type="button" class="window" data-id="shell" aria-label="Open the demo terminal"><img src="media/help.webp" alt="shop. Type help for commands" width="760" height="520" draggable="false"></button>
+        <img class="joint" src="media/joint.webp" width="36" height="36" alt="" draggable="false">
+      </div>
+    </div>
+    <div class="opening">
+      <canvas id="scatter" aria-hidden="true"></canvas>
+      <a class="skip" href="#sandbox">Skip to canvas <svg><use href="#down"/></svg></a>
+    </div>
+    <div class="poll" hidden role="group" aria-label="Commit release 1.5">
+      <img src="media/poll.webp" alt="Commit release 1.5" width="880" height="370">
+      <button aria-label="1. Commit on main"></button>
+      <button aria-label="2. Commit on a new branch"></button>
+      <button aria-label="3. Don't commit yet"></button>
+      <button aria-label="Dismiss question"></button>
+    </div>
+    <form autocomplete="off" class="shell" hidden>
+      <label><input maxlength="48" type="text" id="command" autocapitalize="off" spellcheck="false" placeholder="Type help" aria-label="Demo terminal command"></label>
+    </form>
+    <div class="sr" id="help">Recorded session. Drag to pan, click a window to zoom or press 1, 2 or 3 to answer.</div>
+    <div role="status" class="sr"></div>
+  </div>
+</section>
+<section class="dark" id="features">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="wrap decisions">
+    <div class="principle">
+      <h2>Start with a shell.</h2>
+      <p>Keep a zsh terminal open beside the agent working on your code.</p>
+    </div>
+    <button class="wordmark" type="button" aria-label="Send a wave through the letters">
+      <span>Click</span>
+    </button>
+    <ol class="flow">
+      <li><a href="media/demo.mp4#t=22.9" data-chapter="2">Give a task <svg><use href="#play"/></svg></a>
+        <p>Describe the change in plain language and add a screenshot.</p></li>
+      <li><a href="media/demo.mp4#t=36.6" data-chapter="3">Dock a note <svg><use href="#play"/></svg></a>
+        <p>Attach a note so the agent can update your task list.</p></li>
+      <li><a href="media/demo.mp4#t=70.4" data-chapter="5">Answer a poll <svg><use href="#play"/></svg></a>
+        <p>When a red frame appears, answer the question in the note.</p></li>
+      <li><a href="media/demo.mp4#t=103" data-chapter="7">Sleeping windows <svg><use href="#play"/></svg></a>
+        <p>Right-click one to wake it.</p></li>
+      <li><span>Pair two Macs</span>
+        <p>Type in a remote terminal to run commands on your other Mac.</p></li>
+      <li><span>Reply by phone</span>
+        <p>Connect your Telegram bot to answer questions away from your desk.</p></li>
+    </ol>
+    <a class="cta guide" href="https://qeepl.app/docs/quick-start/">Quick start <svg><use href="#out"/></svg></a>
+  </div>
+</section>
+<section class="dark" id="review" aria-labelledby="review-title">
+  <div class="wrap showcase">
+    <h2 id="review-title">A tour of Qeepl.</h2>
+    <button type="button" class="motion" aria-controls="review">Pause videos</button>
+    <article class="example">
+      <video width="1280" height="720" muted loop playsinline preload="none" data-src="media/tour/simple.mp4"
+        data-poster="media/tour/simple.webp" aria-labelledby="simple-title" aria-describedby="simple-line"></video>
+      <noscript><img loading="lazy" src="media/tour/simple.webp" width="1280" height="720" alt=""></noscript>
+      <h3 id="simple-title">Simple Terminals</h3>
+      <p id="simple-line">Click the step count to see what your agent did.</p>
+    </article>
+    <article class="example">
+      <video width="1280" height="720" muted loop playsinline preload="none" data-src="media/tour/dock.mp4"
+        data-poster="media/tour/dock.webp" aria-labelledby="dock-title" aria-describedby="dock-line"></video>
+      <noscript><img loading="lazy" src="media/tour/dock.webp" width="1280" height="720" alt=""></noscript>
+      <h3 id="dock-title">Dock a Note</h3>
+      <p id="dock-line">Click the link to share a note with your agent.</p>
+    </article>
+    <article class="example">
+      <video width="1280" height="720" muted loop playsinline preload="none" data-src="media/tour/sleep.mp4"
+        data-poster="media/tour/sleep.webp" aria-labelledby="sleep-title" aria-describedby="sleep-line"></video>
+      <noscript><img loading="lazy" src="media/tour/sleep.webp" width="1280" height="720" alt=""></noscript>
+      <h3 id="sleep-title">Sleep and Wake</h3>
+      <p id="sleep-line">Right-click a sleeping terminal to wake it.</p>
+    </article>
+    <article class="example">
+      <video width="1280" height="720" muted loop playsinline preload="none" data-src="media/tour/plan.mp4"
+        data-poster="media/tour/plan.webp" aria-labelledby="plan-title" aria-describedby="plan-line"></video>
+      <noscript><img loading="lazy" src="media/tour/plan.webp" width="1280" height="720" alt=""></noscript>
+      <h3 id="plan-title">Task Board</h3>
+      <p id="plan-line">Follow the plan and answer questions in the note.</p>
+    </article>
+    <article class="example">
+      <video width="1280" height="720" muted loop playsinline preload="none" data-src="media/tour/edge.mp4"
+        data-poster="media/tour/edge.webp" aria-labelledby="edge-title" aria-describedby="edge-line"></video>
+      <noscript><img loading="lazy" src="media/tour/edge.webp" width="1280" height="720" alt=""></noscript>
+      <h3 id="edge-title">Edge Glow</h3>
+      <p id="edge-line">Click the glowing edge to jump to a waiting agent.</p>
+    </article>
+    <article class="example">
+      <video width="1280" height="720" muted loop playsinline preload="none" data-src="media/tour/telegram.mp4"
+        data-poster="media/tour/telegram.webp" aria-labelledby="telegram-title" aria-describedby="telegram-line"></video>
+      <noscript><img loading="lazy" src="media/tour/telegram.webp" width="1280" height="720" alt=""></noscript>
+      <h3 id="telegram-title">Telegram Bot</h3>
+      <p id="telegram-line">Reply from your phone when an agent needs you.</p>
+    </article>
+  </div>
+</section>
+<canvas class="seam reverse" aria-hidden="true"></canvas>
+<section id="faq" class="room wrap" itemscope itemtype="https://schema.org/FAQPage">
+  <h2>Questions about<br>Qeepl.</h2>
+  <div class="answers">
+    <div class="categories" role="group" aria-label="Topics"><button aria-controls="group0" aria-pressed="true">Basics</button><button aria-controls="group1" aria-pressed="false">Canvas</button><button aria-controls="group2" aria-pressed="false">Remote</button><button aria-controls="group3" aria-pressed="false">Privacy</button></div>
+    <div class="category" id="group0" aria-label="Basics">
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="true" aria-controls="reply1">Which Macs run Qeepl?</button>
+        <div class="answer" id="reply1" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Qeepl runs on Apple Silicon Macs with macOS 14 or later.</p></div>
+        </div>
+      </div>
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="false" aria-controls="reply2">Is Qeepl free?</button>
+        <div class="answer" id="reply2" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Yes, and you keep using your own agent subscriptions.</p></div>
+        </div>
+      </div>
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="false" aria-controls="reply3">Which agents can I use?</button>
+        <div class="answer" id="reply3" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Run Claude Code, Codex, Gemini or Kimi in a Qeepl terminal.</p></div>
+        </div>
+      </div>
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="false" aria-controls="reply4">What happens after updates?</button>
+        <div class="answer" id="reply4" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Terminals keep running while Qeepl restarts, and your windows reopen in place.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="category" id="group1" aria-label="Canvas">
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="true" aria-controls="reply5">How do I spot a question?</button>
+        <div class="answer" id="reply5" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">A red frame marks the terminal, with a glow at the edge if it's off screen.</p></div>
+        </div>
+      </div>
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="false" aria-controls="reply6">Can I read just the conversation?</button>
+        <div class="answer" id="reply6" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Use Claude Code's simple view to group tool calls under each reply.</p></div>
+        </div>
+      </div>
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="false" aria-controls="reply7">What happens to idle windows?</button>
+        <div class="answer" id="reply7" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Set a delay in Settings to replace idle windows with snapshots.</p></div>
+        </div>
+      </div>
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="false" aria-controls="reply8">How do I dock a note?</button>
+        <div class="answer" id="reply8" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Place a note beside a terminal and click the knob between them.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="category" id="group2" aria-label="Remote">
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="true" aria-controls="reply9">Can I answer from my phone?</button>
+        <div class="answer" id="reply9" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Connect your Telegram bot in Settings to receive questions and send replies.</p></div>
+        </div>
+      </div>
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="false" aria-controls="reply10">Can I use a second Mac?</button>
+        <div class="answer" id="reply10" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Pair the computers in Settings to open terminals on your other Mac.</p></div>
+        </div>
+      </div>
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="false" aria-controls="reply11">Do notes sync too?</button>
+        <div class="answer" id="reply11" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Paired Macs sync notes in both directions over a direct encrypted connection.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="category" id="group3" aria-label="Privacy">
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="true" aria-controls="reply12">Where is my work stored?</button>
+        <div class="answer" id="reply12" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Your notes, terminals and profiles stay on your Mac.</p></div>
+        </div>
+      </div>
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="false" aria-controls="reply13">What do diagnostics include?</button>
+        <div class="answer" id="reply13" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Diagnostics include crash reports, timings and device details but exclude your notes and terminal output.</p></div>
+        </div>
+      </div>
+      <div class="qa" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <button itemprop="name" aria-expanded="false" aria-controls="reply14">Does this site track me?</button>
+        <div class="answer" id="reply14" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div><p itemprop="text">Only if you accept. Then Microsoft Clarity records how people use this page, with typed text masked. Decline and it never loads.</p></div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  <aside>
+    <p>Still have questions?</p>
+    <a href="mailto:empqwork@gmail.com" class="cta">Email us <svg><use href="#out"/></svg></a>
+  </aside>
+</section>
+<canvas class="seam" aria-hidden="true"></canvas>
+<section class="dive dark" aria-labelledby="h-get">
+  <div class="dive__stage">
+    <canvas id="outro" aria-hidden="true"></canvas>
+    <div class="dive__disc">
+      <h2 id="h-get">Open your<br>first terminal.</h2>
+      <a class="cta" href="https://qeepl.app/install/">Download for Mac</a>
+    </div>
+  </div>
+</section>
+<canvas class="seam reverse last-seam" aria-hidden="true"></canvas>
+<div id="end" class="wrap">
+  <section class="shortcuts" aria-labelledby="keys-title">
+    <h2 id="keys-title">Canvas shortcuts.</h2>
+    <div class="key-list">
+      <button type="button" aria-pressed="true" aria-controls="keys" data-keys="Command T">New terminal</button>
+      <button type="button" aria-pressed="false" aria-controls="keys" data-keys="Option Command N">New note</button>
+      <button type="button" aria-pressed="false" aria-controls="keys" data-keys="Shift Command T">Reopen a window</button>
+    </div>
+    <div id="keys" aria-live="polite" aria-atomic="true"><kbd><svg aria-hidden="true"><use href="#Command"/></svg>Command</kbd><kbd>T</kbd></div>
+  </section>
+  <section class="agents" aria-labelledby="agents-title">
+    <h2 id="agents-title">Pick an agent.</h2>
+    <p>A new terminal lists the agents on your Mac. Press a number to start one or Esc for a plain shell.</p>
+    <ul aria-label="Supported agents">
+      <li><span>Claude Code</span></li><li><span>Codex</span></li><li><span>Gemini</span></li><li><span>Kimi</span></li>
+    </ul>
+  </section>
+  <section class="frames" aria-labelledby="frames-title">
+    <h2 id="frames-title">Before you commit.</h2>
+    <div class="frame-nav">
+      <button type="button" class="back" aria-label="Previous frame" aria-controls="sequence"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <button type="button" class="next" aria-label="Next frame" aria-controls="sequence"><svg aria-hidden="true"><use href="#down"/></svg></button>
+    </div>
+    <div id="sequence" aria-live="polite">
+      <figure>
+        <img src="media/steps-open1.webp" width="1520" height="1040" loading="lazy" alt="Claude reads src/cart.js and checks the shipping rates.">
+        <p>Review the steps.</p>
+      </figure>
+      <figure>
+        <img src="media/board-open.webp" width="1520" height="1040" loading="lazy" alt="The task note asks where to commit release 1.5.">
+        <p>Choose a branch in the note.</p>
+      </figure>
+      <figure>
+        <img src="media/reply1.webp" width="1520" height="1040" loading="lazy" alt="The terminal confirms the commit on main.">
+        <p>Check the commit.</p>
+      </figure>
+      <figure>
+        <img src="media/board-done.webp" width="1520" height="1040" loading="lazy" alt="All six tasks are now in Done.">
+        <p>See the finished tasks.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="privacy" aria-labelledby="privacy-title">
+    <canvas class="lock" aria-hidden="true"></canvas>
+    <h2 id="privacy-title">What stays on<br>your Mac?</h2>
+    <p>Qeepl keeps your notes, terminals and profiles on your Mac. Crash reports and diagnostics exclude your notes and terminal output.</p>
+    <a href="/privacy-policy/">Read the privacy policy</a>
+  </section>
+  <section class="release" aria-labelledby="release-title">
+    <h2 id="release-title">Qeepl for Mac</h2>
+    <p class="version">0.4.559</p>
+    <p class="compatibility">Free for Apple Silicon Macs running macOS 14 or later. Open the disk image and drag Qeepl to Applications.</p>
+    <a class="cta" href="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.559/Qeepl-0.4.559.dmg"><svg aria-hidden="true"><use href="#get"/></svg>Download DMG</a>
+    <a class="changes" href="https://qeepl.app/changelog/">Changelog <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </section>
+</div>
+</main>
+<footer class="dark">
+  <canvas class="signature" aria-hidden="true"></canvas>
+  <div class="links wrap">
+    <div class="brand">
+      <a href="#top">
+        <picture>
+          <source media="(max-width:1023px)" srcset="media/home-24.png, media/home-48.png 2x">
+          <img src="media/home-30.png" srcset="media/home-60.png 2x" width="30" height="30" alt="">
+        </picture>
+        Qeepl
+      </a>
+      <p>Agent terminals, one canvas.</p>
+    </div>
+    <nav aria-labelledby="product">
+      <h2 id="product">Product</h2>
+      <a href="https://qeepl.app/download/">Download</a>
+      <a href="https://qeepl.app/changelog/">Changelog</a>
+      <a href="https://github.com/halinskiy/qeepl-updates/releases">Releases</a>
+    </nav>
+    <nav aria-labelledby="developers">
+      <h2 id="developers">Developers</h2>
+      <a href="https://qeepl.app/docs/quick-start/">Quick start</a>
+      <a href="https://qeepl.app/docs/mcp/">MCP server</a>
+      <a href="https://qeepl.app/llms.txt">llms.txt</a>
+    </nav>
+    <nav aria-labelledby="company">
+      <h2 id="company">Company</h2>
+      <a href="https://halinskiy.github.io/3mpq-studio/">3mpq Studio <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a href="https://github.com/halinskiy/qeepl">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a href="mailto:empqwork@gmail.com">Contact</a>
+    </nav>
+  </div>
+  <div class="colophon wrap">
+    <p>&copy; 2026 3mpq Studio</p>
+    <nav aria-label="Legal">
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms</a>
+      <button type="button" class="cookie-settings" aria-controls="consent">Cookie settings</button>
+    </nav>
+  </div>
+</footer>
+<div id="consent" hidden role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-body">
+  <h2 id="consent-title">Help improve this site</h2>
+  <p id="consent-body">May we use Microsoft Clarity, which sets cookies, to see how people use this site? Decline and it never loads. The Mac app is unaffected either way.</p>
+  <a href="/privacy-policy/">Privacy Policy</a>
+  <div class="choices">
+    <button type="button" class="cta" value="accepted">Accept</button>
+    <button type="button" class="cta secondary" value="declined">Decline</button>
+  </div>
+</div>
+<dialog aria-label="Qeepl video demo">
+  <div class="player">
+    <video id="film" playsinline muted preload="none" poster="media/demo-poster.webp" src="media/demo.mp4" tabindex="0" aria-label="Play or pause the demo"></video>
+    <div class="controls">
+      <button id="toggle" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+      <output id="elapsed">0:00</output>
+      <input type="range" id="seek" min="0" max="139" step="0.05" value="0" aria-label="Video position">
+      <select id="speed" aria-label="Playback speed"><option value="1">1x</option><option value="1.5" selected>1.5x</option><option value="2">2x</option></select>
+      <button id="close" aria-label="Close video" autofocus><svg><use href="#close-icon"/></svg></button>
+    </div>
+    <div id="chapters"></div>
+    <script type="application/json" id="times">[{"title":"Every agent","at":0},{"title":"New terminal","at":9.6},{"title":"Give a task","at":22.9},{"title":"Dock a note","at":36.6},{"title":"Agent plans","at":53.7},{"title":"Answer a poll","at":70.4},{"title":"Agents arrange","at":84.6},{"title":"Sleep and wake","at":103.0},{"title":"Drag a window","at":117.2},{"title":"Zoom out","at":126.6}]</script>
+  </div>
+</dialog>
+</body>
+</html>

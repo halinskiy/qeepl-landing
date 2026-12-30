@@ -5,6 +5,17 @@
 Вёрстка, отступы, анимации и компоненты взяты один в один с лендинга getcorder.com (того же автора),
 тексты, картинки и иконки свои. Тема только тёмная (решение заказчика), акцент синий `#2f6fdb`.
 
+## Новая главная (с 30.12.2026)
+
+Главная, `/privacy-policy/` и `/terms/` теперь статическая страница в `landing/` (новый дизайн: светлая основа,
+тёмные секции `#232323`, шрифты Geist и Geist Mono, шапка 4 «Menu», секция 4 перед подвалом). Исходник круга лежит
+у агента в scratchpad (`codex.noindex/landing-7/astra-3/site`), сюда кладётся готовая копия. Next.js по-прежнему
+собирает `/download/`, `/changelog/`, `/docs/*`, `/install/`, llms.txt, sitemap, иконки и og-image;
+`postbuild` (`scripts/overlay-landing.mjs`) кладёт `landing/` поверх `out/` и подставляет `{{version}}` из
+`content/release.json` в JSON-LD главной. Старые компоненты главной (`src/app/page.tsx`, секции) в сборке ещё
+есть, но их страницу перекрывает `landing/`. Согласие на cookie общее: `localStorage qeepl_consent`, Clarity
+`1011jrtspci` только после Accept.
+
 ## Стек
 
 - Next.js 15 (App Router, `output: "export"`, `trailingSlash: true`), React 19, TypeScript strict.

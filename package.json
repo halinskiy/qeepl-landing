@@ -8,6 +8,7 @@
     "changelog": "node scripts/build-changelog.mjs",
     "prebuild": "node scripts/sync-qeepl-version.mjs || true",
     "build": "next build",
+    "postbuild": "node scripts/overlay-landing.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "seo:assets": "node scripts/generate-seo-assets.mjs"

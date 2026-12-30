@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-header="4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | Qeepl</title>
+<meta name="description" content="What the Qeepl Mac app and this site send, and what stays on your Mac. Never window titles, file paths, clipboard or keystrokes; site analytics only after you accept.">
+<link rel="canonical" href="https://qeepl.app/privacy-policy/">
+<link rel="icon" type="image/png" href="/media/icon.png">
+<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+document.documentElement.classList.add('js');
+if(new URLSearchParams(location.search).get('grid')==='1')document.documentElement.classList.add('grid-debug');
+</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/variants.css">
+<script defer src="/navigation.js"></script>
+<script defer src="/consent.js"></script>
+<script defer src="/ending.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
+<header class="masthead">
+  <nav class="dock" aria-label="Main">
+    <a class="home" href="/#top" aria-label="Qeepl home">
+      <picture>
+        <source media="(max-width:1023px)" srcset="/media/home-24.png, /media/home-48.png 2x">
+        <img src="/media/home-30.png" srcset="/media/home-60.png 2x" width="30" height="30" alt="">
+      </picture>
+      <span>Qeepl</span>
+    </a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="destinations"><span>Menu</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 7h16M2 13h16"/><path d="M3 3l14 14M3 17 17 3"/></svg></button>
+    <div id="destinations">
+      <a href="/#overview">Demo</a>
+      <a href="/#how-it-works">Try it</a>
+      <a href="/#features">Features</a>
+      <a href="/#faq">FAQ</a>
+      <a href="https://github.com/halinskiy/qeepl">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </nav>
+</header>
+<main class="legal wrap">
+  <h1>Privacy Policy</h1>
+  <article>
+    <p>Last updated: 30 December 2026.</p>
+    <h2>Who runs Qeepl</h2>
+    <p>
+      Qeepl is a Mac app and this website, made by an independent
+      developer. For any privacy question or request, write to
+      <a href="mailto:empqwork@gmail.com">empqwork@gmail.com</a>.
+    </p>
+    
+    <h2>The Mac app</h2>
+    
+    <h3>What stays on your Mac</h3>
+    <ul>
+      <li>
+        Your terminals and everything in them, your notes, settings
+        and profiles. Qeepl keeps them under
+        <code>~/Library/Application Support/Qeepl/</code> and its log
+        under <code>~/Library/Logs/Qeepl/</code>.
+      </li>
+      <li>
+        There is no Qeepl account. Nothing you type or read in Qeepl
+        goes to a Qeepl server, apart from window pictures for the
+        Telegram map described below, which you turn on yourself.
+      </li>
+    </ul>
+    
+    <h3>Diagnostics and usage statistics</h3>
+    <p>
+      Qeepl sends diagnostics so its developer can find and fix
+      crashes, and usage statistics to see how the app is used. Both
+      are numbers and short technical facts, never your content:
+    </p>
+    <ul>
+      <li>
+        <strong>Sent:</strong> when the app starts and quits, how
+        many windows of each kind are open, the zoom level, how long
+        things take and whether they worked (updates, connections
+        between Macs), error messages and crash reports with a short
+        trail of the last app events, the app version, a random
+        install ID, the Mac model, macOS version, processor,
+        memory, number of cores, displays, language setting and
+        light or dark appearance.
+      </li>
+      <li>
+        <strong>Usage statistics:</strong> how long Qeepl is in front
+        and how much of that time you use it, how many agents are
+        open and working at once, how long each agent works, how
+        often agents ask you something and how fast you answer, and
+        how many tokens the agents report, by agent and model. Turn
+        them off in Settings &gt; Privacy &gt; Share Usage
+        Statistics; diagnostics stay on.
+      </li>
+      <li>
+        <strong>The Mac&apos;s name.</strong> Diagnostics include
+        your Mac&apos;s network name, used to tell two linked Macs
+        apart. Mac names often contain a first name; you can change
+        yours in System Settings &gt; General &gt; Sharing.
+      </li>
+      <li>
+        <strong>Never sent:</strong> window titles, file paths, what
+        is in your terminals or notes, prompts and answers, the
+        clipboard and keystrokes.
+      </li>
+    </ul>
+    <p>
+      Diagnostics and usage statistics go to a server run by the
+      developer on Cloudflare. They are used only to make Qeepl work better and
+      are not sold or shared for advertising.
+    </p>
+    
+    <h3>Updates</h3>
+    <p>
+      Qeepl checks for new versions in its public release feed on
+      GitHub and downloads them from there. GitHub sees the request
+      like any other download.
+    </p>
+    
+    <h3>Qeepl Pro</h3>
+    <p>
+      When you activate a Pro license key, Qeepl sends the key and
+      its random install ID to license.qeepl.app, a server run by
+      the developer on Cloudflare, which signs the license for up to
+      three Macs. Purchases go through Paddle, which acts as the
+      reseller and handles payment under its own privacy notice; we
+      receive the order&apos;s email address to issue and restore
+      your license.
+    </p>
+    
+    <h3>The agents you run</h3>
+    <p>
+      Claude Code, Codex, Gemini, Kimi and anything else you start
+      in a Qeepl terminal are separate programs. They talk to their
+      own services under their own terms, with your own accounts.
+      Qeepl does not send your work to them; it gives them a window.
+    </p>
+    
+    <h3>Features that send data only when you turn them on</h3>
+    <ul>
+      <li>
+        <strong>Two Macs.</strong> When you connect a second Mac,
+        windows, typing and notes travel directly between your two
+        Macs, over your local network or a Tailscale network you set
+        up, encrypted with a key only those two Macs share. They do
+        not pass through any Qeepl server.
+      </li>
+      <li>
+        <strong>Telegram bot.</strong> You create your own bot and
+        paste its token into Qeepl. When an agent waits for you and
+        you are away, the bot sends you the waiting window&apos;s
+        name and its question, or a poll from a note, and your
+        reply comes back the same way. These messages pass through
+        Telegram under Telegram&apos;s terms. The bot&apos;s Map
+        button opens a page on map.qeepl.app, a server run by the
+        developer on Cloudflare: while it is open, your Mac sends it
+        the layout of your windows and small pictures of them. Only
+        the bot&apos;s owner can open it, and the pictures are
+        dropped after 10 minutes.
+      </li>
+      <li>
+        <strong>Shared notes.</strong> Share Note publishes a note as
+        a web page on your own Cloudflare account, with a token you
+        paste into Qeepl once. Anyone with the
+        link can read it while it is shared, and comments left on
+        the page come back into the note. Stop sharing to take the
+        page down.
+      </li>
+    </ul>
+    
+    <h2>This website</h2>
+    <ul>
+      <li>
+        The site is a set of static pages served by GitHub Pages.
+        Fonts and images are served from the site itself. There are
+        no advertising scripts.
+      </li>
+      <li>
+        <strong>Analytics, only if you accept.</strong> When you
+        click Accept in the cookie banner, the site loads Microsoft
+        Clarity to see how pages are used: clicks, scrolling and
+        mouse movement recorded as session replays and heatmaps, the
+        pages you open, your device and browser, and an approximate
+        location from your IP address. Clarity masks what you type.
+        It sets its own cookies, such as <code>_clck</code> (kept for
+        a year) and <code>_clsk</code> (kept for a day), to join page
+        views into one visit. Until you accept, Clarity does not load
+        and no cookies are set. To change your choice, use Cookie
+        settings at the bottom of any page; Decline erases
+        Clarity&apos;s cookies. Microsoft handles this data as
+        described in the
+        <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.
+      </li>
+      <li>
+        The Download button asks the GitHub API for the latest
+        release from your browser, then downloads the file from
+        GitHub.
+      </li>
+      <li>
+        GitHub, as the host, receives your IP address and browser
+        details with every request, as described in its own privacy
+        statement.
+      </li>
+    </ul>
+    
+    <h2>Your rights</h2>
+    <p>
+      Diagnostics and usage statistics are tied to a random install
+      ID, not to your name or email. If you are in the EU or UK you can ask what we hold
+      about your install and ask us to delete it: write to
+      <a href="mailto:empqwork@gmail.com">empqwork@gmail.com</a> and we will tell you
+      how to find your install ID. You can also complain to your
+      local data protection authority.
+    </p>
+    
+    <h2>Changes</h2>
+    <p>
+      When this policy changes, the date at the top of the page
+      changes with it.
+    </p>
+  </article>
+</main>
+<footer>
+  <canvas class="signature" aria-hidden="true"></canvas>
+  <div class="links wrap">
+    <div class="brand">
+      <a href="/#top">
+        <picture>
+          <source media="(max-width:1023px)" srcset="/media/home-24.png, /media/home-48.png 2x">
+          <img src="/media/home-30.png" srcset="/media/home-60.png 2x" width="30" height="30" alt="">
+        </picture>
+        Qeepl
+      </a>
+      <p>Agent terminals, one canvas.</p>
+    </div>
+    <nav aria-labelledby="product">
+      <h2 id="product">Product</h2>
+      <a href="https://qeepl.app/download/">Download</a>
+      <a href="https://qeepl.app/changelog/">Changelog</a>
+      <a href="https://github.com/halinskiy/qeepl-updates/releases">Releases</a>
+    </nav>
+    <nav aria-labelledby="developers">
+      <h2 id="developers">Developers</h2>
+      <a href="https://qeepl.app/docs/quick-start/">Quick start</a>
+      <a href="https://qeepl.app/docs/mcp/">MCP server</a>
+      <a href="https://qeepl.app/llms.txt">llms.txt</a>
+    </nav>
+    <nav aria-labelledby="company">
+      <h2 id="company">Company</h2>
+      <a href="https://halinskiy.github.io/3mpq-studio/">3mpq Studio <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a href="https://github.com/halinskiy/qeepl">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a href="mailto:empqwork@gmail.com">Contact</a>
+    </nav>
+  </div>
+  <div class="colophon wrap">
+    <p>&copy; 2026 3mpq Studio</p>
+    <nav aria-label="Legal">
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms</a>
+      <button type="button" class="cookie-settings" aria-controls="consent">Cookie settings</button>
+    </nav>
+  </div>
+</footer>
+<div id="consent" hidden role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-body">
+  <h2 id="consent-title">Help improve this site</h2>
+  <p id="consent-body">May we use Microsoft Clarity, which sets cookies, to see how people use this site? Decline and it never loads. The Mac app is unaffected either way.</p>
+  <a href="/privacy-policy/">Privacy Policy</a>
+  <div class="choices">
+    <button type="button" class="cta" value="accepted">Accept</button>
+    <button type="button" class="cta secondary" value="declined">Decline</button>
+  </div>
+</div>
+</body>
+</html>
