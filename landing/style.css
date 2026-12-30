@@ -128,11 +128,9 @@ h1,h2,.type-display{font:var(--type-display);letter-spacing:-.035em;text-wrap:ba
 .total{font-size:var(--number);line-height:1;letter-spacing:-.075em;font-weight:500;margin:32px 0 16px;font-variant-numeric:tabular-nums;overflow:hidden}
 .digits,.digits span,.digits i{display:block;height:1em;font-style:normal}
 .digits span{--roll:steps(var(--steps),end);transition:transform var(--count) var(--roll)}
-.unit,.show-all{display:flex;align-items:center;gap:16px}
+.unit{display:flex;align-items:center;gap:16px}
 .unit{gap:var(--gutter);justify-content:space-between;width:var(--four)}
-.show-all{width:var(--two);justify-content:center;background:var(--silver);border-radius:4px;padding:4px 8px;gap:4px}
-.show-all svg{width:16px;height:16px}
-.show-all:hover{background:var(--ink);color:var(--paper)}
+.show-all{width:var(--two)}
 .ledger{position:relative;border:1px dashed var(--paper-line);width:100%;line-height:1.4}
 .ledger-head,.ledger-foot{display:flex;justify-content:space-between;align-items:center;padding:24px;position:relative}
 .ledger-head{border-bottom:1px dashed var(--paper-line)}
@@ -318,7 +316,6 @@ aside p{margin:0 0 16px;color:var(--soft)}
  .unit{width:100%}
  .show-all{width:var(--six)}
  .ledger dd{gap:4px}
- .show-all{min-height:44px;padding-inline:12px}
  #overview{display:flex;flex-direction:column;gap:24px;background:none;padding:48px var(--margin)}
  .setup{padding:0;margin:0;width:100%}
  .setup p{margin-top:16px}
