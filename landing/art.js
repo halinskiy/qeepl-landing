@@ -2,7 +2,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const style=getComputedStyle(document.documentElement);
   const token=k=>style.getPropertyValue('--'+k).trim();
-  const fontFace=token('font'), ink=token('ink'), paper=token('paper'), night=token('night');
+  const fontFace=token('font'), ink=token('ink'), paper=token('paper');
   const tau=Math.PI*2, {sin,cos,sqrt,abs,min,max,floor,round}=Math;
   const clamp=v=>min(1,max(0,v));
   function smooth(v){const u=clamp(v);return u*u*(3-2*u)}
@@ -422,51 +422,6 @@
   new ResizeObserver(measure).observe(copy);
   dive.addEventListener('change',measure);
   addEventListener('scroll',()=>seekScene(),{passive:true});
-  const seams=[...document.querySelectorAll('.seam')];
-  seams.forEach((canvas,n)=>scene(canvas,({ctx:g,w,h})=>{
-    // Preserve the original random patterns at the demo and download.
-    const index=n===1?seams.length-1:n>1?n-1:n;
-    const half=canvas.classList.contains('half'), reversed=half||canvas.classList.contains('reverse');
-    const bg=half?ink:night;
-    const top=reversed?bg:paper,bottom=reversed?paper:bg;
-    const progression=reduced.matches?.5:clamp((innerHeight-canvas.getBoundingClientRect().top)/(innerHeight+h));
-    const cw=9,ch=14,mid=round(h/2/ch);
-    const words='  QEEPL   .    ZSH   /  CODEX     >_    CLAUDE CODE    .    TASKS    QEEPL   /   CANVAS     ./   TERMINAL     NOTES    ';
-    g.globalAlpha=1;g.fillStyle=top;g.fillRect(0,0,w,h);
-    g.font='400 12px '+fontFace;g.textBaseline='middle';g.textAlign='center';
-    for(let i=0;i<w/cw;i++){
-      const k=floor(i/6),jitter=rand(k,index),p=i*.064+index*2.48+progression*1.5;
-      const crest=mid+round((half?.65:1.25)*(sin(p)+.75*cos(p*1.9)+1.2*(jitter-.5)+.8*(rand(floor(i/2),index)-.5)));
-      const x=i*cw;
-      g.globalAlpha=1;g.fillStyle=bottom;g.fillRect(x,crest*ch,cw+1,h);
-      if(!n&&x<=w/2&&x+cw>w/2){
-        g.fillStyle=token('line');g.fillRect(floor(w/2),0,1,crest*ch);
-      }
-      for(let d=-6;d<=5;d++){
-        const y=(crest+d)*ch,dist=abs(d+.5);
-        if(y<0||y+ch>h)continue;
-        const inverted=dist<2&&rand(i+4,d)<.1;
-        let a=(d>=0)!==inverted;
-        if(inverted){g.globalAlpha=1;g.fillStyle=a?bottom:top;g.fillRect(x,y,cw,ch)}
-        const skip=rand(floor(i/3),d+12+index);
-        if(dist>1&&skip<(1-1.65/(dist+.8)))continue;
-        const c=words[(i+(d+7)*27+index*6)%words.length];
-        if(c===' '||rand(i,d)<(dist-.5)*.13)continue;
-        g.fillStyle=a?top:bottom;
-        g.globalAlpha=clamp(1.2-dist*.17)*(.5+.5*rand(i,d+5));
-        const baseline=y+7+(dist>2?(progression-.5)*dist*4:0);
-        if(x+cw<=w&&baseline>=9&&baseline<=h-9)g.fillText(c,x+cw/2,baseline,cw);
-      }
-    }
-    g.globalAlpha=1;
-  }));
-  let pending=false;
-  addEventListener('scroll',()=>{
-    if(pending||document.hidden||reduced.matches||!scenes.some(s=>!s.loop&&s.shown))return;
-    pending=true;requestAnimationFrame(()=>{
-      pending=false;for(const s of scenes)if(!s.loop&&s.shown)s.paint(s);
-    });
-  },{passive:true});
   animate();
   document.fonts.ready.then(()=>{width=0;typeset();for(const s of scenes)if(s.w&&s.h)s.paint(s)});
 })();

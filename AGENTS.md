@@ -7,14 +7,21 @@
 
 ## Новая главная (с 30.12.2026)
 
-Главная, `/privacy-policy/` и `/terms/` теперь статическая страница в `landing/` (новый дизайн: светлая основа,
-тёмные секции `#232323`, шрифты Geist и Geist Mono, шапка 4 «Menu», секция 4 перед подвалом). Исходник круга лежит
-у агента в scratchpad (`codex.noindex/landing-7/astra-3/site`), сюда кладётся готовая копия. Next.js по-прежнему
-собирает `/download/`, `/changelog/`, `/docs/*`, `/install/`, llms.txt, sitemap, иконки и og-image;
-`postbuild` (`scripts/overlay-landing.mjs`) кладёт `landing/` поверх `out/` и подставляет `{{version}}` из
-`content/release.json` в JSON-LD главной. Старые компоненты главной (`src/app/page.tsx`, секции) в сборке ещё
-есть, но их страницу перекрывает `landing/`. Согласие на cookie общее: `localStorage qeepl_consent`, Clarity
+Главная и страницы нового дизайна (`/changelog/`, `/download/`, `/install/`, `/docs/quick-start/`, `/docs/mcp/`,
+`/docs/features/`, `/privacy-policy/`, `/terms/`, 404) это статический сайт в `landing/`: светлая основа, тёмные
+секции `#232323`, шрифты Geist и Geist Mono, шапка 3 (варианты 1-5 только по `?header=N`), тёмный подвал.
+`landing/` теперь исходник, а не готовая копия: `partials/` (одна шапка, один подвал, холст), `render/`
+(страницы и метаданные из `content/`), `build.mjs`. Правки сайта делаются прямо здесь, это и есть прод.
+`postbuild` (`scripts/overlay-landing.mjs`) после `next build` собирает `landing/` с `content/` во временную папку
+и кладёт поверх `out/` (плюс копия 404 в `/404/`). Next.js по-прежнему собирает остальные `/docs/*`, llms.txt,
+sitemap, иконки и og-image. Быстрая проверка без Next: `node landing/build.mjs /tmp/q --content content`
+и `python3 -m http.server -d /tmp/q`. Согласие на cookie общее: `localStorage qeepl_consent`, Clarity
 `1011jrtspci` только после Accept.
+
+Холст «Try Qeepl» (`workspace.js`, `workspace.css`, `partials/workspace.html`): 63 окна-картинки 760x520 в сетке
+9x7 (шаг 764x524), в середине 15 живых окон, вокруг 48 спящих (`media/sleep/zNN.webp`, при выборе `zNN-awake`).
+Заметка «Release 1.5» раскрыта с вопросом до ответа; повторный клик по окну возвращает вид конца вступления (`home()`);
+картинка из запроса Mobile checkout открывается диалогом, вырастая из миниатюры; низ секции растворяется в фон.
 
 ## Стек
 

@@ -17,6 +17,18 @@
 .window.selected{cursor:grab}
 .window.moving{z-index:4;cursor:grabbing;box-shadow:0 16px 48px var(--shade)}
 .joint{position:absolute;border-radius:50%;pointer-events:none}
+.mac.ready .joint{pointer-events:auto;cursor:pointer}
+.window[data-id=board],.joint{transition:translate .32s cubic-bezier(.2,.7,.2,1),filter .32s}
+.world.undocked [data-id=board]{translate:28px 0}
+.world.undocked .joint{translate:14px 0;filter:grayscale(1) brightness(.55)}
+.viewport.hot,.viewport.hot .window{cursor:pointer}
+.poll button{cursor:pointer}
+.ws-picture{inset:0;margin:auto;width:fit-content;height:fit-content;padding:0;border:0;background:none;box-shadow:none;max-width:none;max-height:none;overflow:visible}
+.ws-picture::backdrop{background:rgb(0 0 0/.78);opacity:0;transition:opacity .38s}
+.ws-picture.shown::backdrop{opacity:1;transition-duration:.48s}
+.ws-picture img{display:block;height:min(88vh,1266px);width:auto;border-radius:24px;cursor:zoom-out;transform-origin:0 0}
+/* The wall of windows fades into the next section as the canvas scrolls away. */
+#how-it-works::after{content:"";position:absolute;inset:auto 0 0;height:clamp(96px,24svh,192px);background:linear-gradient(transparent,var(--night));pointer-events:none;z-index:3}
 .opening{touch-action:pan-y}
 .skip{display:flex;gap:8px;align-items:center;justify-content:center;width:var(--two);padding-inline:0}
 @media(max-width:1199px){.skip{width:var(--four)}}

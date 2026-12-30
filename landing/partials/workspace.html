@@ -1,0 +1,31 @@
+<section id="how-it-works" aria-label="Try Qeepl">
+  <div class="pin mac" id="sandbox">
+    <noscript><img src="media/demo-poster.webp" alt="Agent terminals on the Qeepl canvas"><a href="media/demo.mp4">Play the demo</a></noscript>
+    <h2 class="sr">Check the cart total.</h2>
+    <div class="viewport" role="group" aria-label="Recorded Qeepl session" aria-describedby="help">
+      <button class="question" data-action="ask" aria-keyshortcuts="Q">Question</button>
+      <div class="world">
+        <button type="button" class="window" data-id="main" aria-label="Cart total. Claude Code is waiting"><img src="media/main.webp" alt="Check the cart total. All six tests pass. Should I commit on main or on a new branch?" width="760" height="520" draggable="false"></button>
+        <button type="button" class="window" data-id="board" aria-label="Commit release 1.5. Where should I commit the changes?"><img src="media/board-open.webp" alt="Commit release 1.5. Where should I commit the changes?" width="760" height="520" draggable="false"></button>
+        <button type="button" class="window" data-id="shell" aria-label="Open the demo terminal"><img src="media/help.webp" alt="shop. Type help for commands" width="760" height="520" draggable="false"></button>
+        <img class="joint" src="media/joint.webp" width="36" height="36" alt="" draggable="false">
+      </div>
+    </div>
+    <div class="opening">
+      <canvas id="scatter" aria-hidden="true"></canvas>
+      <a class="skip" href="#sandbox">Skip to canvas <svg><use href="#down"/></svg></a>
+    </div>
+    <div class="poll" hidden role="group" aria-label="Commit release 1.5">
+      <img src="media/poll.webp" alt="Commit release 1.5" width="880" height="370">
+      <button aria-label="1. Commit on main"></button>
+      <button aria-label="2. Commit on a new branch"></button>
+      <button aria-label="3. Don't commit yet"></button>
+      <button aria-label="Dismiss question"></button>
+    </div>
+    <form autocomplete="off" class="shell" hidden>
+      <label><input maxlength="48" type="text" id="command" autocapitalize="off" spellcheck="false" placeholder="Type help" aria-label="Demo terminal command"></label>
+    </form>
+    <div class="sr" id="help">Recorded session. Drag to pan, click a window to zoom or press 1, 2 or 3 to answer.</div>
+    <div role="status" class="sr"></div>
+  </div>
+</section>

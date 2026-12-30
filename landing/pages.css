@@ -1,0 +1,110 @@
+/* Documents use the same reading column and index as Privacy.
+   Install and 404 have no index and sit in the middle of the grid. */
+.standalone {
+  display:grid;
+  grid-template-columns:var(--tracks);
+  column-gap:var(--gutter);
+  padding-block:144px var(--footer-gap);
+  overflow-wrap:anywhere;
+}
+.reading-column { grid-column:4/10; min-width:0 }
+.reader header .reader-intro p { color:var(--ink) }
+.reader-intro { margin-top:32px }
+.keyboard .reader .contents a:focus-visible { outline:1px solid currentColor; outline-offset:-1px }
+.reader :where(ul,ol,figure,h3) { margin:0 }
+.reader :is(ul,ol) { padding:0; margin-bottom:0 }
+.reader ul { list-style:square }
+.reader li::marker { color:var(--soft); font:var(--type-mono) }
+.reader article section+section, .installer section { margin-top:48px }
+.reader section>*+*, .standalone li+li, .standalone h1+p { margin-top:16px }
+.reader-sub, .reader time, .reader th { color:var(--soft) }
+.reader :is(header,.reading-column) a:not(.cta) { text-decoration:underline }
+.reader :is(header,.reading-column) a:not(.cta):hover { color:var(--soft) }
+
+.reader-actions { display:grid; grid-template-columns:var(--three) 1fr; gap:var(--gutter); margin-top:32px }
+.reader pre {
+  padding:24px;
+  white-space:pre-wrap;
+  background:var(--night);
+  color:var(--paper);
+}
+.reader pre code { font:inherit }
+.reader pre ::selection { color:var(--ink); background:var(--paper) }
+.reader figure img { display:block; width:100%; height:auto }
+.reader table { width:100%; border-spacing:0; text-align:left; border-top:1px solid var(--line) }
+.reader tr { display:grid; grid-template-columns:var(--two) 1fr; gap:var(--gutter); border-bottom:1px solid var(--line) }
+.reader :is(th,td) { padding:16px 0; font-weight:inherit }
+
+.reader .release { padding-top:24px; margin-top:24px; border-top:1px solid var(--line) }
+.reader .release h3 {
+  display:flex;
+  justify-content:space-between;
+  gap:var(--gutter);
+  font:var(--type-mono);
+  letter-spacing:0;
+  margin:0 0 16px;
+  scroll-margin-top:112px;
+}
+.reader .release h3 a { width:var(--two); text-decoration:none }
+.reader .release h3 a:hover { text-decoration:underline }
+.reader .release time { width:var(--three); text-align:right }
+
+.reader .install-steps { margin-block:40px }
+.installer .manual-link { margin-top:8px }
+.installer .cta { width:var(--three) }
+.installer-links { float:right; margin-top:40px }
+.installer .back-home { position:sticky; bottom:16px; margin-top:40px }
+#whats-new h3 { margin-top:24px }
+.missing .error-code { display:block; width:var(--two); height:auto; fill:var(--ink); stroke:none; margin-bottom:40px }
+.missing .cta { margin-top:32px; width:var(--two) }
+
+@media (min-width:1800px) {
+  .reader-actions { grid-template-columns:var(--two) 1fr }
+  .reading-column { grid-column:5/9 }
+  .installer .cta { width:var(--two) }
+  .reader .release time { width:var(--two) }
+}
+@media (max-width:1319px) {
+  .reading-column { grid-column:3/11 }
+  .installer .cta { width:var(--four) }
+  .missing :is(.cta,.error-code) { width:var(--three) }
+}
+@media (max-width:1099px) {
+  .reader-actions { grid-template-columns:var(--four) 1fr }
+  .reader tr { grid-template-columns:var(--three) 1fr }
+}
+@media (max-width:900px) {
+  .reading-column { grid-column:2/12 }
+  .installer .cta { width:calc(5 * var(--pitch) - var(--gutter)) }
+  .reader-actions { grid-template-columns:calc(5 * var(--pitch) - var(--gutter)) 1fr }
+  .reader .months {
+    display:grid;
+    grid-area:2/2/3/12;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:var(--gutter);
+    position:static;
+    max-height:none;
+    margin-block:-16px;
+  }
+  .reader .months+article { grid-row:3 }
+  .reader .months a { text-decoration:underline }
+}
+@media (max-width:760px) {
+  .standalone { padding-top:112px }
+  .reading-column, .reader .months { grid-column:1/-1 }
+  .reader article section+section, .installer section { margin-top:40px }
+  .reader-actions { grid-template-columns:1fr; gap:8px; margin-top:24px }
+  .standalone .cta { width:100% }
+  .installer-links { float:none }
+  .installer .back-home { margin-top:16px }
+  .reader tr { grid-template-columns:var(--four) 1fr }
+  .reader pre { padding:16px }
+  .reader :is(ul,ol) { padding-left:var(--pitch) }
+  .reader .release h3 { scroll-margin-top:96px }
+  .reader .release h3 a { width:var(--four) }
+  .reader .release time { width:calc(8 * var(--pitch) - var(--gutter)) }
+  .missing .error-code { width:var(--six); margin-bottom:32px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .reader .cta:active, .reader .cta:hover svg { transform:none }
+}

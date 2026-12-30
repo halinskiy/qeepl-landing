@@ -1,28 +1,5 @@
 (() => {
   const root=document.documentElement,end=document.getElementById('end');
-  const keys=end.querySelector('#keys');
-  const modifier=keys.querySelector('svg');
-  const actions=[...end.querySelectorAll('[data-keys]')];
-  for(const button of actions)button.onclick=()=>{
-    for(const other of actions)other.setAttribute('aria-pressed',other===button);
-    keys.replaceChildren(...button.dataset.keys.split(' ').map(name=>{
-      const key=document.createElement('kbd');
-      key.textContent=name;
-      if(name.length>1){
-        const mark=modifier.cloneNode(true);
-        mark.firstElementChild.setAttribute('href','#'+name);
-        key.prepend(mark);
-      }
-      return key;
-    }));
-    keys.classList.add('changed');
-  };
-
-  // Rotate the actual stills in DOM order, including the spoken description.
-  const sequence=end.querySelector('#sequence');
-  end.querySelector('.next').onclick=()=>sequence.append(sequence.firstElementChild);
-  end.querySelector('.back').onclick=()=>sequence.prepend(sequence.lastElementChild);
-
   // A padlock typeset with characters from the page's transition.
   const canvas=end.querySelector('.lock');
   function lock(){
@@ -49,42 +26,4 @@
   new ResizeObserver(lock).observe(canvas);
   document.fonts.ready.then(lock);
 
-  if(!root.classList.contains('comparing'))return;
-  const controls=[];
-  function picker(container){
-    const box=document.createElement('div');
-    box.className='compare';
-    for(const key of ['header','end']){
-      const select=document.createElement('select');
-      select.name=key;
-      const name=key==='header'?'Header':'End';
-      select.setAttribute('aria-label',name+' variant');
-      select.title='Choose '+key+' variant';
-      const compact=matchMedia('(max-width: 1299px)');
-      function describe(){
-        for(const option of select.options)option.text=(compact.matches?name[0]:name)+' '+option.value;
-      }
-      for(let i=1;i<=5;i++)select.add(new Option('',i));
-      compact.addEventListener('change',describe);
-      describe();
-      select.value=root.dataset[key];
-      select.onchange=()=>{
-        root.dataset[key]=select.value;
-        for(const other of controls)if(other.name===key)other.value=select.value;
-        const url=new URL(location.href);
-        url.searchParams.set(key,select.value);
-        history.replaceState(null,'',url);
-        document.dispatchEvent(new Event('layoutchange'));
-        const toEnd=key==='end';
-        const target=controls.find(el=>el.name===key&&end.contains(el)===toEnd);
-        target.focus({preventScroll:true});
-        scrollTo({top:toEnd?end.offsetTop-Math.max(96,(innerHeight-end.offsetHeight)/2):0,behavior:'instant'});
-      };
-      controls.push(select);
-      box.append(select);
-    }
-    container.append(box);
-  }
-  picker(document.body);
-  picker(end);
 })();

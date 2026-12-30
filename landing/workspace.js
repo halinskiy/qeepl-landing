@@ -7,7 +7,7 @@
     reduce=matchMedia('(prefers-reduced-motion:reduce)'),style=getComputedStyle(document.documentElement);
   const questionLabel=ask.textContent;
   const css=k=>style.getPropertyValue('--'+k).trim();
-  const nodes=new Map(), image=k=>'media/'+k+'.webp';
+  const nodes=new Map(), image=k=>'media/'+(/^z\d/.test(k)?'sleep/':'')+k+'.webp';
   const {min,max,round,hypot,abs}=Math;
   const clamp=(v,l=0,h=1)=>max(l,min(h,v)),lerp=(a,b,t)=>a+(b-a)*t;
   function ease(v,a,b){const t=clamp((v-a)/(b-a));return t*t*(3-2*t)}
@@ -65,11 +65,59 @@
   tile('labels',0,2,'Shipping labels, asleep');
   tile('images',-2,1,'Product photos');
   tile('stores',2,-1,'Store pickup');
+  // Rendered by Qeepl's own views (real-render kit): asleep at 1x, awake at 2x.
+  const asleep=[["z00",-4,-3,"wishlist"],["z01",-3,-3,"reviews"],["z02",-2,-3,"prices, Codex"],["z03",-1,-3,"gift-cards"],["z04",0,-3,"shop · git"],["z05",1,-3,"search-index"],["z06",2,-3,"invoices"],["z07",3,-3,"newsletter"],["z08",4,-3,"payments"],["z09",-4,-2,"tax-eu, Codex"],["z10",-3,-2,"sitemap"],["z11",-2,-2,"shop · lint"],["z12",-1,-2,"admin"],["z13",1,-2,"auth"],["z14",2,-2,"webhooks"],["z15",3,-2,"banner"],["z16",4,-2,"returns-api, Codex"],["z17",-4,-1,"currency"],["z18",-3,-1,"shop · deploy"],["z19",-2,-1,"sizes"],["z20",3,-1,"stock-alerts"],["z21",4,-1,"image-cdn"],["z22",-4,0,"cache"],["z23",-3,0,"rate-limit, Codex"],["z24",3,0,"i18n"],["z25",4,0,"logs"],["z26",-4,1,"a11y"],["z27",-3,1,"history"],["z28",2,1,"seo"],["z29",3,1,"migrations"],["z30",4,1,"analytics, Codex"],["z31",-4,2,"backups"],["z32",-3,2,"db"],["z33",-2,2,"errors"],["z34",-1,2,"onboarding"],["z35",1,2,"bundles"],["z36",2,2,"subscriptions"],["z37",3,2,"warehouse, Codex"],["z38",4,2,"loyalty"],["z39",-4,3,"load-test"],["z40",-3,3,"zones"],["z41",-2,3,"feed"],["z42",-1,3,"support"],["z43",0,3,"chat"],["z44",1,3,"coupons-api, Codex"],["z45",2,3,"docs"],["z46",3,3,"shop · tests"],["z47",4,3,"changelog"]];
+  for(const [key,col,row,label] of asleep){const w=tile(key,col,row,label+', asleep');w.el.tabIndex=-1}
+  const grid={c0:-4,c1:4,r0:-3,r1:3};
   function connect(){
     joint.hidden=board.c!==main.c+1||board.r!==main.r;
     joint.style.left=main.c*764+744+'px';joint.style.top=main.r*524+242+'px';
   }
   connect();
+  // The picture pasted into the Mobile checkout prompt. Appended last: $('dialog') stays the video.
+  const picture=document.createElement('dialog');
+  picture.className='ws-picture';
+  picture.innerHTML='<img src="media/ws/checkout-mobile.webp" width="1170" height="2532" loading="lazy" alt="Mobile checkout. The Place order button sits against the bottom edge.">';
+  const photo=picture.firstElementChild;
+  picture.onclick=()=>hidePicture();
+  picture.oncancel=e=>{e.preventDefault();hidePicture()};
+  document.body.append(picture);
+  // The thumbnail under the prompt in window points; it shows the middle of the picture.
+  const thumb=[20,56,142,143];
+  let trip=null;
+  function thumbFrame(){
+    const b=nodes.get('checkout').el.getBoundingClientRect(),k=b.width/760,end=picture.getBoundingClientRect();
+    const s=thumb[2]*k/end.width,crop=(end.height-thumb[3]*k/s)/2;
+    return {transform:'translate('+(b.left+thumb[0]*k-end.left)+'px,'+(b.top+thumb[1]*k-end.top-crop*s)+'px) scale('+s+')',
+      clipPath:'inset('+crop+'px 0 round '+5*k/s+'px)'};
+  }
+  function showPicture(){
+    if(picture.open)return;
+    viewport.classList.remove('hot');picture.showModal();
+    say('The picture pasted into the prompt. Click it to close.');
+    if(still()){picture.classList.add('shown');return}
+    trip=photo.animate([thumbFrame(),{transform:'none',clipPath:'inset(0 0 round 24px)'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>picture.classList.add('shown')));
+  }
+  function hidePicture(){
+    if(!picture.open||picture.classList.contains('leaving'))return;
+    picture.classList.add('leaving');picture.classList.remove('shown');
+    const done=()=>{trip&&trip.cancel();trip=null;picture.classList.remove('leaving');picture.close()};
+    if(still())return done();
+    const now=getComputedStyle(photo),from={transform:now.transform,clipPath:now.clipPath};
+    trip&&trip.cancel();
+    trip=photo.animate([from,thumbFrame()],{duration:380,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'});
+    trip.onfinish=done;
+  }
+  // Hot areas in window points (760 x 520): the [Image #1] chip and the thumbnail under the prompt.
+  const pictureHot=[[14,16,92,24],[18,54,146,148]];
+  const local=(win,e)=>{const b=win.el.getBoundingClientRect();return [(e.clientX-b.left)/b.width*760,(e.clientY-b.top)/b.height*520]};
+  const inside=([x,y],list)=>list.some(([l,t,w,h])=>x>=l&&x<=l+w&&y>=t&&y<=t+h);
+  let undocked=false;
+  function dock(off,quiet){
+    undocked=off;world.classList.toggle('undocked',off);
+    if(!quiet)say(off?'Undocked. The note no longer follows Cart total. Click the link to dock it again.':'Docked. The note follows Cart total again.');
+  }
   const field=$('#scatter'),g=field.getContext('2d'),dust=[];
   const text='QEEPL   >_ $  CHECK  THE  CART   TOTAL    ? ./  # % @  01   = + ';
   for(let i=0;i<620;i++){
@@ -98,8 +146,10 @@
   function move(to,smooth=true){
     cancelAnimationFrame(travel);
     manual=true;viewport.classList.add('manual');
-    to.x=clamp(to.x,-1340,2100);to.y=clamp(to.y,-850,1370);
-    to.z=clamp(to.z,min(.15,fit,fitAll().z),2.2);
+    to.z=clamp(to.z,min(fit,cover()),2.2);
+    const hw=W/2/to.z,hh=H/2/to.z,x0=grid.c0*764,x1=grid.c1*764+760,y0=grid.r0*524,y1=grid.r1*524+520;
+    to.x=x1-x0>2*hw?clamp(to.x,x0+hw,x1-hw):(x0+x1)/2;
+    to.y=y1-y0>2*hh?clamp(to.y,y0+hh,y1-hh):(y0+y1)/2;
     if(!smooth||still()){cam=to;render(to);return}
     const from=cam,start=performance.now(),duration=parseFloat(css('glide'));
     const update=now=>{
@@ -110,10 +160,11 @@
     };
     travel=requestAnimationFrame(update);
   }
-  function fitAll(){
-    const a=[...nodes.values()],xs=a.map(n=>n.c),ys=a.map(n=>n.r);
-    const x=(min(...xs)+max(...xs))*382+380,y=(min(...ys)+max(...ys))*262+260;
-    return {x,y,z:min((W-32)/((max(...xs)-min(...xs)+1)*764),(H-144)/((max(...ys)-min(...ys)+1)*524))};
+  // The wall of windows always covers the viewport, so no empty canvas shows around it.
+  const cover=()=>max(W/((grid.c1-grid.c0+1)*764-4),H/((grid.r1-grid.r0+1)*524-4));
+  // The view where the scroll intro ends: Cart total among its neighbours.
+  function home(){
+    return {x:min(380,max(310/3,(W/2-16)/fit)),y:260,z:fit};
   }
   function focusAt(key){
     const win=nodes.get(key);
@@ -135,7 +186,7 @@
     form.style.left=shell.c*764+61+'px';
     form.style.top=shell.r*524+rows[key]-16+'px';
   }
-  const sleepers=['catalog','search','refunds','labels'];
+  const sleepers=['catalog','search','refunds','labels',...asleep.map(a=>a[0])];
   let expanded=0;
   // Hit areas come from the renderer's hot.steps rectangles in all three states.
   const stepY=[[155,317],[52,317],[-Infinity,178]];
@@ -159,11 +210,6 @@
     // AskDeck belongs to the canvas corner. In the note itself the poll
     // is part of the first task, including the selected option.
     poll.hidden=!!choice||key!=='main';
-    if(!choice){
-      const open=key==='board';
-      swap(board,open?'board-open':'board-closed',open
-        ? 'Commit release 1.5. Where should I commit the changes?' : 'Commit release 1.5');
-    }
     ask.setAttribute('aria-pressed',String(key==='board'));
 
   }
@@ -206,18 +252,18 @@
     clearTimeout(timer);choice=0;busy=false;clearTimeout(otherTimer);otherTimer=null;otherDone=false;playback();
     swap(nodes.get('coupon'),'coupon','Discount codes');
     for(const win of nodes.values())place(win,win.col,win.row);
-    connect();select('');input.value='';
-    swap(main,'main','Cart total. Claude Code is waiting');swap(board,'board-closed','Commit release 1.5');
+    connect();dock(false,true);if(picture.open){trip&&trip.cancel();picture.classList.remove('shown','leaving');picture.close()}select('');input.value='';
+    swap(main,'main','Cart total. Claude Code is waiting');swap(board,'board-open','Commit release 1.5. Where should I commit the changes?');
     swap(shell,'help','Open the demo terminal');ask.textContent=questionLabel;poll.hidden=true;
     defaultHelp();manual=false;cancelAnimationFrame(travel);viewport.classList.remove('manual');sync();
   }
   function zoom(factor,x=W/2,y=H/2,smooth=true){
-    const z=clamp(cam.z*factor,min(.15,fit,fitAll().z),2.2),d=1/cam.z-1/z;
+    const z=clamp(cam.z*factor,min(fit,cover()),2.2),d=1/cam.z-1/z;
     move({z,x:cam.x+(x-W/2)*d,y:cam.y+(y-H/2)*d},smooth);
   }
   ask.onclick=()=>focus(choice?'main':'board');
   function overview(){
-    select('');defaultHelp();move(fitAll());viewport.classList.remove('manual')
+    select('');defaultHelp();move(home());viewport.classList.remove('manual')
   }
   [...poll.children].slice(1).forEach((el,i)=>el.onclick=()=>{if(i===3){poll.hidden=true;defaultHelp()}else answer(i+1)});
   form.onsubmit=e=>{
@@ -235,6 +281,7 @@
     const d=dpr=devicePixelRatio;
     field.width=round(W*d);field.height=round(H*d);g.setTransform(d,0,0,d,0,0);
     fit=compact()?min(W/1550,(H-160)/2150):min(W/2730,H/1810);
+    fit=max(fit,cover());
     if(active&&manual){if(selected)cam=focusAt(selected);render(cam)}
     sync();
   }
@@ -309,9 +356,20 @@
     }
     const el=e.target.closest('.window'),win=el&&nodes.get(el.dataset.id);
     const moving=el&&((e.clientY-el.getBoundingClientRect().top)<max(12,cam.z*34));
-    drag={x:e.clientX,y:e.clientY,start:cam,win,moving,shifted:false};
+    drag={x:e.clientX,y:e.clientY,start:cam,win,moving,shifted:false,target:e.target};
   };
+  function hotAt(e){
+    if(!active)return false;
+    const el=e.target.closest&&e.target.closest('.window'),win=el&&nodes.get(el.dataset.id);
+    if(!win||selected!==win.key)return false;
+    const p=local(win,e);
+    if(win===board&&!choice){const x=p[0]/760,i=Math.floor((p[1]/520-.368)/.108);return x>.042&&x<.958&&i>=0&&i<3}
+    if(win===main&&!choice)return p[0]<166&&stepY[expanded].some(mid=>abs(mid-p[1])<16);
+    if(win.key==='checkout')return inside(p,pictureHot);
+    return false;
+  }
   viewport.onpointermove=e=>{
+    if(!fingers.size)viewport.classList.toggle('hot',hotAt(e));
     if(!fingers.has(e.pointerId))return;
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(fingers.size>=2){
@@ -332,11 +390,12 @@
     if(!fingers.delete(e.pointerId))return;
     viewport.classList.remove('held');
     if(!drag)return;
-    const {win,start,x,y,moving,shifted}=drag;drag=null;
+    const {win,start,x,y,moving,shifted,target}=drag;drag=null;
+    if(!shifted&&e.type==='pointerup'&&target===joint){dock(!undocked);return}
     if(win&&shifted&&moving){
       win.el.classList.remove('moving');
       const c=round((e.clientX-x)/(764*start.z)),r=round((e.clientY-y)/(524*start.z));
-      if(e.type==='pointerup')relocate(win,clamp(win.c+c,-2,2),clamp(win.r+r,-2,2));
+      if(e.type==='pointerup')relocate(win,clamp(win.c+c,grid.c0,grid.c1),clamp(win.r+r,grid.r0,grid.r1));
       else{place(win,win.c,win.r);connect()}
     }else if(!win&&!shifted&&e.type==='pointerup')overview();
     else if(win&&!shifted&&e.type==='pointerup'){
@@ -350,6 +409,7 @@
         const n=stepY[expanded].findIndex(mid=>abs(mid-y)<16)+1;
         if(n&&(e.clientX-box.x)/start.z<166){expand(n===expanded?0:n);return}
       }
+      if(win.key==='checkout'&&selected==='checkout'&&inside(local(win,e),pictureHot)){showPicture();return}
       if(selected===win.key){overview();return}
       if(sleepers.includes(win.key)&&selected!==win.key&&e.pointerType!=='touch'){say('Asleep. Right-click it to wake it.');return}
       focus(win.key);
@@ -366,7 +426,7 @@
     e.preventDefault();zoom(Math.exp(-e.deltaY*.006),e.clientX,e.clientY-pin.getBoundingClientRect().top,false);
   },{passive:false});
   addEventListener('keydown',e=>{
-    if(!active||!shown||$('dialog').open||e.metaKey||e.altKey||e.ctrlKey)return;
+    if(!active||!shown||$('dialog').open||picture.open||e.metaKey||e.altKey||e.ctrlKey)return;
     const box=pin.getBoundingClientRect();
     if(box.bottom<H*.74||box.top>H*.25)return;
     if(e.key==='Escape'){input.blur();overview();return}
@@ -380,8 +440,8 @@
     const win=nodes.get(e.target.dataset?.id);
     if(win&&e.key.startsWith('Arrow')){
       e.preventDefault();
-      relocate(win,clamp(win.c+(e.key==='ArrowRight')-(e.key==='ArrowLeft'),-2,2),
-        clamp(win.r+(e.key==='ArrowDown')-(e.key==='ArrowUp'),-2,2));
+      relocate(win,clamp(win.c+(e.key==='ArrowRight')-(e.key==='ArrowLeft'),grid.c0,grid.c1),
+        clamp(win.r+(e.key==='ArrowDown')-(e.key==='ArrowUp'),grid.r0,grid.r1));
       move(focusAt(win.key));
     }
   });

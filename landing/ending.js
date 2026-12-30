@@ -10,17 +10,16 @@
     return {w,h,g};
   }
   const foot=document.querySelector('footer'),canvas=foot.querySelector('.signature');
-  const dark=foot.classList.contains('dark'),pulses=[];
+  const pulses=[];
   const dialog=document.querySelector('dialog'),media=matchMedia('(prefers-reduced-motion:reduce)');
-  let w,h,g,visible=false,dirty=true,raf,last=0,seconds=0,targetX=.5,targetY=.5,x=.5,y=.5,over=0,force=0;
+  let w,h,g,visible=false,raf,last=0,seconds=0,targetX=.5,targetY=.5,x=.5,y=.5,over=0,force=0;
   // A continuous two-sided typeset strip. Two passes separate the back
   // and front of the loop at the crossing, with no layers over the links.
   const strip=document.createElement('canvas');
   function ribbonType(){
     const c=strip.getContext('2d');
-    // Invert the strip and its depth shading only on the home page.
-    strip.width=640;strip.height=176;c.fillStyle=dark?paper:ink;c.fillRect(0,0,640,176);
-    c.fillStyle=dark?ink:paper;c.textAlign='left';c.textBaseline='alphabetic';
+    strip.width=640;strip.height=176;c.fillStyle=paper;c.fillRect(0,0,640,176);
+    c.fillStyle=ink;c.textAlign='left';c.textBaseline='alphabetic';
     c.font='500 148px '+face;c.letterSpacing='-8px';
     c.fillText('Qeepl',14,126);
     for(let j=0;j<14;j++)for(let i=0;i<25;i++){
@@ -32,7 +31,7 @@
     // Match the original 1512 x 544.32 stage at every size.
     const rx=.442*w, ry=rx*(.29*.36/.442), band=rx*(.263*.36/.442);
     const shift=(x-.5)*.21*force+.052*sin(t*.63),bend=.08*cos(t*.77)+(y-.5)*.25*force;
-    const width=2*rx,back=dark?ink:paper;
+    const width=2*rx,back=ink;
     while(pulses.length&&t-pulses[0].time>1.45)pulses.shift();
     g.save();g.translate(w/2,h/2);
     for(let layer=0;layer<2;layer++){
@@ -61,12 +60,7 @@
   }
   function draw(now){
     raf=0;
-    if(!visible||document.hidden||dialog?.open)return;
-    if(dirty){
-      ({w,h,g}=fit(canvas));if(!w||!h)return;
-      ribbonType();
-      dirty=false;
-    }
+    if(!visible||document.hidden||dialog?.open||!w||!h)return;
     const dt=last?min(.07,(now-last)/1000):0;
     last=now;
     const follow=1-exp(-9*dt);
@@ -79,12 +73,17 @@
     if(!visible||document.hidden||dialog?.open){cancelAnimationFrame(raf);raf=last=0;return}
     if(!raf)raf=requestAnimationFrame(draw);
   }
-  function resize(){dirty=true;wake()}
+  function resize(){
+    // Give a background tab and full-page snapshots a static first frame.
+    ({w,h,g}=fit(canvas));
+    if(!w||!h)return;
+    ribbonType();loop(seconds);wake();
+  }
   foot.addEventListener('pointermove',e=>{
     const b=canvas.getBoundingClientRect();
     targetX=clamp((e.clientX-b.left)/b.width);targetY=clamp((e.clientY-b.top)/b.height);over=1;
   });
-  if(dark)canvas.addEventListener('click',event=>{
+  canvas.addEventListener('click',event=>{
     if(media.matches)return;
     const box=canvas.getBoundingClientRect();
     pulses.push({x:((event.clientX-box.left)/box.width-.5)/.442,time:seconds});

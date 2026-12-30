@@ -7,23 +7,40 @@
     if(e.key==='Tab'||e.key==='Enter'||e.key.startsWith('Arrow'))keyboard(true);
   },true);
   addEventListener('pointerdown',()=>keyboard(false),true);
-  addEventListener('mousedown',()=>keyboard(false),true);
-  const label=toggleMenu.querySelector('span');
-  let active;
-  function caption(){
-    if(!label)return;
-    label.textContent=menu.classList.contains('expanded')?'Close':active?.textContent.trim()||'Menu';
-    toggleMenu.setAttribute('aria-label',menu.classList.contains('expanded')?'Close menu':
-      active?'Menu, current section '+label.textContent:'Menu');
-  }
+  menu.addEventListener('pointermove',()=>keyboard(false));
+  const root=document.documentElement,links=menu.querySelector('#destinations');
+  const url=new URL(location.href);
+  const choice=url.searchParams.get('header');
+  root.dataset.header=/^[1-5]$/.test(choice)?choice:'3';
+  links.inert=true;
   function expandMenu(open){
     if(menu.classList.contains('expanded')===open)return;
     toggleMenu.setAttribute('aria-expanded',open);
+    toggleMenu.setAttribute('aria-label',open?'Close menu':'Menu');
     menu.classList.toggle('expanded',open);
-    caption();
+    links.inert=!open;
   }
+  // One control, only on explicit preview URLs. Do not alter the scroll position.
+  if(url.searchParams.has('header')){
+    const picker=document.createElement('div'),select=document.createElement('select');
+    picker.className='compare';
+    select.name='header';
+    select.setAttribute('aria-label','Header variant');
+    for(let i=1;i<=5;i++)select.add(new Option('Header '+i,i));
+    select.value=root.dataset.header;
+    select.onchange=()=>{
+      const next=new URL(location.href);
+      root.dataset.header=select.value;
+      next.searchParams.set('header',select.value);
+      history.replaceState(null,'',next);
+      expandMenu(false);
+    };
+    picker.append(select);
+    document.body.append(picker);
+  }
+  document.addEventListener('layoutchange',()=>expandMenu(false));
   toggleMenu.onclick=()=>expandMenu(!menu.classList.contains('expanded'));
-  menu.addEventListener('click',e=>{if(e.target.closest('a'))expandMenu(false)});
+  menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))expandMenu(false)});
   document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))expandMenu(false)});
   document.addEventListener('focusin',e=>{if(!menu.contains(e.target))expandMenu(false)});
   document.addEventListener('keydown',e=>{
@@ -58,7 +75,8 @@
     if(heading.closest('[inert]'))document.addEventListener('scrollend',focus,{once:true});
     else focus();
   }
-  document.addEventListener('click',e=>{
+  const app=document.querySelector('#how-it-works');
+  if(app)document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#"]');
     if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     const target=destination(a.hash);
@@ -66,47 +84,18 @@
     e.preventDefault();
     visit(target,e.detail===0);
   });
-  const app=document.querySelector('#how-it-works');
   if(app){
-    const ending=document.querySelector('.dive'),foot=document.querySelector('footer');
+    const ending=document.querySelector('.dive');
     const sections=[...menu.querySelectorAll('#destinations a[href^="#"]')].map(a=>[a,destination(a.hash)]);
     // The pinned canvas is a full-screen scene. Fade out before it reaches
     // the bar and restore the bar as its bottom passes the same strip.
-    const root=document.documentElement;
-    let lastY=scrollY,drift=0,reveal;
-    function restore(){
-      clearTimeout(reveal);
-      bar.classList.remove('away');
-    }
-    function scrollBar(){
-      const dy=scrollY-lastY;
-      lastY=scrollY;
-      if(root.dataset.header!=='2')return;
-      if(scrollY<=144||dy<0||menu.matches(':focus-within,.expanded')||reduced.matches){
-        drift=0;restore();return;
-      }
-      drift+=dy;
-      if(drift<60)return;
-      bar.classList.add('away');
-      clearTimeout(reveal);
-      reveal=setTimeout(()=>{restore();drift=0},320);
-    }
-    bar.addEventListener('focusin',restore);
-    bar.addEventListener('pointerenter',restore);
-    addEventListener('scroll',scrollBar,{passive:true});
-    document.addEventListener('layoutchange',()=>{
-      expandMenu(false);restore();drift=0;caption();current();
-    });
+    let active;
     function current(){
       const scene=app.getBoundingClientRect();
       const onCanvas=scene.top<innerHeight*.2&&scene.bottom>Math.max(innerHeight*.1,bar.offsetHeight+1);
-      // Leave the moving ribbon and the legal links clear of the dock.
-      const bottomDock=root.dataset.header==='5'&&innerWidth>=1024;
-      const atFoot=foot.getBoundingClientRect().top<(bottomDock?innerHeight-48:bar.offsetHeight);
-      const hidden=onCanvas||atFoot;
-      if(bar.inert!==hidden){
-        bar.inert=hidden;
-        if(hidden)expandMenu(false);
+      if(bar.inert!==onCanvas){
+        bar.inert=onCanvas;
+        if(onCanvas)expandMenu(false);
       }
       const anchor=innerHeight*.45;
       let match;
@@ -115,7 +104,7 @@
       if(match!==active){
         active?.removeAttribute('aria-current');
         match?.setAttribute('aria-current','location');
-        active=match;caption();
+        active=match;
       }
     }
     current();
@@ -123,7 +112,25 @@
     new ResizeObserver(current).observe(document.body);
     addEventListener('resize',current);
   }
-  const initial=location.hash;
+  // Legal anchors keep their URL, native history and CSS scroll margin.
+  const contents=document.querySelector('.legal .contents');
+  if(contents){
+    const entries=[...contents.querySelectorAll('a')].map(a=>[a,destination(a.hash)]);
+    let selected;
+    function markSection(){
+      const current=entries.findLast(([,title])=>title.getBoundingClientRect().top<=innerHeight*.4)||entries[0];
+      if(selected!==current){
+        selected?.[0].removeAttribute('aria-current');
+        current[0].setAttribute('aria-current','location');
+        selected=current;
+      }
+    }
+    addEventListener('scroll',markSection,{passive:true});
+    addEventListener('resize',markSection);
+    markSection();
+    return;
+  }
+  const initial=app&&location.hash;
   if(initial){
     const target=destination(initial);
     history.replaceState(null, "", location.pathname + location.search);
