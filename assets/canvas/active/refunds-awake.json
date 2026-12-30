@@ -1,0 +1,50 @@
+{
+ "name": "refunds-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "refunds-awake",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "Returns",
+   "session": "Returns",
+   "state": "",
+   "conversation": [
+    {
+     "user": "Check the refund policy link."
+    },
+    {
+     "steps": [
+      "Find the link",
+      "Fix the path"
+     ]
+    },
+    {
+     "claude": "Replaced the retired path on the receipt page."
+    },
+    {
+     "done": {
+      "took": 14,
+      "at": "2026-12-29T09:41:00"
+     }
+    }
+   ]
+  }
+ ]
+}

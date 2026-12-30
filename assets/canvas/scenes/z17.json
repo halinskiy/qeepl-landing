@@ -1,0 +1,50 @@
+{
+ "name": "z17",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z17",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "currency",
+   "session": "currency",
+   "conversation": [
+    {
+     "user": "Round prices to two decimals in every currency."
+    },
+    {
+     "steps": [
+      "Read format.ts",
+      "Fix rounding"
+     ]
+    },
+    {
+     "claude": "Totals match the payment provider to the cent."
+    },
+    {
+     "done": {
+      "took": 24,
+      "at": "2026-12-29T11:59:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

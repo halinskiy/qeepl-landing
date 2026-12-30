@@ -1,0 +1,50 @@
+{
+ "name": "z24",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z24",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "i18n",
+   "session": "i18n",
+   "conversation": [
+    {
+     "user": "Translate the checkout into German."
+    },
+    {
+     "steps": [
+      "Find the strings",
+      "Add de.json"
+     ]
+    },
+    {
+     "claude": "Checkout reads German when the browser asks for it."
+    },
+    {
+     "done": {
+      "took": 44,
+      "at": "2026-12-29T09:48:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

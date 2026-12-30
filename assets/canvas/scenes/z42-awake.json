@@ -1,0 +1,50 @@
+{
+ "name": "z42-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z42",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "support",
+   "session": "support",
+   "conversation": [
+    {
+     "user": "Tag support emails that mention refunds."
+    },
+    {
+     "steps": [
+      "Read the inbox rules",
+      "Add a refund tag"
+     ]
+    },
+    {
+     "claude": "Refund emails land in their own queue."
+    },
+    {
+     "done": {
+      "took": 14,
+      "at": "2026-12-29T09:54:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

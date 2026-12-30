@@ -1,0 +1,30 @@
+{
+ "name": "z23",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z23",
+   "kind": "codex",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "rate-limit",
+   "terminal": "\u001b[1m>_ OpenAI Codex\u001b[0m  (gpt-6.3-astra · high)\n\n\u001b[36m›\u001b[0m Limit the login route to 10 tries a minute\n\n\u001b[1m•\u001b[0m Explored\n  └ Read the source and the tests\n\n\u001b[1m•\u001b[0m Edited api/login.ts (+18 -2)\n\n\u001b[1m•\u001b[0m Ran npm test\n  └ 5 passed\n\n\u001b[2m─ Worked for 1m 08s ─────────────────────────\u001b[0m\n\nDone. All tests pass.\n\n\u001b[36m›\u001b[0m ",
+   "state": "asleep"
+  }
+ ]
+}

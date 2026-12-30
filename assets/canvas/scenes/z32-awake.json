@@ -1,0 +1,30 @@
+{
+ "name": "z32-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z32",
+   "kind": "zsh",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "db",
+   "terminal": "shop % psql shop -c 'select count(*) from orders'\n count\n-------\n  1842\n(1 row)\n\nshop % ",
+   "state": ""
+  }
+ ]
+}

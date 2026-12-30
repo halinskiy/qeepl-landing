@@ -1,0 +1,30 @@
+{
+ "name": "z04",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z04",
+   "kind": "zsh",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "shop · git",
+   "terminal": "shop % git log --oneline -5\n\u001b[33m4f2c9a1\u001b[0m Cart: free shipping at $50\n\u001b[33m9b71e0d\u001b[0m Coupons: keep after refresh\n\u001b[33m1c0a5e7\u001b[0m Checkout: room for home bar\n\u001b[33m77d3b12\u001b[0m Tax: store credit after discount\n\u001b[33me08f4c3\u001b[0m Release 1.4\nshop % ",
+   "state": "asleep"
+  }
+ ]
+}

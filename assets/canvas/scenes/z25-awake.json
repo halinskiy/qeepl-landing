@@ -1,0 +1,30 @@
+{
+ "name": "z25-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z25",
+   "kind": "zsh",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "logs",
+   "terminal": "shop % tail -n 6 logs/app.log\n12:01:08 GET /cart 200 41ms\n12:01:09 POST /checkout 200 312ms\n12:01:11 GET /orders 200 58ms\n12:01:15 GET /search?q=socks 200 77ms\n12:01:16 POST /cart/coupon 200 64ms\n12:01:19 GET /account 200 49ms\nshop % ",
+   "state": ""
+  }
+ ]
+}

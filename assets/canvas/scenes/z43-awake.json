@@ -1,0 +1,50 @@
+{
+ "name": "z43-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z43",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "chat",
+   "session": "chat",
+   "conversation": [
+    {
+     "user": "Load the chat widget only after consent."
+    },
+    {
+     "steps": [
+      "Read the consent banner",
+      "Defer the script"
+     ]
+    },
+    {
+     "claude": "The chat widget waits for Accept in the banner."
+    },
+    {
+     "done": {
+      "took": 19,
+      "at": "2026-12-29T10:01:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

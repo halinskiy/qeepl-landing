@@ -1,0 +1,50 @@
+{
+ "name": "z21-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z21",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "image-cdn",
+   "session": "image-cdn",
+   "conversation": [
+    {
+     "user": "Serve product images in WebP from the CDN."
+    },
+    {
+     "steps": [
+      "Read image loader",
+      "Add the format flag"
+     ]
+    },
+    {
+     "claude": "Product images are 38% smaller on average."
+    },
+    {
+     "done": {
+      "took": 30,
+      "at": "2026-12-29T09:27:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

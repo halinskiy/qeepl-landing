@@ -1,0 +1,30 @@
+{
+ "name": "z09",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z09",
+   "kind": "codex",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "tax-eu",
+   "terminal": "\u001b[1m>_ OpenAI Codex\u001b[0m  (gpt-6.3-astra · high)\n\n\u001b[36m›\u001b[0m Apply EU VAT by the shipping country\n\n\u001b[1m•\u001b[0m Explored\n  └ Read the source and the tests\n\n\u001b[1m•\u001b[0m Edited src/tax.ts (+31 -8)\n\n\u001b[1m•\u001b[0m Ran npm test\n  └ 12 passed\n\n\u001b[2m─ Worked for 1m 08s ─────────────────────────\u001b[0m\n\nDone. All tests pass.\n\n\u001b[36m›\u001b[0m ",
+   "state": "asleep"
+  }
+ ]
+}

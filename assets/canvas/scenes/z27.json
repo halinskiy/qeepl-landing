@@ -1,0 +1,50 @@
+{
+ "name": "z27",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z27",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "history",
+   "session": "history",
+   "conversation": [
+    {
+     "user": "Show the last five orders on the account page."
+    },
+    {
+     "steps": [
+      "Read the account page",
+      "Query recent orders"
+     ]
+    },
+    {
+     "claude": "The account page lists recent orders with their status."
+    },
+    {
+     "done": {
+      "took": 28,
+      "at": "2026-12-29T09:09:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

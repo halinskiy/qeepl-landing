@@ -1,0 +1,30 @@
+{
+ "name": "z46",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z46",
+   "kind": "zsh",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "shop · tests",
+   "terminal": "shop % npm test -- coupons\n\n \u001b[32mpass\u001b[0m  Apply a coupon\n \u001b[32mpass\u001b[0m  Reject an expired coupon\n \u001b[32mpass\u001b[0m  Keep the coupon after refresh\n\ntests 3   pass 3   fail 0\nshop % ",
+   "state": "asleep"
+  }
+ ]
+}

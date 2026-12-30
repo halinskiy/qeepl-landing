@@ -1,0 +1,50 @@
+{
+ "name": "z26-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z26",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "a11y",
+   "session": "a11y",
+   "conversation": [
+    {
+     "user": "Give the cart buttons readable labels."
+    },
+    {
+     "steps": [
+      "Read CartItem",
+      "Add aria labels"
+     ]
+    },
+    {
+     "claude": "Screen readers now say which item each button removes."
+    },
+    {
+     "done": {
+      "took": 17,
+      "at": "2026-12-29T11:02:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

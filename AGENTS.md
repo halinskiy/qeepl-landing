@@ -137,6 +137,9 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
 - `public/og-image.png` (1200×630): светлая карточка, слева знак, «Agent terminals, one canvas.» и строка про
   Claude Code и Codex, справа тёмный холст с окнами из hero. Исходник `assets/og-card.html`, снимок при вьюпорте
   1200×630. После новой картинки поднять `?v=` в `landing/render/metadata.mjs`, `landing/index.html` и `src/lib/page-meta.ts`.
+- Окна холста hero (`landing/media/*.webp`, спящие `z00…`): сцены и генераторы в `assets/canvas/`.
+  `make_sleepers.py` и `make_active.py` пишут JSON сцен (`scenes/`, `active/`, раскладка `sleepers.json`),
+  картинки из них снимает настоящий рендерер окон Qeepl (gap 16, шрифт 13, кадр 760×520).
 - `public/features/*.webp`: кадры How it works (`how-*`) и сетки фич (`feat-*`), 1536×1024 (3:2), webp q82.
   Это кадры настоящей съёмки hero 24.12.2026 (тестовая копия на Air): стоп-кадры дублей и два снимка
   окна копии с мини-картой. Окно шире 3:2, поэтому сверху (у how-1/how-2 и снизу) обои продолжены

@@ -1,0 +1,51 @@
+{
+ "name": "z06",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z06",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "invoices",
+   "session": "invoices",
+   "conversation": [
+    {
+     "user": "Add the VAT number to PDF invoices."
+    },
+    {
+     "steps": [
+      "Read invoice.tsx",
+      "Add the field",
+      "Render a sample"
+     ]
+    },
+    {
+     "claude": "Invoices print the VAT number under the company name."
+    },
+    {
+     "done": {
+      "took": 33,
+      "at": "2026-12-29T09:42:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

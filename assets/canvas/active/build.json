@@ -1,0 +1,30 @@
+{
+ "name": "build",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "build",
+   "kind": "zsh",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "Storefront build",
+   "state": "",
+   "terminal": "shop % npm run build\n> shop@1.5.0 build\n> vite build\n\nbuilding for production...\ntransforming modules\nrendering chunks\n\u001b[36mdist/index.html\u001b[0m\n\u001b[36mdist/assets/shop.js\u001b[0m\n\n\u001b[32mBuild complete.\u001b[0m\n\nshop % "
+  }
+ ]
+}

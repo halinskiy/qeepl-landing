@@ -1,0 +1,47 @@
+{
+ "name": "coupon",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "coupon",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "Discount codes",
+   "session": "Discount codes",
+   "state": "working",
+   "conversation": [
+    {
+     "user": "Keep the discount after a page refresh."
+    },
+    {
+     "steps": [
+      "Trace session storage",
+      "Inspect cart state",
+      "Test a reload with a coupon",
+      {
+       "said": "The cart was reading the coupon before it loaded the session. I moved that check into restoreCart."
+      }
+     ],
+     "open": true
+    }
+   ],
+   "spinner": "Pondering… (12s · ↓ 1.4k tokens)"
+  }
+ ]
+}

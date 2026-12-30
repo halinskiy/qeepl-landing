@@ -1,0 +1,50 @@
+{
+ "name": "z10-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z10",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "sitemap",
+   "session": "sitemap",
+   "conversation": [
+    {
+     "user": "Generate the sitemap from the product list."
+    },
+    {
+     "steps": [
+      "Read routes.ts",
+      "Write sitemap.xml"
+     ]
+    },
+    {
+     "claude": "The sitemap lists 412 product pages and updates nightly."
+    },
+    {
+     "done": {
+      "took": 19,
+      "at": "2026-12-29T10:10:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

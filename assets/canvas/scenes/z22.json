@@ -1,0 +1,50 @@
+{
+ "name": "z22",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z22",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "cache",
+   "session": "cache",
+   "conversation": [
+    {
+     "user": "Cache category pages for one minute."
+    },
+    {
+     "steps": [
+      "Read the category route",
+      "Add cache headers"
+     ]
+    },
+    {
+     "claude": "Category pages answer from cache after the first hit."
+    },
+    {
+     "done": {
+      "took": 18,
+      "at": "2026-12-29T10:34:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

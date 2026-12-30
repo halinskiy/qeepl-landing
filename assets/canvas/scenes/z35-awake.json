@@ -1,0 +1,51 @@
+{
+ "name": "z35-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z35",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "bundles",
+   "session": "bundles",
+   "conversation": [
+    {
+     "user": "Price bundles at 10% off the items."
+    },
+    {
+     "steps": [
+      "Read the pricing rules",
+      "Add bundle pricing",
+      "Run the tests"
+     ]
+    },
+    {
+     "claude": "Bundles show both prices and the saving."
+    },
+    {
+     "done": {
+      "took": 39,
+      "at": "2026-12-29T11:05:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

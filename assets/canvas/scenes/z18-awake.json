@@ -1,0 +1,30 @@
+{
+ "name": "z18-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z18",
+   "kind": "zsh",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "shop · deploy",
+   "terminal": "shop % npm run deploy\n\n> shop@1.5.0 deploy\n> wrangler deploy\n\nUploaded shop (2.41 sec)\nDeployed shop\n  https://shop.example.com\nshop % ",
+   "state": ""
+  }
+ ]
+}

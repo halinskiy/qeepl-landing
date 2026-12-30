@@ -1,0 +1,30 @@
+{
+ "name": "tax",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "tax",
+   "kind": "codex",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "Tax calculation",
+   "state": "working",
+   "terminal": "\n  \u001b[1mCodex\u001b[0m   shop\n\n  \u001b[36m>\u001b[0m Test the tax calculation with store credit.\n\n  I will run the tests and compare the totals.\n\n  \u001b[32mRead\u001b[0m src/tax.js\n  \u001b[32mRead\u001b[0m test/tax.test.js\n  \u001b[32mRun\u001b[0m node --test test/tax.test.js\n\n  Tax applies to the discounted subtotal.\n  I am adding a case for a partial store credit.\n\n  \u001b[2mtest/tax.test.js\u001b[0m\n  \u001b[32m+ test(\"store credit after discount\", () => {\u001b[0m\n  \u001b[32m+   const cart = checkout({ credit: 10, code: \"SAVE\" });\u001b[0m\n  \u001b[32m+   assert.equal(cart.tax, 3.60);\u001b[0m\n  \u001b[32m+ });\u001b[0m"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "name": "z36",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z36",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "subscriptions",
+   "session": "subscriptions",
+   "conversation": [
+    {
+     "user": "Let customers pause a subscription."
+    },
+    {
+     "steps": [
+      "Read the billing API",
+      "Add pause and resume"
+     ]
+    },
+    {
+     "claude": "Subscriptions can pause for up to three months."
+    },
+    {
+     "done": {
+      "took": 47,
+      "at": "2026-12-29T09:12:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "name": "z07-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z07",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "newsletter",
+   "session": "newsletter",
+   "conversation": [
+    {
+     "user": "Double opt-in for the newsletter form."
+    },
+    {
+     "steps": [
+      "Read the signup route",
+      "Send a confirm email"
+     ]
+    },
+    {
+     "claude": "New signups get a confirmation email before they join."
+    },
+    {
+     "done": {
+      "took": 26,
+      "at": "2026-12-29T10:49:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

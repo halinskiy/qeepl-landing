@@ -1,0 +1,51 @@
+{
+ "name": "z08-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z08",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "payments",
+   "session": "payments",
+   "conversation": [
+    {
+     "user": "Retry card payments that fail with a timeout."
+    },
+    {
+     "steps": [
+      "Read the payment client",
+      "Add one retry",
+      "Run the tests"
+     ]
+    },
+    {
+     "claude": "Timeouts now retry once after two seconds."
+    },
+    {
+     "done": {
+      "took": 41,
+      "at": "2026-12-29T11:56:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

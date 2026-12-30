@@ -1,0 +1,50 @@
+{
+ "name": "z13-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z13",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "auth",
+   "session": "auth",
+   "conversation": [
+    {
+     "user": "Sign out every session when the password changes."
+    },
+    {
+     "steps": [
+      "Read the session store",
+      "Revoke old tokens"
+     ]
+    },
+    {
+     "claude": "A password change now signs out all other devices."
+    },
+    {
+     "done": {
+      "took": 27,
+      "at": "2026-12-29T10:31:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

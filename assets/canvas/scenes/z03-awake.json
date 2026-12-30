@@ -1,0 +1,51 @@
+{
+ "name": "z03-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z03",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "gift-cards",
+   "session": "gift-cards",
+   "conversation": [
+    {
+     "user": "Add gift card balance to the checkout summary."
+    },
+    {
+     "steps": [
+      "Read checkout.js",
+      "Add the balance row",
+      "Run the tests"
+     ]
+    },
+    {
+     "claude": "The summary shows the remaining balance under the total."
+    },
+    {
+     "done": {
+      "took": 37,
+      "at": "2026-12-29T09:21:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

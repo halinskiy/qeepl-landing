@@ -1,0 +1,51 @@
+{
+ "name": "z14",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z14",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "webhooks",
+   "session": "webhooks",
+   "conversation": [
+    {
+     "user": "Verify the signature on payment webhooks."
+    },
+    {
+     "steps": [
+      "Read the handler",
+      "Check the header",
+      "Run the tests"
+     ]
+    },
+    {
+     "claude": "Unsigned webhook calls now get a 401."
+    },
+    {
+     "done": {
+      "took": 31,
+      "at": "2026-12-29T11:38:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

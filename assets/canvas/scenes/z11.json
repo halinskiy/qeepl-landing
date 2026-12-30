@@ -1,0 +1,30 @@
+{
+ "name": "z11",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z11",
+   "kind": "zsh",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "shop · lint",
+   "terminal": "shop % npm run lint\n\n> shop@1.5.0 lint\n> eslint src\n\n\u001b[32m✔\u001b[0m 0 problems\nshop % ",
+   "state": "asleep"
+  }
+ ]
+}

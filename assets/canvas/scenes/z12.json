@@ -1,0 +1,50 @@
+{
+ "name": "z12",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z12",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "admin",
+   "session": "admin",
+   "conversation": [
+    {
+     "user": "Add a search box to the admin orders table."
+    },
+    {
+     "steps": [
+      "Read OrdersTable",
+      "Add the query param"
+     ]
+    },
+    {
+     "claude": "Orders can be searched by number, email or name."
+    },
+    {
+     "done": {
+      "took": 35,
+      "at": "2026-12-29T09:24:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

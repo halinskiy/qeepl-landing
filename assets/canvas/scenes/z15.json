@@ -1,0 +1,50 @@
+{
+ "name": "z15",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z15",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "banner",
+   "session": "banner",
+   "conversation": [
+    {
+     "user": "Show the holiday banner only in December."
+    },
+    {
+     "steps": [
+      "Read Banner.tsx",
+      "Add the date check"
+     ]
+    },
+    {
+     "claude": "The banner hides itself from January 1."
+    },
+    {
+     "done": {
+      "took": 12,
+      "at": "2026-12-29T09:45:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

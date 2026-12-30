@@ -1,0 +1,50 @@
+{
+ "name": "z05",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z05",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "search-index",
+   "session": "search-index",
+   "conversation": [
+    {
+     "user": "Rebuild the search index after a product import."
+    },
+    {
+     "steps": [
+      "Read the import job",
+      "Queue a reindex"
+     ]
+    },
+    {
+     "claude": "Imports now queue a reindex when they finish."
+    },
+    {
+     "done": {
+      "took": 29,
+      "at": "2026-12-29T11:35:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

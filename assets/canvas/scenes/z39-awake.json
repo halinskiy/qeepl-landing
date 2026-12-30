@@ -1,0 +1,30 @@
+{
+ "name": "z39-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z39",
+   "kind": "zsh",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "load-test",
+   "terminal": "shop % k6 run checkout.js\n\n     checks.........: 100.00% ✓ 2400\n     http_req_duration: avg=118ms p(95)=241ms\n     iterations.....: 800\nshop % ",
+   "state": ""
+  }
+ ]
+}

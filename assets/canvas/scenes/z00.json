@@ -1,0 +1,51 @@
+{
+ "name": "z00",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z00",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "wishlist",
+   "session": "wishlist",
+   "conversation": [
+    {
+     "user": "Let shoppers save items to a wishlist."
+    },
+    {
+     "steps": [
+      "Read the product page",
+      "Add the wishlist store",
+      "Run the tests"
+     ]
+    },
+    {
+     "claude": "Saved items now persist per account and show a heart on each card."
+    },
+    {
+     "done": {
+      "took": 48,
+      "at": "2026-12-29T09:00:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

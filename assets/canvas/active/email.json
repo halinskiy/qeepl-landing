@@ -1,0 +1,52 @@
+{
+ "name": "email",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "email",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "Order emails",
+   "session": "Order emails",
+   "state": "",
+   "conversation": [
+    {
+     "user": "Show the order number in the email subject."
+    },
+    {
+     "steps": [
+      "Find receipt templates",
+      "Update the subject",
+      "Run snapshot tests"
+     ],
+     "open": true
+    },
+    {
+     "claude": "Added the order number to the receipt subject and the plain text version. Both email snapshots pass."
+    },
+    {
+     "done": {
+      "took": 9,
+      "at": "2026-12-29T09:41:00"
+     }
+    }
+   ]
+  }
+ ]
+}

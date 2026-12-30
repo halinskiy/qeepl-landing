@@ -1,0 +1,50 @@
+{
+ "name": "z38",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z38",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "loyalty",
+   "session": "loyalty",
+   "conversation": [
+    {
+     "user": "Give one point per dollar spent."
+    },
+    {
+     "steps": [
+      "Read order events",
+      "Add the points ledger"
+     ]
+    },
+    {
+     "claude": "Points appear on the account page after each order."
+    },
+    {
+     "done": {
+      "took": 36,
+      "at": "2026-12-29T11:26:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

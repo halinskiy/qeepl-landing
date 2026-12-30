@@ -1,0 +1,50 @@
+{
+ "name": "z45-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z45",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "docs",
+   "session": "docs",
+   "conversation": [
+    {
+     "user": "Document the coupon API."
+    },
+    {
+     "steps": [
+      "Read coupons.ts",
+      "Write docs/coupons.md"
+     ]
+    },
+    {
+     "claude": "The doc covers create, apply and expire with examples."
+    },
+    {
+     "done": {
+      "took": 25,
+      "at": "2026-12-29T09:15:00"
+     }
+    }
+   ],
+   "state": ""
+  }
+ ]
+}

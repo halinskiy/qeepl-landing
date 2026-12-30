@@ -1,0 +1,50 @@
+{
+ "name": "z31",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z31",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "backups",
+   "session": "backups",
+   "conversation": [
+    {
+     "user": "Check last night's database backup."
+    },
+    {
+     "steps": [
+      "List backups",
+      "Restore to a scratch DB"
+     ]
+    },
+    {
+     "claude": "The backup restores cleanly, 1.2 GB, 14 tables."
+    },
+    {
+     "done": {
+      "took": 63,
+      "at": "2026-12-29T10:37:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

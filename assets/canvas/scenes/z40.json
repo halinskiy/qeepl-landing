@@ -1,0 +1,50 @@
+{
+ "name": "z40",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z40",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "zones",
+   "session": "zones",
+   "conversation": [
+    {
+     "user": "Add Canada as a shipping zone."
+    },
+    {
+     "steps": [
+      "Read shipping zones",
+      "Add rates for CA"
+     ]
+    },
+    {
+     "claude": "Canadian addresses now get three shipping options."
+    },
+    {
+     "done": {
+      "took": 23,
+      "at": "2026-12-29T10:40:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}

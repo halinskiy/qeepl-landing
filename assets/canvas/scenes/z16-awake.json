@@ -1,0 +1,30 @@
+{
+ "name": "z16-awake",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 2
+ },
+ "windows": [
+  {
+   "id": "z16",
+   "kind": "codex",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "returns-api",
+   "terminal": "\u001b[1m>_ OpenAI Codex\u001b[0m  (gpt-6.3-astra · high)\n\n\u001b[36m›\u001b[0m Return 404 for unknown return ids\n\n\u001b[1m•\u001b[0m Explored\n  └ Read the source and the tests\n\n\u001b[1m•\u001b[0m Edited api/returns.ts (+6 -1)\n\n\u001b[1m•\u001b[0m Ran npm test\n  └ 7 passed\n\n\u001b[2m─ Worked for 1m 08s ─────────────────────────\u001b[0m\n\nDone. All tests pass.\n\n\u001b[36m›\u001b[0m ",
+   "state": ""
+  }
+ ]
+}

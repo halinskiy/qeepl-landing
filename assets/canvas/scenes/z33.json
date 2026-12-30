@@ -1,0 +1,50 @@
+{
+ "name": "z33",
+ "gap": 16,
+ "fontSize": 13,
+ "background": "transparent",
+ "camera": {
+  "world": [
+   0,
+   0,
+   760,
+   520
+  ],
+  "scale": 1
+ },
+ "windows": [
+  {
+   "id": "z33",
+   "kind": "claude",
+   "slot": {
+    "col": 0,
+    "row": 0,
+    "cols": 1,
+    "rows": 1
+   },
+   "title": "errors",
+   "session": "errors",
+   "conversation": [
+    {
+     "user": "Make the 404 page suggest popular products."
+    },
+    {
+     "steps": [
+      "Read the 404 page",
+      "Add a product row"
+     ]
+    },
+    {
+     "claude": "The 404 page shows four popular products."
+    },
+    {
+     "done": {
+      "took": 20,
+      "at": "2026-12-29T09:51:00"
+     }
+    }
+   ],
+   "state": "asleep"
+  }
+ ]
+}
