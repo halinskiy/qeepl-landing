@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terms | Qeepl</title>
-<meta name="description" content="Plain-language terms for Qeepl, the free Mac app for terminals and notes: no account, nothing to pay, and the agents you run stay your responsibility.">
-<link rel="canonical" href="https://qeepl.app/terms/">
+<!--render:meta-terms-->
 <link rel="icon" type="image/png" href="/media/icon.png">
 <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -90,14 +88,6 @@ if(new URLSearchParams(location.search).get('grid')==='1')document.documentEleme
   </article>
 </main>
 <!--include:footer-->
-<div id="consent" hidden role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-body">
-  <h2 id="consent-title">Help improve this site</h2>
-  <p id="consent-body">May we use Microsoft Clarity, which sets cookies, to see how people use this site? Decline and it never loads. The Mac app is unaffected either way.</p>
-  <a href="/privacy-policy/">Privacy Policy</a>
-  <div class="choices">
-    <button type="button" class="cta" value="accepted">Accept</button>
-    <button type="button" class="cta secondary" value="declined">Decline</button>
-  </div>
-</div>
+<!--render:consent-->
 </body>
 </html>

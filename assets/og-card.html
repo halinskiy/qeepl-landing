@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>og</title>
+<style>
+@font-face{font-family:Geist;src:url(../landing/fonts/Geist.woff2) format("woff2");font-weight:400 500}
+@font-face{font-family:"Geist Mono";src:url(../landing/fonts/GeistMono-Regular.woff2) format("woff2");font-weight:400}
+:root{--paper:#f1eee7;--ink:#232323;--soft:#5b5a56;--night:#232323;--link:#6ea8fe;--link-band:#6ea8fe38;--on-link:#0a0a0a}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:var(--paper)}
+body{display:grid;grid-template-columns:600px 600px;font-family:Geist,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.copy{position:relative;padding:64px}
+.brand{display:flex;align-items:center;gap:16px;font-weight:500;font-size:30px;letter-spacing:-.03em}
+.brand img{width:48px;height:48px}
+h1{margin-top:88px;font-weight:500;font-size:60px;line-height:1.02;letter-spacing:-.035em}
+p{margin-top:24px;font-size:26px;line-height:1.3;color:var(--soft);letter-spacing:-.01em}
+.url{position:absolute;left:64px;bottom:56px;font:400 20px "Geist Mono",monospace;color:var(--soft)}
+.canvas{position:relative;overflow:hidden;background:var(--night)}
+.world{position:absolute;left:-46px;top:198px;transform:scale(.45);transform-origin:0 0}
+.world img.w{position:absolute;width:760px;height:520px;border-radius:10px}
+.tether{position:absolute;left:756px;top:28px;width:24px;height:464px;padding:0 4px;background:var(--link-band) content-box}
+.tether::before,.tether::after{content:"";position:absolute;top:0;width:3px;height:100%;border-radius:1.5px;background:var(--link)}
+.tether::before{left:0}.tether::after{right:0}
+.joint{position:absolute;left:751px;top:243px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--link);box-shadow:0 0 8px #0006}
+.joint svg{width:18px;height:18px;fill:none;stroke:var(--on-link);stroke-width:2.93;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<body>
+<div class="copy">
+  <div class="brand"><img src="../landing/media/home-60.png" alt="">Qeepl</div>
+  <h1>Agent terminals,<br>one canvas.</h1>
+  <p>Run Claude Code, Codex and other coding agents on your Mac.</p>
+  <div class="url">qeepl.app</div>
+</div>
+<div class="canvas">
+  <div class="world">
+    <img class="w" src="../landing/media/tests.webp" style="left:-776px;top:-536px">
+    <img class="w" src="../landing/media/coupon.webp" style="left:0;top:-536px">
+    <img class="w" src="../landing/media/build.webp" style="left:776px;top:-536px">
+    <img class="w" src="../landing/media/tax.webp" style="left:-776px;top:0">
+    <img class="w" src="../landing/media/main.webp" style="left:0;top:0">
+    <img class="w" src="../landing/media/board-open.webp" style="left:776px;top:0">
+    <img class="w" src="../landing/media/email.webp" style="left:-776px;top:536px">
+    <img class="w" src="../landing/media/help.webp" style="left:0;top:536px">
+    <img class="w" src="../landing/media/checkout.webp" style="left:776px;top:536px">
+    <div class="tether"></div>
+    <span class="joint"><svg viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8"/></svg></span>
+  </div>
+</div>
+</body>
+</html>

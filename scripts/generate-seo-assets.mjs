@@ -14,8 +14,10 @@
 //   apple-icon.png                      180, corners filled (iOS rounds them)
 //   icon-192.png, icon-512.png          PWA icons
 //
-// public/og-image.png (1200 x 630) is a hand-made screenshot of the hero,
-// not made by this script.
+// public/og-image.png (1200 x 630) is not made by this script: it is a
+// screenshot of assets/og-card.html at a 1200 x 630 viewport. After a new
+// image, raise the ?v= on its URL (landing/render/metadata.mjs,
+// landing/index.html, src/lib/page-meta.ts) so link previews refetch it.
 //
 // Re-run after changing the icon: npm run seo:assets
 

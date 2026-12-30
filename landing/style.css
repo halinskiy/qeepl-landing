@@ -416,8 +416,8 @@ html:not(.js) :is(.cookie-settings,.signature){display:none}
 .legal ul{padding-left:24px;margin:16px 0}
 .legal li+li,.legal p+p{margin-top:16px}
 .legal code{font:var(--type-mono);letter-spacing:0}
-.legal article a,#consent a{text-decoration:underline}
-.legal article a:hover,#consent a:hover{color:var(--soft)}
+.legal article a{text-decoration:underline}
+.legal article a:hover{color:var(--soft)}
 @media(min-width:1800px){.legal header,.legal article{grid-column:5/10}}
 @media(min-width:2140px){.legal header,.legal article{grid-column:5/9}}
 @media(max-width:1319px){.legal header,.legal article{grid-column:5/12}}
@@ -434,13 +434,26 @@ html:not(.js) :is(.cookie-settings,.signature){display:none}
  .legal ul{padding-left:16px}
 }
 
-#consent{position:fixed;left:16px;bottom:16px;z-index:12;width:min(400px,100% - 32px);
- max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border-radius:8px;
- background:var(--paper);color:var(--ink);box-shadow:0 8px 32px #0003;line-height:1.45}
-#consent h2{font:var(--type-sub);letter-spacing:-.03em}
-#consent p{margin:12px 0 8px;color:var(--soft);text-wrap:pretty}
-#consent a{display:inline-block}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+/* Cookie bar: one thin strip on the page grid, drawn like the header pill. */
+#consent{position:fixed;left:var(--margin);right:var(--margin);bottom:16px;z-index:12;
+ display:flex;align-items:center;gap:24px;min-height:56px;padding:8px 8px 8px 16px;border-radius:8px;
+ background:var(--ink);color:var(--ash);box-shadow:inset 0 0 0 1px var(--dim),0 8px 32px var(--shadow)}
+#consent[hidden]{display:none}
+#consent p{flex:1;min-width:0;font-size:var(--small);line-height:24px;text-wrap:pretty}
+#consent a{color:var(--paper);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#consent .choices{display:flex;flex:none;gap:8px}
+#consent .cta{height:40px;padding:0 16px;color:var(--ink);background:var(--paper)}
+#consent .cta.secondary{color:var(--paper);background:none;box-shadow:inset 0 0 0 1px var(--dim)}
+@media(hover:hover){
+ #consent a:hover{color:var(--white)}
+ #consent .cta:hover{background:var(--white)}
+ #consent .cta.secondary:hover{background:var(--rail)}
+}
+@media(max-width:760px){
+ #consent{flex-wrap:wrap;gap:16px;padding:16px}
+ #consent .choices{width:100%}
+ #consent .cta{flex:1}
+}
 @media(prefers-reduced-motion:no-preference){
  #consent{animation:consent-enter 240ms ease-out}
 }

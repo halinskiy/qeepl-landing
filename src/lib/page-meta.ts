@@ -12,11 +12,11 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/base-path";
 
 export const OG_IMAGE = {
-  url: `${SITE_URL}/og-image.png`,
-  secureUrl: `${SITE_URL}/og-image.png`,
+  url: `${SITE_URL}/og-image.png?v=2`,
+  secureUrl: `${SITE_URL}/og-image.png?v=2`,
   width: 1200,
   height: 630,
-  alt: "Qeepl. Every agent in sight. Terminals and notes on one endless canvas on your Mac.",
+  alt: "Qeepl: agent terminals, one canvas. Terminal and note windows on the Qeepl canvas.",
   type: "image/png",
 };
 
