@@ -63,6 +63,9 @@ sitemap, иконки и og-image. Быстрая проверка без Next: 
 С 29.12.2026 сайт на домене qeepl.app в корне: `BASE_PATH = ""` в `next.config.ts`, `SITE_ORIGIN` в
 `src/lib/base-path.ts`, файл `public/CNAME`. DNS домена в Cloudflare (аккаунт empqwork, регистратор Porkbun):
 `qeepl.app` и `www` CNAME на `halinskiy.github.io`, без прокси (иначе GitHub не выпустит сертификат).
+Там же две записи подтверждения для поиска, не удалять: TXT `google-site-verification=…` на корне
+(Google Search Console, ресурс-домен qeepl.app, Google-аккаунт hegona3) и CNAME `cba69b547eb32af805490876ca89322d`
+на `verify.bing.com` без прокси (Bing Webmaster, вход через тот же Google). Sitemap отправлен в обе консоли 30.12.2026.
 Обычные `<a href>`, `<img src>`, иконки и манифест всё равно оборачивать в `withBase()`.
 
 ## Сборка и выкладка
@@ -131,8 +134,9 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
   `assets/qeepl-icon-1024.png` = `icon_512x512@2x.png` из `Qeepl.icns` приложения
   (`iconutil -c iconset /Applications/Qeepl.app/Contents/Resources/Qeepl.icns`). Скрипт вырезает сквиркл
   и убирает тень macOS: углы прозрачные на любом фоне. Иконка в приложении сменилась: повторить.
-- `public/og-image.png` (1200×630): знак, «Every Agent in Sight», подзаголовок на тёмном фоне. Снят
-  вручную в браузере (Nothing, 1200×630 @2x, затем уменьшен sharp). Меняется заголовок, переснять.
+- `public/og-image.png` (1200×630): светлая карточка, слева знак, «Agent terminals, one canvas.» и строка про
+  Claude Code и Codex, справа тёмный холст с окнами из hero. Исходник `assets/og-card.html`, снимок при вьюпорте
+  1200×630. После новой картинки поднять `?v=` в `landing/render/metadata.mjs`, `landing/index.html` и `src/lib/page-meta.ts`.
 - `public/features/*.webp`: кадры How it works (`how-*`) и сетки фич (`feat-*`), 1536×1024 (3:2), webp q82.
   Это кадры настоящей съёмки hero 24.12.2026 (тестовая копия на Air): стоп-кадры дублей и два снимка
   окна копии с мини-картой. Окно шире 3:2, поэтому сверху (у how-1/how-2 и снизу) обои продолжены
