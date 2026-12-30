@@ -367,22 +367,29 @@
     const moving=el&&((e.clientY-el.getBoundingClientRect().top)<max(12,cam.z*34));
     drag={x:e.clientX,y:e.clientY,start:cam,win,moving,shifted:false,target:e.target};
   };
+  // Poll rows of the board still. A row answers on the first click once it is
+  // a real target on screen (24 px tall), whether or not the note is selected.
+  function optionIndex(e){
+    if(!active||choice)return -1;
+    const b=board.el.getBoundingClientRect();
+    if(selected!=='board'&&b.height*.108<24)return -1;
+    const [x,y]=local(board,e),i=Math.floor((y/520-.368)/.108);
+    return x/760>.042&&x/760<.958&&i>=0&&i<3?i:-1;
+  }
   function hotAt(e){
     if(!active)return false;
     const el=e.target.closest&&e.target.closest('.window'),win=el&&nodes.get(el.dataset.id);
+    if(win===board&&optionIndex(e)>=0)return true;
     if(!win||selected!==win.key)return false;
     const p=local(win,e);
-    if(win===board&&!choice){const x=p[0]/760,i=Math.floor((p[1]/520-.368)/.108);return x>.042&&x<.958&&i>=0&&i<3}
     if(win===main&&!choice)return p[0]<166&&stepY[expanded].some(mid=>abs(mid-p[1])<16);
     if(win.key==='checkout')return inside(p,pictureHot);
     return false;
   }
   function optionAt(e){
-    if(!active||choice||selected!=='board'||e.pointerType==='touch')return -1;
+    if(e.pointerType==='touch')return -1;
     const el=e.target.closest&&e.target.closest('.window');
-    if(!el||nodes.get(el.dataset.id)!==board)return -1;
-    const [x,y]=local(board,e),i=Math.floor((y/520-.368)/.108);
-    return x/760>.042&&x/760<.958&&i>=0&&i<3?i:-1;
+    return el&&nodes.get(el.dataset.id)===board?optionIndex(e):-1;
   }
   viewport.addEventListener('pointerleave',()=>hoverRow(-1));
   viewport.onpointermove=e=>{
@@ -416,11 +423,7 @@
       else{place(win,win.c,win.r);connect()}
     }else if(!win&&!shifted&&e.type==='pointerup')overview();
     else if(win&&!shifted&&e.type==='pointerup'){
-      if(win===board&&selected==='board'&&!choice){
-        const box=win.el.getBoundingClientRect(),x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height;
-        const i=Math.floor((y-.368)/.108);
-        if(x>.042&&x<.958&&i>=0&&i<3){answer(i+1);return}
-      }
+      if(win===board){const i=optionIndex(e);if(i>=0){answer(i+1);return}}
       if(win===main&&selected==='main'&&!choice){
         const box=win.el.getBoundingClientRect(),y=(e.clientY-box.y)/start.z;
         const n=stepY[expanded].findIndex(mid=>abs(mid-y)<16)+1;
