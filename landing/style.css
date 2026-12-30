@@ -276,9 +276,8 @@ html:not(.js) :is(.motion,.example video){display:none}
 @media(max-width:760px){.categories button{text-align:center}}
 .categories button+button:before{content:'/';position:absolute;color:var(--leaders);width:var(--gutter);right:100%;text-align:center}
 #faq{display:grid;grid-template-columns:var(--four) minmax(0,1fr);column-gap:var(--gutter);grid-template-rows:auto 1fr;align-items:start;
- padding-block:80px;row-gap:48px;overflow-anchor:none}
-#faq h2,.categories button,aside p{font:500 var(--menu)/1.14 var(--font);letter-spacing:-.035em}
-#faq h2{padding-top:8px}
+ padding-block:80px;row-gap:48px;overflow-anchor:none;align-items:first baseline}
+.categories button,aside p{font:500 var(--menu)/1.14 var(--font);letter-spacing:-.035em}
 .answers{grid-area:1/2/3/3;min-width:0;min-height:408px}
 .categories{margin:0 0 24px}
 .categories button:not([aria-pressed=true]):not(:hover){color:var(--soft);font-weight:400}
@@ -356,7 +355,6 @@ aside p{margin:0 0 16px;color:var(--soft)}
  .decisions{padding-block:32px}
  .ledger dd:last-child{letter-spacing:-.032em}
  #faq{display:flex;flex-direction:column;align-items:stretch;gap:32px;padding-block:48px}
- #faq h2{font-size:var(--display);font-weight:400;padding:0}
  .categories{margin-bottom:16px}
  .categories button{font-size:var(--menu)}
  .answers{min-height:0}
