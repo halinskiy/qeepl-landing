@@ -36,7 +36,7 @@
   }
   function animate(){
     cancelAnimationFrame(raf);
-    if(!document.getElementById("intro").hidden||document.hidden||reduced.matches||dialog.open||!scenes.some(playing))return;
+    if(document.hidden||reduced.matches||dialog.open||!scenes.some(playing))return;
     raf=requestAnimationFrame(tick);
   }
   function playing(s){return s.shown&&s.loop&&(s.canvas!==ring||(!frozen&&view.p<.94))}
@@ -52,7 +52,6 @@
   reduced.addEventListener('change',animate);
   new MutationObserver(animate).observe(dialog,{attributes:true,attributeFilter:['open']});
 
-  new MutationObserver(animate).observe(document.getElementById('intro'),{attributes:true,attributeFilter:['hidden']});
   const ring=document.querySelector('#ring'), hold=document.querySelector('.hold');
   const phrases=['EVERY AGENT IN SIGHT / ', 'CLAUDE CODE / CODEX / ZSH / ', 'EVERY AGENT IN SIGHT / ', 'TERMINALS AND NOTES / ONE CANVAS / '];
   const advances={},glyphs=[...new Set(phrases.join(''))], atlas=document.createElement('canvas');

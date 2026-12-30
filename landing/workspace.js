@@ -1,7 +1,7 @@
 // All windows are Qeepl captures. The only live input is a local command selector.
 (() => {
   const $=s=>document.querySelector(s),room=$('#how-it-works'),pin=$('.mac'),
-    viewport=$('.viewport'),world=$('.world'),joint=$('.joint'),opening=$('.opening'),
+    viewport=$('.viewport'),world=$('.world'),joint=$('.joint'),tether=$('.tether'),opening=$('.opening'),
     skip=$('.skip'),poll=$('.poll'),ask=$('[data-action=ask]'),
     form=$('.shell'),input=$('#command'),help=$('#help'),status=$('[role=status]'),
     reduce=matchMedia('(prefers-reduced-motion:reduce)'),style=getComputedStyle(document.documentElement);
@@ -27,10 +27,12 @@
     }
   }
   const still=()=>reduce.matches;
+  // Cells are 760 x 520 with Qeepl's default 16 pt Window Gap between them.
+  const GAP=16,PX=760+GAP,PY=520+GAP;
   const compact=()=>W<=760;
   function place(win,col,row){
     win.c=col;win.r=row;
-    win.el.style.left=col*764+'px';win.el.style.top=row*524+'px';
+    win.el.style.left=col*PX+'px';win.el.style.top=row*PY+'px';
   }
   function tile(key,col,row,label){
     let el=$('[data-id="'+key+'"]');
@@ -46,6 +48,12 @@
     return win;
   }
   const main=tile('main',0,0),board=tile('board',1,0),shell=tile('shell',0,1);
+  const rowHover=document.createElement('span');
+  rowHover.className='row-hover';board.el.append(rowHover);
+  function hoverRow(i){
+    board.el.classList.toggle('hovering',i>=0);
+    if(i>=0)board.el.style.setProperty('--row',i);
+  }
   // 180 x 24 points of the prompt band, rendered with the app's 13 pt
   // monospaced font at 8x. Keep its origin in the window's coordinate space.
   const promptDetail=new Image(180,24);
@@ -70,8 +78,9 @@
   for(const [key,col,row,label] of asleep){const w=tile(key,col,row,label+', asleep');w.el.tabIndex=-1}
   const grid={c0:-4,c1:4,r0:-3,r1:3};
   function connect(){
-    joint.hidden=board.c!==main.c+1||board.r!==main.r;
-    joint.style.left=main.c*764+744+'px';joint.style.top=main.r*524+242+'px';
+    joint.hidden=tether.hidden=board.c!==main.c+1||board.r!==main.r;
+    joint.style.left=main.c*PX+760+GAP/2-17+'px';joint.style.top=main.r*PY+243+'px';
+    tether.style.left=main.c*PX+756+'px';tether.style.top=main.r*PY+28+'px';
   }
   connect();
   // The picture pasted into the Mobile checkout prompt. Appended last: $('dialog') stays the video.
@@ -147,7 +156,7 @@
     cancelAnimationFrame(travel);
     manual=true;viewport.classList.add('manual');
     to.z=clamp(to.z,min(fit,cover()),2.2);
-    const hw=W/2/to.z,hh=H/2/to.z,x0=grid.c0*764,x1=grid.c1*764+760,y0=grid.r0*524,y1=grid.r1*524+520;
+    const hw=W/2/to.z,hh=H/2/to.z,x0=grid.c0*PX,x1=grid.c1*PX+760,y0=grid.r0*PY,y1=grid.r1*PY+520;
     to.x=x1-x0>2*hw?clamp(to.x,x0+hw,x1-hw):(x0+x1)/2;
     to.y=y1-y0>2*hh?clamp(to.y,y0+hh,y1-hh):(y0+y1)/2;
     if(!smooth||still()){cam=to;render(to);return}
@@ -161,7 +170,7 @@
     travel=requestAnimationFrame(update);
   }
   // The wall of windows always covers the viewport, so no empty canvas shows around it.
-  const cover=()=>max(W/((grid.c1-grid.c0+1)*764-4),H/((grid.r1-grid.r0+1)*524-4));
+  const cover=()=>max(W/((grid.c1-grid.c0+1)*PX-GAP),H/((grid.r1-grid.r0+1)*PY-GAP));
   // The view where the scroll intro ends: Cart total among its neighbours.
   function home(){
     return {x:min(380,max(310/3,(W/2-16)/fit)),y:260,z:fit};
@@ -170,11 +179,11 @@
     const win=nodes.get(key);
     if(compact()&&H>620&&['main','board','shell'].includes(key)){
       const z=min((W-32)/(key==='board'?334:353),1.18);
-      return {x:win.c*764+(W*.5-16)/z,y:win.r*524+(key==='shell'?205:key==='board'?290:260),z};
+      return {x:win.c*PX+(W*.5-16)/z,y:win.r*PY+(key==='shell'?205:key==='board'?290:260),z};
     }
     const z=min((W-(compact()?32:96))/760,(H-164)/520,1.65);
     const bottom=!poll.hidden&&compact()?120:0;
-    return {x:win.c*764+380,y:win.r*524+260+bottom/(2*z),z};
+    return {x:win.c*PX+380,y:win.r*PY+260+bottom/(2*z),z};
   }
   function say(s){help.textContent=status.textContent=s}
   const defaultHelp=()=>say(compact()?'Tap a window to zoom. Drag sideways to pan.':'Recorded session. Click a window to zoom, drag to pan or press 1, 2 or 3 to answer.');
@@ -183,8 +192,8 @@
   function positionInput(){
     if(form.parentNode!==world)world.append(form);
     const key=shell.img.getAttribute('src').split('/').pop().split('.')[0];
-    form.style.left=shell.c*764+61+'px';
-    form.style.top=shell.r*524+rows[key]-16+'px';
+    form.style.left=shell.c*PX+61+'px';
+    form.style.top=shell.r*PY+rows[key]-16+'px';
   }
   const sleepers=['catalog','search','refunds','labels',...asleep.map(a=>a[0])];
   let expanded=0;
@@ -204,7 +213,7 @@
       if(sleepers.includes(key))nodes.get(key).img.src=image(key+'-awake');
       if(expanded&&!choice){expanded=0;main.img.src=image('main')}
     }
-    selected=key;
+    selected=key;if(key!=='board')hoverRow(-1);
     for(const [k,n] of nodes)n.el.classList.toggle('selected',key===k);
     form.hidden=key!=='shell';positionInput();
     // AskDeck belongs to the canvas corner. In the note itself the poll
@@ -234,7 +243,7 @@
   }
   function answer(n){
     if(choice||!active)return;
-    choice=n;expanded=0;busy=true;playback();
+    choice=n;expanded=0;busy=true;playback();hoverRow(-1);
     select('board');move(focusAt('board'));
     swap(board,'board-pick'+n,'Commit release 1.5. '+['','Commit on main','Commit on a new branch',"Don't commit yet"][n]);
     swap(main,'run'+n,'Checking the changes');
@@ -368,8 +377,16 @@
     if(win.key==='checkout')return inside(p,pictureHot);
     return false;
   }
+  function optionAt(e){
+    if(!active||choice||selected!=='board'||e.pointerType==='touch')return -1;
+    const el=e.target.closest&&e.target.closest('.window');
+    if(!el||nodes.get(el.dataset.id)!==board)return -1;
+    const [x,y]=local(board,e),i=Math.floor((y/520-.368)/.108);
+    return x/760>.042&&x/760<.958&&i>=0&&i<3?i:-1;
+  }
+  viewport.addEventListener('pointerleave',()=>hoverRow(-1));
   viewport.onpointermove=e=>{
-    if(!fingers.size)viewport.classList.toggle('hot',hotAt(e));
+    if(!fingers.size){viewport.classList.toggle('hot',hotAt(e));hoverRow(drag?.shifted?-1:optionAt(e))}
     if(!fingers.has(e.pointerId))return;
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(fingers.size>=2){
@@ -382,8 +399,8 @@
     drag.shifted=true;viewport.classList.add('held');
     const {win,start,moving}=drag;
     if(moving){
-      joint.hidden=true;win.el.classList.add('moving');
-      win.el.style.left=win.c*764+dx/start.z+'px';win.el.style.top=win.r*524+dy/start.z+'px';
+      joint.hidden=tether.hidden=true;win.el.classList.add('moving');
+      win.el.style.left=win.c*PX+dx/start.z+'px';win.el.style.top=win.r*PY+dy/start.z+'px';
     }else move({x:start.x-dx/start.z,y:start.y-dy/start.z,z:start.z},false);
   };
   function release(e){
@@ -394,7 +411,7 @@
     if(!shifted&&e.type==='pointerup'&&target===joint){dock(!undocked);return}
     if(win&&shifted&&moving){
       win.el.classList.remove('moving');
-      const c=round((e.clientX-x)/(764*start.z)),r=round((e.clientY-y)/(524*start.z));
+      const c=round((e.clientX-x)/(PX*start.z)),r=round((e.clientY-y)/(PY*start.z));
       if(e.type==='pointerup')relocate(win,clamp(win.c+c,grid.c0,grid.c1),clamp(win.r+r,grid.r0,grid.r1));
       else{place(win,win.c,win.r);connect()}
     }else if(!win&&!shifted&&e.type==='pointerup')overview();

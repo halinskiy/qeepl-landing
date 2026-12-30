@@ -9,14 +9,28 @@
 .viewport{overflow:clip;user-select:none;-webkit-user-select:none;cursor:grab;background-color:var(--night);touch-action:pan-y}
 .viewport.held{cursor:grabbing}
 .world{position:absolute;left:0;top:0;transform-origin:0 0}
-.window{display:block;position:absolute;left:0;top:0;width:760px;height:520px;cursor:zoom-in;touch-action:pan-y}
-.window:not([data-id=main]),.joint{opacity:var(--neighbors,1)}
+.window{display:block;position:absolute;left:0;top:0;width:760px;height:520px;border-radius:10px;cursor:zoom-in;touch-action:pan-y}
+.window:not([data-id=main]),.joint,.tether{opacity:var(--neighbors,1)}
 .window:active:not(:disabled){transform:none}
 .window img{display:block;width:100%;height:100%;pointer-events:none}
+/* Qeepl window corners (10 pt): the captures carry the backdrop outside them. */
+.window>img:first-child{border-radius:10px}
 .window .prompt-detail{position:absolute;left:14px;top:102px;width:180px;height:24px}
 .window.selected{cursor:grab}
 .window.moving{z-index:4;cursor:grabbing;box-shadow:0 16px 48px var(--shade)}
-.joint{position:absolute;border-radius:50%;pointer-events:none}
+/* Qeepl's knob: 34 pt, the link-2 icon at 18 pt with a 2.2 pt line. */
+.joint{position:absolute;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--link);box-shadow:0 0 8px var(--shade);pointer-events:none}
+.joint[hidden]{display:none}
+.joint svg{width:18px;height:18px;fill:none;stroke:var(--on-link);stroke-width:2.93;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+/* Qeepl's link seam (LinkLayerView): a rail inside each facing edge, the tinted gap between them, 28 pt short of both ends. */
+.tether{position:absolute;width:24px;height:464px;padding:0 4px;background:var(--link-band) content-box;pointer-events:none}
+.tether::before,.tether::after{content:"";position:absolute;top:0;width:3px;height:100%;border-radius:1.5px;background:var(--link)}
+.tether::before{left:0}
+.tether::after{right:0}
+.world.undocked .tether{opacity:0}
+/* BoardLook rowHover and edgeHover over the captured option rows. */
+.row-hover{position:absolute;left:32px;top:calc(195px + 56px * var(--row,0));width:696px;height:48px;border-radius:12px;background:var(--row-hover);box-shadow:inset 0 0 0 1px var(--row-edge);opacity:0;pointer-events:none;transition:opacity .12s}
+.window.hovering .row-hover{opacity:1}
 .mac.ready .joint{pointer-events:auto;cursor:pointer}
 .window[data-id=board],.joint{transition:translate .32s cubic-bezier(.2,.7,.2,1),filter .32s}
 .world.undocked [data-id=board]{translate:28px 0}

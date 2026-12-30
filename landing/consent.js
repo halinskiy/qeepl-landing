@@ -2,7 +2,6 @@
   const key = 'qeepl_consent';
   const banner = document.querySelector('#consent');
   const settings = document.querySelector('.cookie-settings');
-  const intro = document.querySelector('#intro');
   const host = location.hostname;
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(host);
   let enabled = false;
@@ -46,7 +45,7 @@
 
   function display() {
     const decided = choice === 'accepted' || choice === 'declined';
-    banner.hidden = (!requested && decided) || !!(intro && !intro.hidden);
+    banner.hidden = !requested && decided;
   }
 
   function apply(next) {
@@ -70,7 +69,6 @@
       if (restore) settings.focus({preventScroll:true});
     };
   }
-  if (intro) new MutationObserver(display).observe(intro, {attributeFilter:['hidden']});
   addEventListener('storage', event => {
     if (event.key === key || event.key === null) apply(read());
   });

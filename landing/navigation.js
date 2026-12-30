@@ -86,13 +86,21 @@
   });
   if(app){
     const ending=document.querySelector('.dive');
+    // The rings take the whole screen between the hero and the next scene (art.js, view.p .02 to .94): no bar over them.
+    const reel=document.querySelector('.reel'),hero=document.querySelector('.hero');
+    const linked=matchMedia('(min-height:540px) and (prefers-reduced-motion:no-preference)');
+    function inReel(){
+      if(!reel||!hero||!linked.matches)return false;
+      const p=-reel.getBoundingClientRect().top/(hero.offsetHeight*2);
+      return p>.02&&p<.94;
+    }
     const sections=[...menu.querySelectorAll('#destinations a[href^="#"]')].map(a=>[a,destination(a.hash)]);
     // The pinned canvas is a full-screen scene. Fade out before it reaches
     // the bar and restore the bar as its bottom passes the same strip.
     let active;
     function current(){
       const scene=app.getBoundingClientRect();
-      const onCanvas=scene.top<innerHeight*.2&&scene.bottom>Math.max(innerHeight*.1,bar.offsetHeight+1);
+      const onCanvas=scene.top<innerHeight*.2&&scene.bottom>Math.max(innerHeight*.1,bar.offsetHeight+1)||inReel();
       if(bar.inert!==onCanvas){
         bar.inert=onCanvas;
         if(onCanvas)expandMenu(false);
