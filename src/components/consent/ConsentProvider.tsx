@@ -146,7 +146,8 @@ export function ConsentProvider() {
     // beacons until the next page load, which would violate the
     // withdrawal.
     if (prev === "accepted" && value === "declined") {
-      window.location.reload();
+      eraseClarity();
+      window.setTimeout(() => window.location.reload(), 150);
     }
   }
 
@@ -168,9 +169,9 @@ export function ConsentProvider() {
         Help improve this site
       </h2>
       <p id="consent-body" className="consent-banner__body">
-        We would like to use site analytics to understand how this page
-        is used. Decline and they stay off, no questions asked. The Mac
-        app is unaffected either way.
+        May we use Microsoft Clarity, which sets cookies, to see how
+        people use this site? Decline and it never loads. The Mac app is
+        unaffected either way.
       </p>
       <div className="consent-banner__actions">
         <button
@@ -199,7 +200,11 @@ function injectAnalytics() {
   // Microsoft Clarity -- heatmaps + session replay.
   if (CLARITY_ID) {
     injectInline(
-      `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${CLARITY_ID}");`
+      `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${CLARITY_ID}");` +
+        // Consent signal Clarity requires for visits from the EEA, UK and
+        // Switzerland (enforced since 31 Oct 2025). The tag loads only
+        // after Accept, so analytics storage is granted; ads stay denied.
+        `window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});`
     );
   }
 
@@ -213,6 +218,24 @@ function injectAnalytics() {
     injectInline(
       `window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }`
     );
+  }
+}
+
+// Withdrawal: Clarity's own call clears its cookies; the manual sweep
+// covers a tag that has not finished loading. The page reloads after.
+function eraseClarity() {
+  const w = window as unknown as { clarity?: (...args: unknown[]) => void };
+  try {
+    w.clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+    w.clarity?.("consent", false);
+  } catch {
+    /* tag missing or blocked */
+  }
+  const host = window.location.hostname;
+  for (const name of ["_clck", "_clsk", "CLID", "ANONCHK", "MR", "MUID", "SM"]) {
+    for (const domain of ["", `; domain=${host}`, `; domain=.${host}`]) {
+      document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
+    }
   }
 }
 
