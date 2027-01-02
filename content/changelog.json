@@ -1,6 +1,326 @@
 {
   "releases": [
     {
+      "version": "0.4.562",
+      "date": "2026-12-30T19:00:46Z",
+      "items": [
+        "A Claude that closes right after it starts or restarts comes back by itself: Qeepl opens the same conversation again with the same settings folder.",
+        "Qeepl recognizes Claude's new question about trusting your home folder again and answers only Yes: it presses Enter only when the Yes line is chosen.",
+        "While Qeepl starts Claude and a trust question may be on the screen, other agents cannot type into that terminal: a stray Enter no longer picks \"No, exit\".",
+        "When Qeepl cannot bring Claude back by itself (it closed four times in ten minutes), the main button on the card is Resume session, with Close window beside it."
+      ]
+    },
+    {
+      "version": "0.4.561",
+      "date": "2026-12-30T11:16:37Z",
+      "items": [
+        "The whole question card opens its window and lights up under the pointer.",
+        "A poll's card opens its own task in the note."
+      ]
+    },
+    {
+      "version": "0.4.560",
+      "date": "2026-12-30T10:15:44Z",
+      "items": [
+        "After an update, the What's New button and its close button no longer show up before the intro: they fade in once the intro is over."
+      ]
+    },
+    {
+      "version": "0.4.559",
+      "date": "2026-12-30T09:53:54Z",
+      "items": [
+        "Yes on a question card works again when Claude in auto mode asks to confirm a command.",
+        "Over the light at the screen edge the pointer now stays a hand instead of flashing for a moment."
+      ]
+    },
+    {
+      "version": "0.4.558",
+      "date": "2026-12-30T00:02:42Z",
+      "items": [
+        "The first time you open Qeepl after this update, it shows six short videos: how to dock a note, wake a sleeping terminal, reply to an agent from your phone and more."
+      ]
+    },
+    {
+      "version": "0.4.557",
+      "date": "2026-12-29T23:46:23Z",
+      "items": [
+        "The link to your other Mac no longer drops on a slow Wi-Fi."
+      ]
+    },
+    {
+      "version": "0.4.556",
+      "date": "2026-12-29T22:58:45Z",
+      "items": [
+        "The pointer turns into a hand over the light at the screen edge: a click on the light takes the canvas to the window that waits for you."
+      ]
+    },
+    {
+      "version": "0.4.555",
+      "date": "2026-12-29T21:36:54Z",
+      "items": [
+        "Qeepl's window no longer has rounded corners or a light outline along its edge: the canvas runs edge to edge, as in full screen."
+      ]
+    },
+    {
+      "version": "0.4.554",
+      "date": "2026-12-29T21:11:51Z",
+      "items": [
+        "An answer in the question card at the bottom left reaches the terminal again.",
+        "The close button beside What's New and the update button is now a white circle with a black cross, greyer under the pointer.",
+        "In notes, the picked poll option and the send button read in every theme: their words are black or white, whichever shows better on the theme's color."
+      ]
+    },
+    {
+      "version": "0.4.553",
+      "date": "2026-12-29T20:26:37Z",
+      "items": [
+        "The buttons that were white now take the color theme: What's New, the update banner's button and the chosen tool (Move, Hand, Select, Text).",
+        "The wallpaper chosen in Settings > Wallpaper and a note's chosen color (Note Color in its menu) are ringed in the theme's color.",
+        "Every button now has the shape and the font of What's New, with fully round ends: the answers in a question card, Close Window on the loading screen and every button in Settings.",
+        "A new color theme repaints the buttons at once, no restart needed."
+      ]
+    },
+    {
+      "version": "0.4.552",
+      "date": "2026-12-29T18:40:43Z",
+      "items": [
+        "New installs start with a 16 pt gap between windows instead of 4."
+      ]
+    },
+    {
+      "version": "0.4.551",
+      "date": "2026-12-29T17:37:58Z",
+      "items": [
+        "Work you begin at the Mac stays at the Mac.",
+        "Everything for one request comes as one message.",
+        "Two requests in a row to the same agent each get their own answer.",
+        "When the bot runs on your other Mac, the agent hears whether the words got there.",
+        "A message the network did not let through is tried again for up to 6 hours, and a message you deleted does not come back.",
+        "The launch intro is always white, whatever the color theme.",
+        "Hover tips no longer repeat a button's own words: Yes and No in a question card have none, and a cut label shows its tip over the whole button, not only over the letters."
+      ]
+    },
+    {
+      "version": "0.4.550",
+      "date": "2026-12-29T15:28:32Z",
+      "items": [
+        "Cmd+Shift+3 (or any shortcut with Cmd) pressed while the canvas still glides after a two-finger scroll no longer zooms it."
+      ]
+    },
+    {
+      "version": "0.4.549",
+      "date": "2026-12-29T15:08:05Z",
+      "items": [
+        "Profiles are now Workspaces, and they come first in Settings, above Plan.",
+        "Switching workspaces no longer stops anything.",
+        "An agent in another workspace works as on the canvas: its hooks, spinners, notes, polls, Needs You and notifications go on.",
+        "New Workspace starts empty with one terminal, and you are in it; the one you leave keeps running.",
+        "Delete deletes the current workspace: its terminals stop, its windows close, and the canvas goes to another workspace.",
+        "At launch every workspace comes back with its terminals: the current one on the canvas, the others off it.",
+        "Settings no longer shows an \"Unknown Mac, Needs pairing again\" row.",
+        "On a note's Done tab the day and time a task was finished stand at the right, and a long name is cut with \"…\" before them."
+      ]
+    },
+    {
+      "version": "0.4.548",
+      "date": "2026-12-29T11:45:05Z",
+      "items": [
+        "Every page of Settings now looks like the integration pages: what you press and what you type in is a row of a group.",
+        "A field in a row has no frame of its own.",
+        "Profiles says what a profile is: its own canvas with its windows, notes and camera; switching closes the terminals open now.",
+        "Adding a terminal preset no longer crashes Qeepl.",
+        "Lock Window is now Sleep Window, with a moon icon: the window goes to sleep and uses no resources.",
+        "The bot's map and licensing moved to Qeepl's own domain: https://map.qeepl.app and https://license.qeepl.app.",
+        "A card on the Notes tab opens.",
+        "Resizing a window over others works like dropping a window on them: while you pull the edge, the windows in the way light up orange and the cells they will take light up blue, and on release they go exactly there."
+      ]
+    },
+    {
+      "version": "0.4.547",
+      "date": "2026-12-29T01:41:20Z",
+      "items": [
+        "Qeepl no longer crashes when you skip the launch intro."
+      ]
+    },
+    {
+      "version": "0.4.546",
+      "date": "2026-12-29T01:27:15Z",
+      "items": [
+        "A link from a note no longer comes to Telegram twice when the agent adds another reply under it."
+      ]
+    },
+    {
+      "version": "0.4.545",
+      "date": "2026-12-29T01:17:50Z",
+      "items": [
+        "Links an agent gives in a note (a page, a board, a video) now come to Telegram right away, so you can open them on your phone."
+      ]
+    },
+    {
+      "version": "0.4.544",
+      "date": "2026-12-28T19:21:00Z",
+      "items": [
+        "Usage statistics count time with Qeepl in front only while you are at the Mac, not while it sits idle or locked."
+      ]
+    },
+    {
+      "version": "0.4.543",
+      "date": "2026-12-28T18:48:42Z",
+      "items": [
+        "Skipping the launch intro no longer crashes Qeepl."
+      ]
+    },
+    {
+      "version": "0.4.542",
+      "date": "2026-12-28T18:34:21Z",
+      "items": [
+        "Usage statistics: how long Qeepl is in front and how much of that you are at the keys, how many agents are open and how many work at once, how long each agent works, how often an agent asks you and how fast you answer, and how many tokens go to each agent and model.",
+        "Settings has a new Privacy section with Share Usage Statistics."
+      ]
+    },
+    {
+      "version": "0.4.541",
+      "date": "2026-12-28T16:04:14Z",
+      "items": [
+        "The launch intro: while windows restore and the screen settles (up to 2.5 s) the screen is plain dark."
+      ]
+    },
+    {
+      "version": "0.4.540",
+      "date": "2026-12-28T13:01:04Z",
+      "items": [
+        "The Qeepl bot's photo in Telegram has the `>_` mark right in the middle of the circle; it sat up and to the left, as it does on the app icon."
+      ]
+    },
+    {
+      "version": "0.4.539",
+      "date": "2026-12-28T10:13:21Z",
+      "items": [
+        "The Telegram bot is called Qeepl.",
+        "The intro: while the dark is whole the canvas does not move at all; it waits at the view it starts to show from, then only the lens moves it, and AppKit draws nothing new while the canvas shows."
+      ]
+    },
+    {
+      "version": "0.4.538",
+      "date": "2026-12-28T09:50:10Z",
+      "items": [
+        "The intro without late frames is confirmed by measurement.",
+        "If Qeepl's window is out of sight for more than half a second (Qeepl updated behind a full-screen game, say), the intro gives the canvas back at once instead of waiting 15 s with it covered."
+      ]
+    },
+    {
+      "version": "0.4.537",
+      "date": "2026-12-28T09:28:53Z",
+      "items": [
+        "A second go at the intro's late frame at 5.5 s: measured, 0.4.536 still lost 1 to 3 frames at 5.43 to 5.58 s."
+      ]
+    },
+    {
+      "version": "0.4.536",
+      "date": "2026-12-28T09:08:03Z",
+      "items": [
+        "The launch intro no longer drops a frame as the camera flies into the canvas.",
+        "If Qeepl quits mid-intro, the session keeps your camera, not the intro's far view."
+      ]
+    },
+    {
+      "version": "0.4.535",
+      "date": "2026-12-28T08:32:42Z",
+      "items": [
+        "The launch intro no longer stutters: it is drawn natively with Metal on a thread of its own, so windows restoring at launch cannot hold a frame back.",
+        "The Qeepl bot's photo in Telegram has no dark edge any more: the icon's light plate fills the whole circle."
+      ]
+    },
+    {
+      "version": "0.4.534",
+      "date": "2026-12-28T06:38:27Z",
+      "items": [
+        "Qeepl opens with an intro: code falls into a ring, the camera flies through, the Qeepl icon gathers, and then the camera flies on through the icon into your own canvas, every window where you left it.",
+        "Any key, click, scroll or pinch skips the intro."
+      ]
+    },
+    {
+      "version": "0.4.533",
+      "date": "2026-12-28T03:42:03Z",
+      "items": [
+        "View > Compact Windows: the windows glide up and left on the grid until no empty cell is left between them.",
+        "A note keeps a fifth of its height free under the last line: it scrolls past its end, and the line you write stays above the bottom edge.",
+        "The Qeepl bot in Telegram gets the Qeepl logo as its photo, once; a photo you set later in BotFather stays."
+      ]
+    },
+    {
+      "version": "0.4.532",
+      "date": "2026-12-28T01:33:04Z",
+      "items": [
+        "Under Settings the pointer no longer flashes the resize arrows of a window below it: windows keep no cursor areas under the panels."
+      ]
+    },
+    {
+      "version": "0.4.531",
+      "date": "2026-12-27T19:19:30Z",
+      "items": [
+        "A window put to sleep is no longer shared by link.",
+        "The whole name of a cut task stays in its hint under the pointer again: the note's text under the board no longer puts it out.",
+        "The camera no longer flies to a window: not on a two-finger double tap on it, not for a new window, not when the other Mac opens a terminal."
+      ]
+    },
+    {
+      "version": "0.4.530",
+      "date": "2026-12-27T16:33:05Z",
+      "items": [
+        "A link opened from its [Link #1] tag looks like a link: link colour and underline."
+      ]
+    },
+    {
+      "version": "0.4.529",
+      "date": "2026-12-27T14:55:29Z",
+      "items": [
+        "Hovering a link shows its address in one short line.",
+        "In the simple view a link in a sent message shows as a short [Link #1] tag, like a picture's [Image #1]: hover shows its address, a click shows the address in full, and copying gives the address."
+      ]
+    },
+    {
+      "version": "0.4.528",
+      "date": "2026-12-27T13:42:49Z",
+      "items": [
+        "Over Settings and other panels the cursor no longer turns into the resize arrows of a window lying under them.",
+        "A reply from another Mac with an absurd waiting time no longer crashes Qeepl during pairing.",
+        "Windows of commands from your other Mac never land to the left of the cell your Mac chose, and two commands at once get two cells.",
+        "The pairing question has one title on both Macs, with the other Mac's name in small type under the code.",
+        "Links never open six more kinds of disk images.",
+        "Share page guests' lines are marked as theirs whenever an agent reads or rewrites a note."
+      ]
+    },
+    {
+      "version": "0.4.527",
+      "date": "2026-12-27T11:28:05Z",
+      "items": [
+        "Hover hints use the font of Claude's words in a terminal instead of the monospaced one, so long task names read easily.",
+        "Hover hints have the same air above and below the words.",
+        "Windows that agents open, terminals and the windows of commands they run on your other Mac, stand in a free cell at the edge of the canvas: they never cover your windows or push them aside.",
+        "A hover hint that takes two lines is as wide as its longest line: no empty strip on the right.",
+        "A toast's button under the pointer turns a darker grey, so it no longer melts into a pale toast.",
+        "Window Gap moved from Canvas to the Windows section of Settings.",
+        "A command an agent runs on your other Mac no longer pushes that agent's terminal and its docked note away: the run window opens beside them, and Qeepl never moves your windows off it.",
+        "Escape cancels the pairing code window, and the Mac says when you can try again.",
+        "When pairing is paused on the other Mac, the message says so and how long to wait; Settings > Macs offers Resume Pairing, and turning Remote off and on lifts the pause too.",
+        "Pairing survives renaming the other Mac.",
+        "A Mac whose key was turned down keeps trying it quietly and offers Connect beside Pair Again.",
+        "The pairing question shows the other Mac's name without digits.",
+        "Turning Remote off always closes its connections, and a Mac whose listener failed tries again by itself.",
+        "The spare Telegram bot answers only after the other Mac has been away for about a minute, so two Macs no longer fight over the bot.",
+        "The Telegram bot gets no new owner while the Keychain cannot be read, and starts once it can.",
+        "Telemetry leaves out the names of your other Macs.",
+        "Finder aliases of programs, playgrounds and disk images open in Finder instead of running.",
+        "Notes deleted long ago no longer leave their history and merge data behind.",
+        "A guest's line in a shared note keeps its link mark however many lines they add, and it is marked on your other Mac too.",
+        "Guests can edit only the tasks of a note that comes from your other Mac, and can no longer start an agent's notes block.",
+        "A broken number from your other Mac no longer stops Qeepl saving that Mac's notes.",
+        "Setting Window Gap or the sleep time to something that is not a number no longer closes Qeepl.",
+        "Links in Nodes mode redraw faster on a canvas with many links."
+      ]
+    },
+    {
       "version": "0.4.526",
       "date": "2026-12-26T14:43:54Z",
       "items": [
@@ -1379,6 +1699,7 @@
       "version": "0.4.359",
       "date": "2026-12-05T14:00:29Z",
       "items": [
+        "Note Sharing in Settings looks and works like Qeepl Bot: Connected with a green dot and Disconnect; when off, Off and Connect.",
         "Details: Disconnect forgets nothing."
       ]
     },
@@ -1609,7 +1930,7 @@
       "date": "2026-12-02T22:50:31Z",
       "items": [
         "Settings opens as a panel at the right edge of the canvas instead of a window: ⌘, opens and closes it, a click on the canvas or Esc closes it, the canvas and its windows stay in sight.",
-        "What were separate windows and dialogs of settings are now pages of that panel.",
+        "What were separate windows and dialogs of settings are now pages of that panel: terminal presets and each preset, the Qeepl bot, note sharing (Cloudflare), folder access, profiles (new, rename, delete) and the gestures and keys.",
         "A preset opens as its own page with its name and command; rows in the presets list still drag to a new place."
       ]
     },
@@ -2410,7 +2731,8 @@
       "items": [
         "The plus in an empty cell answers the whole cell, not only the plus itself: on hover the dashed line and the button turn blue together, as on the first-run page.",
         "Settings has no search any more: there are few settings, all in sight at once.",
-        "Folder Access in Settings shows a green check once Qeepl has Full Disk Access; a click opens that list in System Settings."
+        "Folder Access in Settings shows a green check once Qeepl has Full Disk Access; a click opens that list in System Settings.",
+        "A click on Qeepl Bot's green check opens the bot's window with only what a connected bot needs: what it does, Connected and Turn Off."
       ]
     },
     {
@@ -2419,6 +2741,7 @@
       "items": [
         "From Settings and Terminal Presets a click on the canvas brings you back to Qeepl instead of the app below.",
         "Settings is tidier: a roomy header, the same 20 pt margins everywhere, Empty, Blur and Solid not squeezed.",
+        "The bot is called Qeepl Bot in Settings.",
         "Terminal Presets has the same look: the same header and margins, the list in a rounded group, text in the middle of each row.",
         "Docked agents' windows fall asleep again.",
         "In the bot, a \"→ Agent: …\" message with its Screenshot button goes by itself once you looked at the agent, or 10 minutes after it finished."
