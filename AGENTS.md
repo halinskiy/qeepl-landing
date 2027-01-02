@@ -105,9 +105,11 @@ npm run build        # prebuild = scripts/sync-qeepl-version.mjs, результ
   для страниц с версией. Поэтому в `deploy.yml` checkout с `fetch-depth: 0`; в мелком клоне дат нет.
 - Ответы FAQ всегда в HTML: аккордеон прячет закрытые (`inert`, grid 0fr), но не размонтирует.
 - Hero виден без JS: появление через CSS (`.hero-enter`), не через начальное состояние framer.
-- Changelog: `npm run changelog` на маке, где есть `~/qeepl/docs/changelog.en.md` (на CI его нет),
-  пишет `content/changelog.json`: первая фраза каждого пункта, без имён, внутренних инструментов и
-  стоп-слов, даты из GitHub releases API. Запускать после выпусков с новыми пунктами и коммитить.
+- Changelog: `content/changelog.json` пишет `scripts/build-changelog.mjs <путь к changelog.en.md>`: первая фраза
+  каждого пункта, без имён, внутренних инструментов и стоп-слов, даты из GitHub releases API. Запускает его выпуск
+  Qeepl: `release.sh` в `halinskiy/qeepl-src` последним шагом зовёт `scripts/update-site.sh`, тот пушит сюда версию и
+  changelog. Руками: `scripts/update-site.sh [версия]` из qeepl-src. `npm run changelog` без пути берёт `~/qeepl`,
+  это старая копия (кончается на 0.4.326): страницу изменений ею не перезаписывать.
   `--verbose` показывает выброшенные пункты.
 
 ## Аналитика
